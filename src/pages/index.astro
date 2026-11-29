@@ -1,4 +1,5 @@
 ---
+import { hl } from '../lib/hl';
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import ServiceRail from '../components/ServiceRail.astro';
@@ -100,7 +101,7 @@ const homeWork = [
       <div class="section-head">
         <p class="eyebrow">{t.workLabel}</p>
         <div class="work-head">
-          <h2 id="work-title" data-split>{t.workHeading}</h2>
+          <h2 id="work-title" data-split set:html={hl(t.workHeading)} />
           <a class="link-arrow" href={l('/work/')} data-reveal>{t.allWork} <span class="arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
@@ -133,7 +134,7 @@ const homeWork = [
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">{t.valuesLabel}</p>
-        <h2 id="values-title" data-split>{t.valuesHeading}</h2>
+        <h2 id="values-title" data-split set:html={hl(t.valuesHeading)} />
       </div>
       <ol class="value-grid" role="list" data-reveal-stagger>
         {
@@ -156,7 +157,7 @@ const homeWork = [
           <div class="section-head">
             <p class="eyebrow">{t.blogLabel}</p>
             <div class="work-head">
-              <h2 id="blog-title" data-split>{t.blogHeading}</h2>
+              <h2 id="blog-title" data-split set:html={hl(t.blogHeading)} />
               <a class="link-arrow" href={l('/blog/')} data-reveal>
                 {t.blogAll} <span class="arrow" aria-hidden="true">→</span>
               </a>
@@ -221,7 +222,7 @@ const homeWork = [
     border-top: 1px solid var(--line);
   }
   .hw-head .mono {
-    color: var(--muted);
+    color: var(--accent-strong);
   }
   .hw-head h3 {
     font-size: var(--fs-lg);
@@ -240,7 +241,6 @@ const homeWork = [
     margin-top: clamp(4rem, 8vw, 7rem);
     padding: clamp(1.5rem, 3vw, 2.5rem);
     background: var(--paper-2);
-    border: 1px solid var(--line);
     border-radius: var(--radius);
   }
   .more-work p {
@@ -264,18 +264,18 @@ const homeWork = [
   .value-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-    border-top: 1px solid var(--line);
+    gap: 1rem;
   }
   .value-grid li {
     display: grid;
     align-content: start;
     gap: 1rem;
-    padding-block: 2rem 2.5rem;
-    padding-inline-end: 1.5rem;
-    border-bottom: 1px solid var(--line);
+    padding: clamp(1.5rem, 2.5vw, 2.25rem);
+    background: var(--paper-2);
+    border-radius: var(--radius);
   }
   .value-grid .mono {
-    color: var(--muted);
+    color: var(--accent-strong);
     margin-bottom: 2rem;
   }
   .value-grid h3 {

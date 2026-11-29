@@ -1,5 +1,6 @@
 ---
 import { content, langOf, localize } from '../i18n';
+import { hl } from '../lib/hl';
 
 const lang = langOf(Astro.url);
 const { pillars } = content(lang);
@@ -115,7 +116,7 @@ const t = {
   <div class="container inner">
     <p class="eyebrow" data-reveal>{t.eyebrow}</p>
 
-    <h1 id="hero-title" class="title" data-split="now">{t.title}</h1>
+    <h1 id="hero-title" class="title" data-split="now" set:html={hl(t.title)} />
 
     <div class="sub">
       <p class="lead" data-reveal data-delay="0.4">{t.lead}</p>
@@ -180,7 +181,7 @@ const t = {
     padding: 1.1rem 1.2rem;
     background: color-mix(in srgb, var(--night) 92%, transparent);
     border: 1px solid var(--night-line);
-    border-radius: 0.6rem;
+    border-radius: var(--radius);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     font-size: var(--fs-sm);
@@ -243,8 +244,9 @@ const t = {
   }
   .title {
     font-size: var(--fs-display);
-    line-height: 0.94;
-    letter-spacing: -0.05em;
+    font-weight: 600;
+    line-height: 0.96;
+    letter-spacing: -0.055em;
     max-width: 13ch;
   }
   .sub {
@@ -263,24 +265,32 @@ const t = {
     gap: 0.75rem;
   }
 
+  /* Three pillars in a row split by thin vertical rules. */
   .pillars {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    border-top: 1px solid var(--line);
     margin-top: clamp(0.5rem, 2vw, 1.5rem);
   }
+  .pillars li + li {
+    border-inline-start: 1px solid var(--line);
+  }
   .pillars a {
-    display: flex;
-    gap: 0.75rem;
-    align-items: baseline;
-    padding: 1.25rem 1rem 0.25rem 0;
-    font-size: var(--fs-sm);
-    font-weight: 500;
+    display: grid;
+    gap: 0.35rem;
+    padding: 0.25rem 1.25rem;
+    font-size: var(--fs-lg);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
     text-decoration: none;
     color: var(--ink);
   }
+  .pillars li:first-child a {
+    padding-inline-start: 0;
+  }
   .pillars a:hover span:last-child {
     text-decoration: underline;
+    text-decoration-color: var(--accent);
   }
   .pillars .mono {
     color: var(--accent-strong);
@@ -289,9 +299,14 @@ const t = {
     .pillars {
       grid-template-columns: 1fr;
     }
+    .pillars li + li {
+      border-inline-start: 0;
+      border-top: 1px solid var(--line);
+    }
     .pillars a {
-      padding-block: 0.85rem;
-      border-bottom: 1px solid var(--line);
+      grid-template-columns: 2rem 1fr;
+      padding: 0.85rem 0;
+      font-size: var(--fs-base);
     }
   }
 </style>

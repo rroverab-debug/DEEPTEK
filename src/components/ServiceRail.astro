@@ -1,4 +1,5 @@
 ---
+import { hl } from '../lib/hl';
 import { content, langOf, localize } from '../i18n';
 
 interface Props {
@@ -32,7 +33,7 @@ const total = String(services.length).padStart(2, '0');
 <section class="rail section" data-rail aria-labelledby="rail-title">
   <div class="container head">
     <p class="eyebrow">{label}</p>
-    <h2 id="rail-title" data-split>{heading}</h2>
+    <h2 id="rail-title" data-split set:html={hl(heading)} />
     <div class="progress" aria-hidden="true">
       <span class="mono count"><span data-rail-count>01</span> / {total}</span>
       <span class="bar"><span class="fill" data-rail-progress></span></span>
@@ -164,7 +165,7 @@ const total = String(services.length).padStart(2, '0');
     min-height: 28rem;
     padding: clamp(1.5rem, 2.5vw, 2.25rem);
     background: var(--paper-2);
-    border: 1px solid var(--line);
+    border: 1px solid transparent;
     border-radius: var(--radius);
     transition:
       background-color 0.4s var(--ease),

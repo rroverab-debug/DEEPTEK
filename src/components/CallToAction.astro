@@ -1,5 +1,6 @@
 ---
 import { langOf, localize } from '../i18n';
+import { hl } from '../lib/hl';
 
 interface Props {
   heading?: string;
@@ -23,7 +24,7 @@ const { heading = t.heading, body = t.body } = Astro.props;
 
 <section class="cta section" aria-labelledby="cta-title">
   <div class="container inner">
-    <h2 id="cta-title" data-split>{heading}</h2>
+    <h2 id="cta-title" data-split set:html={hl(heading)} />
     <div class="side" data-reveal>
       <p class="lead">{body}</p>
       <a class="btn" href={localize('/contact/', lang)}>{t.button} <span class="arrow" aria-hidden="true">→</span></a>

@@ -1,4 +1,5 @@
-/* DeepTek design system: ivory, charcoal and logo orange (60-30-10), editorial, quiet. */
+/* DeepTek design system: ivory, charcoal and logo orange (60-30-10).
+   Bold tight headings, bracketed labels, rounded cards and dark rounded panels. */
 @import '@fontsource-variable/inter-tight/wght.css';
 @import '@fontsource-variable/jetbrains-mono/wght.css';
 @import '@fontsource-variable/noto-kufi-arabic/wght.css';
@@ -8,11 +9,11 @@
      60% ivory surfaces, 30% warm charcoal (text and dark sections),
      10% the orange from the logo for actions and small accents. */
   --paper: #f8f4ec; /* ivory, main background */
-  --paper-2: #efe8da; /* ivory, cards and panels */
+  --paper-2: #fffcf6; /* lighter ivory: cards and panels sit on --paper */
   --ink: #1a1714; /* warm charcoal, 16.3:1 on --paper */
   --ink-2: #3a342e;
-  --muted: #5e564c; /* 6.6:1 on --paper, 5.9:1 on --paper-2 */
-  --line: #dcd3c3;
+  --muted: #5e564c; /* 6.6:1 on --paper, 7.1:1 on --paper-2 */
+  --line: #e3dbcc;
   --night: #1a1714;
   --night-2: #252019;
   --night-line: #3a332b;
@@ -39,7 +40,8 @@
   --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
   --section: clamp(5rem, 3rem + 8vw, 11rem);
   --max: 90rem;
-  --radius: 0.25rem;
+  --radius: 1rem; /* cards */
+  --radius-lg: 1.5rem; /* dark panels */
   --header-h: 4.25rem;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -95,9 +97,9 @@ h1,
 h2,
 h3,
 h4 {
-  font-weight: 500;
-  line-height: 1.02;
-  letter-spacing: -0.035em;
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
   text-wrap: balance;
 }
 
@@ -161,6 +163,15 @@ ol[role='list'] {
   --line: var(--night-line);
   --muted: var(--night-muted);
 }
+/* Dark sections sit as rounded panels inset from the page edge. */
+.section.theme-night,
+.site-footer.theme-night {
+  margin-inline: clamp(0.5rem, 1.2vw, 1rem);
+  border-radius: var(--radius-lg);
+}
+.section.theme-night + .section.theme-night {
+  margin-top: clamp(0.5rem, 1.2vw, 1rem);
+}
 
 .sr-only {
   position: absolute !important;
@@ -189,29 +200,41 @@ ol[role='list'] {
   top: 0.75rem;
 }
 
+/* Section label in square brackets, e.g. [ Our services ] */
 .eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  font-weight: 450;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.theme-night .eyebrow {
+  color: var(--paper);
 }
 .eyebrow::before {
-  content: '';
-  width: 1.5rem;
-  height: 2px;
-  background: var(--accent);
+  content: '[';
+  margin-inline-end: 0.2em;
+  color: var(--accent);
+}
+.eyebrow::after {
+  content: ']';
+  margin-inline-start: 0.2em;
+  color: var(--accent);
+}
+
+/* One highlighted word in big headings, in the logo orange.
+   Only used on large text, where it passes contrast (3.4:1 on ivory). */
+.hl {
+  color: var(--accent);
 }
 
 .mono {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--fs-xs);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
 }
 
 .lead {
@@ -247,8 +270,8 @@ ol[role='list'] {
 /* ---------- Buttons ---------- */
 
 .btn {
-  --btn-bg: var(--accent-strong);
-  --btn-fg: var(--on-accent);
+  --btn-bg: var(--ink);
+  --btn-fg: var(--paper);
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
@@ -267,9 +290,21 @@ ol[role='list'] {
     background-color 0.3s var(--ease),
     color 0.3s var(--ease);
 }
+.btn::before {
+  content: '';
+  flex: none;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--accent);
+  transition: transform 0.3s var(--ease);
+}
 .btn:hover {
-  --btn-bg: var(--ink);
-  --btn-fg: var(--paper);
+  --btn-bg: var(--accent-strong);
+  --btn-fg: var(--on-accent);
+}
+.btn:hover::before {
+  background: var(--on-accent);
 }
 .btn .arrow {
   transition: transform 0.3s var(--ease);
@@ -283,15 +318,24 @@ ol[role='list'] {
   background: transparent;
   color: var(--btn-bg);
 }
+.btn--ghost::before {
+  display: none;
+}
 .btn--ghost:hover {
+  --btn-bg: var(--ink);
+  --btn-fg: var(--paper);
   background: var(--btn-bg);
   color: var(--btn-fg);
 }
-.theme-night .btn:hover {
+.theme-night .btn {
   --btn-bg: var(--paper);
   --btn-fg: var(--ink);
 }
-.theme-night .btn--ghost {
+.theme-night .btn:hover {
+  --btn-bg: var(--accent-strong);
+  --btn-fg: var(--on-accent);
+}
+.theme-night .btn--ghost:hover {
   --btn-bg: var(--paper);
   --btn-fg: var(--ink);
 }

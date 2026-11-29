@@ -1,4 +1,5 @@
 ---
+import { hl } from '../lib/hl';
 import { langOf } from '../i18n';
 
 interface Step {
@@ -23,7 +24,7 @@ const id = 'story-title';
   <div class="container grid">
     <div class="sticky">
       <p class="eyebrow">{label}</p>
-      <h2 id={id} data-split>{heading}</h2>
+      <h2 id={id} data-split set:html={hl(heading)} />
       <div class="visual" aria-hidden="true">
         <div class="numbers">
           {
