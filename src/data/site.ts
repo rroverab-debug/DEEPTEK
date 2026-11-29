@@ -82,14 +82,6 @@ export const services: Service[] = [
     points: ['Marketing websites', 'Web apps and portals', 'Integrations and APIs'],
   },
   {
-    id: 'security',
-    pillar: 'IT Solutions',
-    title: 'Cybersecurity and compliance',
-    summary:
-      'Practical security baselines, backups and access control aligned with local data protection laws.',
-    points: ['Security reviews', 'Backup and recovery', 'Policy and training'],
-  },
-  {
     id: 'growth',
     pillar: 'Digital Marketing',
     title: 'SEO and performance marketing',
@@ -112,6 +104,14 @@ export const services: Service[] = [
     summary:
       'Automate repetitive work: lead handling, document processing, reporting and customer replies, with people kept in control.',
     points: ['Workflow automation', 'AI assistants and chat', 'Data and reporting'],
+  },
+  {
+    id: 'security',
+    pillar: 'IT Solutions',
+    title: 'Cybersecurity and compliance',
+    summary:
+      'Practical security baselines, backups and access control aligned with local data protection laws.',
+    points: ['Security reviews', 'Backup and recovery', 'Policy and training'],
   },
 ];
 
@@ -235,7 +235,7 @@ export type Project = {
   services: string[];
   summary: string;
   outcome: string;
-  scene: 'website' | 'saas' | 'hr' | 'campaign' | 'inbox' | 'fleet' | 'growth' | 'flow';
+  scene: 'website' | 'saas' | 'hr' | 'campaign' | 'inbox' | 'fleet' | 'growth' | 'flow' | 'social' | 'local';
 };
 
 // Sample engagements that illustrate the kind of work DeepTek does.
@@ -309,6 +309,30 @@ export const projects: Project[] = [
     outcome:
       'A planned Ramadan campaign across Meta and Google with bilingual creative, tracked from ad to sale.',
     scene: 'campaign',
+  },
+  {
+    slug: 'cafe-social-ads',
+    category: 'marketing',
+    title: 'Instagram and Facebook ads for a neighbourhood cafe',
+    sector: 'Cafes and restaurants',
+    services: ['Meta Ads', 'Content', 'WhatsApp'],
+    summary:
+      'A cafe posting on Instagram most days, boosting posts at random and unsure whether any of it brought people through the door.',
+    outcome:
+      'Short Reels and Stories aimed at people within a few kilometres, with a Send message button that opens WhatsApp and weekly reach and chat reports.',
+    scene: 'social',
+  },
+  {
+    slug: 'cafe-local-profile',
+    category: 'marketing',
+    title: 'Getting found on Google Maps',
+    sector: 'Cafes and restaurants',
+    services: ['Google Business Profile', 'Local SEO'],
+    summary:
+      'A cafe with wrong opening hours on Maps, a handful of old photos and reviews that nobody replied to.',
+    outcome:
+      'A complete Google Business Profile with correct hours, fresh photos, weekly updates and review replies, plus a monthly view of calls, directions and searches.',
+    scene: 'local',
   },
   {
     slug: 'clinic-automation',

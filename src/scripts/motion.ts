@@ -241,23 +241,28 @@ function scenes() {
           } else {
             tl.from(el, { opacity: 0, y: 10, duration: 0.55 }, pos);
           }
-          // Effects on children that run once their parent is visible.
-          el.querySelectorAll<HTMLElement>('[data-fx="type"]').forEach((t) => {
+          // Effects on children that run once their parent is visible. Only
+          // children whose nearest step is this one: a step nested in another
+          // would otherwise get the same effect twice and end up stuck at its
+          // start value.
+          const own = <T extends Element>(sel: string) =>
+            [...el.querySelectorAll<T>(sel)].filter((c) => c.parentElement?.closest('[data-step]') === el);
+          own<HTMLElement>('[data-fx="type"]').forEach((t) => {
             tl.fromTo(t, { clipPath: hiddenClip(t) }, { clipPath: 'inset(0 0% 0 0%)', duration: 1.3, ease: 'none' }, '>-0.1');
           });
-          el.querySelectorAll<HTMLElement>('[data-fx="grow-x"]:not([data-step])').forEach((g) => {
+          own<HTMLElement>('[data-fx="grow-x"]:not([data-step])').forEach((g) => {
             tl.from(g, { scaleX: 0, duration: 0.9, ease: 'power2.inOut' }, '<');
           });
-          el.querySelectorAll<HTMLElement>('[data-fx="grow-y"]').forEach((g, j) => {
+          own<HTMLElement>('[data-fx="grow-y"]').forEach((g, j) => {
             tl.from(g, { scaleY: 0, duration: 0.6, ease: 'power2.out' }, j === 0 ? '<' : '<0.06');
           });
-          el.querySelectorAll<SVGElement>('[data-fx="draw"]').forEach((d) => {
+          own<SVGElement>('[data-fx="draw"]').forEach((d) => {
             tl.fromTo(d, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.4, ease: 'power1.inOut' }, '<');
           });
-          el.querySelectorAll<SVGElement>('[data-fx="fade"]').forEach((f) => {
+          own<SVGElement>('[data-fx="fade"]').forEach((f) => {
             tl.from(f, { opacity: 0, duration: 0.8 }, '<0.6');
           });
-          el.querySelectorAll<HTMLElement>('[data-fx="count"]').forEach((c) => {
+          own<HTMLElement>('[data-fx="count"]').forEach((c) => {
             const decimals = Number(c.dataset.decimals ?? 0);
             const obj = { p: 0 };
             tl.fromTo(
