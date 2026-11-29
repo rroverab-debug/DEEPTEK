@@ -85,11 +85,11 @@ const t = {
 }[lang];
 ---
 
-<section class="hero theme-night" aria-labelledby="hero-title" data-intro>
+<section class="hero" aria-labelledby="hero-title" data-intro>
   <div class="backdrop" aria-hidden="true"></div>
 
   <div class="feed" data-scene role="img" aria-label={t.feedLabel}>
-    <div class="feed-win" data-stage aria-hidden="true" data-batches={JSON.stringify(t.batches)}>
+    <div class="feed-win theme-night" data-stage aria-hidden="true" data-batches={JSON.stringify(t.batches)}>
       <div class="feed-bar">
         <span>{t.feed[0]}</span>
         <span class="mono">{t.feed[1]}</span>
@@ -154,8 +154,8 @@ const t = {
     inset: 0;
     pointer-events: none;
     background-image:
-      linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+      linear-gradient(to right, color-mix(in srgb, var(--ink) 7%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--ink) 7%, transparent) 1px, transparent 1px);
     background-size: 6rem 6rem;
     mask-image: radial-gradient(ellipse 70% 60% at 75% 35%, #000 10%, transparent 75%);
     -webkit-mask-image: radial-gradient(ellipse 70% 60% at 75% 35%, #000 10%, transparent 75%);
@@ -178,7 +178,7 @@ const t = {
     display: grid;
     gap: 0.25rem;
     padding: 1.1rem 1.2rem;
-    background: rgb(27 27 27 / 0.85);
+    background: color-mix(in srgb, var(--night) 92%, transparent);
     border: 1px solid var(--night-line);
     border-radius: 0.6rem;
     backdrop-filter: blur(8px);
@@ -187,7 +187,7 @@ const t = {
   }
   @media (max-width: 63.99rem), (hover: none) {
     .feed-win {
-      background: rgb(27 27 27 / 0.97);
+      background: var(--night);
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
     }
@@ -216,7 +216,8 @@ const t = {
   .feed .k {
     justify-self: start;
     padding: 0.1rem 0.4rem;
-    border: 1px solid var(--night-line);
+    color: var(--accent);
+    border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
     border-radius: 0.25rem;
     font-size: 0.65rem;
   }
@@ -227,6 +228,7 @@ const t = {
     padding-top: 0.75rem;
   }
   .feed-foot b {
+    color: var(--accent);
     font-size: 2rem;
     font-weight: 500;
     letter-spacing: -0.04em;
@@ -264,7 +266,7 @@ const t = {
   .pillars {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    border-top: 1px solid var(--night-line);
+    border-top: 1px solid var(--line);
     margin-top: clamp(0.5rem, 2vw, 1.5rem);
   }
   .pillars a {
@@ -275,13 +277,13 @@ const t = {
     font-size: var(--fs-sm);
     font-weight: 500;
     text-decoration: none;
-    color: var(--paper);
+    color: var(--ink);
   }
   .pillars a:hover span:last-child {
     text-decoration: underline;
   }
   .pillars .mono {
-    color: var(--night-muted);
+    color: var(--accent-strong);
   }
   @media (max-width: 40rem) {
     .pillars {
@@ -289,7 +291,7 @@ const t = {
     }
     .pillars a {
       padding-block: 0.85rem;
-      border-bottom: 1px solid var(--night-line);
+      border-bottom: 1px solid var(--line);
     }
   }
 </style>

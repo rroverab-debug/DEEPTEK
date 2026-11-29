@@ -217,8 +217,8 @@ const t = {
     left: 0;
     right: 0;
     bottom: 0.2rem;
-    height: 1px;
-    background: currentColor;
+    height: 2px;
+    background: var(--accent);
     transform: scaleX(0);
     transform-origin: right;
     transition: transform 0.4s var(--ease);
@@ -256,9 +256,11 @@ const t = {
   }
 
   .header-cta {
-    border: 1px solid currentColor;
+    border: 1px solid var(--accent-strong);
     border-radius: 999px;
     padding: 0.55rem 1.1rem;
+    background: var(--accent-strong);
+    color: var(--on-accent);
     transition:
       background-color 0.3s var(--ease),
       color 0.3s var(--ease);

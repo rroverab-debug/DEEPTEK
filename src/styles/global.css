@@ -1,21 +1,26 @@
-/* DeepTek design system: monochrome, editorial, quiet. */
+/* DeepTek design system: ivory, charcoal and logo orange (60-30-10), editorial, quiet. */
 @import '@fontsource-variable/inter-tight/wght.css';
 @import '@fontsource-variable/jetbrains-mono/wght.css';
 @import '@fontsource-variable/noto-kufi-arabic/wght.css';
 
 :root {
-  /* Colour */
-  --paper: #f3f3f1;
-  --paper-2: #e9e9e6;
-  --ink: #0c0c0c;
-  --ink-2: #2a2a2a;
-  --muted: #595959; /* 6.4:1 on --paper */
-  --line: #d3d3cf;
-  --night: #0c0c0c;
-  --night-2: #171717;
-  --night-line: #2d2d2d;
-  --night-muted: #a3a3a3; /* 7.9:1 on --night */
-  --focus: #0c0c0c;
+  /* Colour: 60-30-10.
+     60% ivory surfaces, 30% warm charcoal (text and dark sections),
+     10% the orange from the logo for actions and small accents. */
+  --paper: #f8f4ec; /* ivory, main background */
+  --paper-2: #efe8da; /* ivory, cards and panels */
+  --ink: #1a1714; /* warm charcoal, 16.3:1 on --paper */
+  --ink-2: #3a342e;
+  --muted: #5e564c; /* 6.6:1 on --paper, 5.9:1 on --paper-2 */
+  --line: #dcd3c3;
+  --night: #1a1714;
+  --night-2: #252019;
+  --night-line: #3a332b;
+  --night-muted: #b9b0a3; /* 8.3:1 on --night */
+  --accent: #d85f2a; /* logo orange: shapes, lines and large text; 4.8:1 on --night */
+  --accent-strong: #b0461a; /* orange for small text and buttons, 5.1:1 on --paper */
+  --on-accent: #f8f4ec; /* text on --accent-strong, 5.1:1 */
+  --focus: var(--accent-strong);
 
   /* Type */
   --font-sans: 'Inter Tight Variable', 'Inter Tight', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
@@ -122,8 +127,8 @@ ol[role='list'] {
 }
 
 ::selection {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--accent-strong);
+  color: var(--on-accent);
 }
 
 :focus-visible {
@@ -134,7 +139,7 @@ ol[role='list'] {
 
 .theme-night :focus-visible,
 .theme-night:focus-visible {
-  --focus: #f3f3f1;
+  --focus: var(--accent);
 }
 
 /* ---------- Utilities ---------- */
@@ -198,8 +203,8 @@ ol[role='list'] {
 .eyebrow::before {
   content: '';
   width: 1.5rem;
-  height: 1px;
-  background: currentColor;
+  height: 2px;
+  background: var(--accent);
 }
 
 .mono {
@@ -242,8 +247,8 @@ ol[role='list'] {
 /* ---------- Buttons ---------- */
 
 .btn {
-  --btn-bg: var(--ink);
-  --btn-fg: var(--paper);
+  --btn-bg: var(--accent-strong);
+  --btn-fg: var(--on-accent);
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
@@ -263,8 +268,8 @@ ol[role='list'] {
     color 0.3s var(--ease);
 }
 .btn:hover {
-  background: transparent;
-  color: var(--btn-bg);
+  --btn-bg: var(--ink);
+  --btn-fg: var(--paper);
 }
 .btn .arrow {
   transition: transform 0.3s var(--ease);
@@ -273,6 +278,8 @@ ol[role='list'] {
   transform: translateX(3px);
 }
 .btn--ghost {
+  --btn-bg: var(--ink);
+  --btn-fg: var(--paper);
   background: transparent;
   color: var(--btn-bg);
 }
@@ -280,7 +287,11 @@ ol[role='list'] {
   background: var(--btn-bg);
   color: var(--btn-fg);
 }
-.theme-night .btn {
+.theme-night .btn:hover {
+  --btn-bg: var(--paper);
+  --btn-fg: var(--ink);
+}
+.theme-night .btn--ghost {
   --btn-bg: var(--paper);
   --btn-fg: var(--ink);
 }
@@ -293,6 +304,9 @@ ol[role='list'] {
   text-decoration: none;
   border-bottom: 1px solid currentColor;
   padding-bottom: 0.15rem;
+}
+.link-arrow:hover {
+  border-bottom-color: var(--accent);
 }
 .link-arrow:hover .arrow {
   transform: translateX(3px);
