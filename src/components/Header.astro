@@ -211,22 +211,23 @@ const t = {
     text-decoration: none;
     padding-block: 0.5rem;
   }
-  .desktop-nav a::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0.2rem;
-    height: 1px;
-    background: currentColor;
-    transform: scaleX(0);
-    transform-origin: right;
-    transition: transform 0.4s var(--ease);
+  /* Menu links in square brackets: [ Solutions ] */
+  .desktop-nav a::before {
+    content: '[\00a0';
   }
+  .desktop-nav a::after {
+    content: '\00a0]';
+  }
+  .desktop-nav a::before,
+  .desktop-nav a::after {
+    color: var(--muted);
+    transition: color 0.3s var(--ease);
+  }
+  .desktop-nav a:hover::before,
   .desktop-nav a:hover::after,
+  .desktop-nav a[aria-current='page']::before,
   .desktop-nav a[aria-current='page']::after {
-    transform: scaleX(1);
-    transform-origin: left;
+    color: var(--accent);
   }
 
   .end {
@@ -256,17 +257,32 @@ const t = {
   }
 
   .header-cta {
-    border: 1px solid currentColor;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    border: 1px solid var(--ink);
     border-radius: 999px;
-    padding: 0.55rem 1.1rem;
+    padding: 0.55rem 1.2rem;
+    background: var(--ink);
+    color: var(--paper);
     transition:
       background-color 0.3s var(--ease),
       color 0.3s var(--ease);
   }
+  .header-cta::before {
+    content: '';
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: var(--accent);
+  }
   .header-cta:hover {
-    background: var(--ink);
-    color: var(--paper);
-    border-color: var(--ink);
+    background: var(--accent-strong);
+    color: var(--on-accent);
+    border-color: var(--accent-strong);
+  }
+  .header-cta:hover::before {
+    background: var(--on-accent);
   }
   .site-header[data-dark-top]:not(.is-scrolled) .header-cta:hover {
     background: var(--paper);

@@ -1,4 +1,5 @@
 ---
+import { hl } from '../lib/hl';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import ProjectShowcase from '../components/ProjectShowcase.astro';
@@ -108,7 +109,7 @@ const position = (slug: string) => projects.findIndex((p) => p.slug === slug);
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">{t.sectorsLabel}</p>
-        <h2 id="sectors-title" data-split>{t.sectorsHeading}</h2>
+        <h2 id="sectors-title" data-split set:html={hl(t.sectorsHeading)} />
         <p class="lead" data-reveal>{t.sectorsLead}</p>
       </div>
       <ul class="sector-grid" role="list" data-reveal-stagger>
