@@ -66,20 +66,12 @@ export type Service = {
 
 export const services: Service[] = [
   {
-    id: 'infrastructure',
-    pillar: 'IT Solutions',
-    title: 'Cloud and IT infrastructure',
+    id: 'automation',
+    pillar: 'AI Automation',
+    title: 'AI automation and assistants',
     summary:
-      'Networks, devices, Microsoft 365 or Google Workspace and cloud hosting set up properly, documented and supported.',
-    points: ['Office and remote setup', 'Cloud migration', 'Managed support'],
-  },
-  {
-    id: 'software',
-    pillar: 'IT Solutions',
-    title: 'Websites and custom software',
-    summary:
-      'Fast, accessible websites, portals and internal tools built on modern stacks, bilingual where you need it.',
-    points: ['Marketing websites', 'Web apps and portals', 'Integrations and APIs'],
+      'Automate repetitive work: lead handling, document processing, reporting and customer replies, with people kept in control.',
+    points: ['Workflow automation', 'AI assistants and chat', 'Data and reporting'],
   },
   {
     id: 'growth',
@@ -98,12 +90,20 @@ export const services: Service[] = [
     points: ['Content strategy', 'Social media management', 'Email campaigns'],
   },
   {
-    id: 'automation',
-    pillar: 'AI Automation',
-    title: 'AI automation and assistants',
+    id: 'infrastructure',
+    pillar: 'IT Solutions',
+    title: 'Cloud and IT infrastructure',
     summary:
-      'Automate repetitive work: lead handling, document processing, reporting and customer replies, with people kept in control.',
-    points: ['Workflow automation', 'AI assistants and chat', 'Data and reporting'],
+      'Networks, devices, Microsoft 365 or Google Workspace and cloud hosting set up properly, documented and supported.',
+    points: ['Office and remote setup', 'Cloud migration', 'Managed support'],
+  },
+  {
+    id: 'software',
+    pillar: 'IT Solutions',
+    title: 'Websites and custom software',
+    summary:
+      'Fast, accessible websites, portals and internal tools built on modern stacks, bilingual where you need it.',
+    points: ['Marketing websites', 'Web apps and portals', 'Integrations and APIs'],
   },
   {
     id: 'security',
@@ -117,21 +117,21 @@ export const services: Service[] = [
 
 export const pillars = [
   {
-    id: 'it',
+    id: 'ai',
     index: '01',
-    title: 'IT Solutions',
-    lead: 'Dependable technology that your team does not have to think about.',
-    body: 'We design, set up and look after the systems a growing company runs on, from laptops and email to cloud hosting, websites and custom software. Everything is documented, secured and handed over in plain language.',
+    title: 'AI Automation',
+    lead: 'Hand the repetitive work to software and give your team their time back.',
+    body: 'We find the tasks that eat your team’s week, then automate them with proven tools and AI models. Every automation is tested, monitored and designed so a person can review important decisions.',
     offerings: [
-      'IT setup for new offices and remote teams',
-      'Microsoft 365 and Google Workspace administration',
-      'Cloud hosting and migration',
-      'Websites, web apps and customer portals',
-      'Systems integration and APIs',
-      'Security baselines, backups and access control',
-      'Ongoing managed support',
+      'Process review and automation roadmap',
+      'Lead capture, routing and follow-up',
+      'Document and invoice processing',
+      'AI assistants for websites and WhatsApp',
+      'Internal knowledge assistants',
+      'Automated reporting',
+      'CRM and ERP integrations',
     ],
-    outcomes: ['Fewer outages and support tickets', 'Clear ownership of accounts and data', 'Systems ready to scale'],
+    outcomes: ['Hours saved every week', 'Faster response to customers', 'Fewer manual errors'],
   },
   {
     id: 'marketing',
@@ -151,21 +151,21 @@ export const pillars = [
     outcomes: ['More qualified enquiries', 'Lower cost per lead', 'Reporting tied to business goals'],
   },
   {
-    id: 'ai',
+    id: 'it',
     index: '03',
-    title: 'AI Automation',
-    lead: 'Hand the repetitive work to software and give your team their time back.',
-    body: 'We find the tasks that eat your team’s week, then automate them with proven tools and AI models. Every automation is tested, monitored and designed so a person can review important decisions.',
+    title: 'IT Solutions',
+    lead: 'Dependable technology that your team does not have to think about.',
+    body: 'We design, set up and look after the systems a growing company runs on, from laptops and email to cloud hosting, websites and custom software. Everything is documented, secured and handed over in plain language.',
     offerings: [
-      'Process review and automation roadmap',
-      'Lead capture, routing and follow-up',
-      'Document and invoice processing',
-      'AI assistants for websites and WhatsApp',
-      'Internal knowledge assistants',
-      'Automated reporting',
-      'CRM and ERP integrations',
+      'IT setup for new offices and remote teams',
+      'Microsoft 365 and Google Workspace administration',
+      'Cloud hosting and migration',
+      'Websites, web apps and customer portals',
+      'Systems integration and APIs',
+      'Security baselines, backups and access control',
+      'Ongoing managed support',
     ],
-    outcomes: ['Hours saved every week', 'Faster response to customers', 'Fewer manual errors'],
+    outcomes: ['Fewer outages and support tickets', 'Clear ownership of accounts and data', 'Systems ready to scale'],
   },
 ] as const;
 
