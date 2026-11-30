@@ -144,11 +144,23 @@ const t = {
 <style>
   .hero {
     position: relative;
-    min-height: 100svh;
+    /* Fill the first screen, but never stretch on very tall screens (phones in
+       desktop mode), where it left a big gap above the headline. */
+    min-height: min(100svh, 64rem);
     display: flex;
-    align-items: flex-end;
+    flex-direction: column;
+    justify-content: flex-end;
     overflow: hidden;
     padding-top: calc(var(--header-h) + 2rem);
+  }
+  .hero > .inner {
+    width: 100%;
+  }
+  /* Room for the floating WhatsApp button, so it never covers the pillars. */
+  @media (max-width: 63.99rem) {
+    .hero {
+      padding-bottom: 4.5rem;
+    }
   }
   .backdrop {
     position: absolute;
@@ -165,7 +177,20 @@ const t = {
   .feed {
     display: none;
   }
-  @media (min-width: 80rem), (min-width: 48rem) and (orientation: portrait) {
+  /* Tablets and phones in desktop mode: the card sits in the flow, just above
+     the headline, instead of floating far away at the top of the screen. */
+  @media (min-width: 48rem) and (max-width: 79.99rem) and (orientation: portrait) {
+    .feed {
+      display: block;
+      position: relative;
+      z-index: 1;
+      align-self: flex-end;
+      width: min(23rem, 100%);
+      margin-inline-end: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter)));
+      margin-block: 1rem 2.5rem;
+    }
+  }
+  @media (min-width: 80rem) {
     .feed {
       display: block;
       position: absolute;

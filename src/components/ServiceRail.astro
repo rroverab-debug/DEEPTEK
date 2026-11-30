@@ -35,7 +35,7 @@ const total = String(services.length).padStart(2, '0');
     <p class="eyebrow">{label}</p>
     <h2 id="rail-title" data-split set:html={hl(heading)} />
     <div class="progress" aria-hidden="true">
-      <span class="mono count"><span data-rail-count>01</span> / {total}</span>
+      <span class="mono count" dir="ltr"><span data-rail-count>01</span> / {total}</span>
       <span class="bar"><span class="fill" data-rail-progress></span></span>
     </div>
   </div>
