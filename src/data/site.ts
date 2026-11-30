@@ -90,20 +90,20 @@ export const services: Service[] = [
     points: ['Content strategy', 'Social media management', 'Email campaigns'],
   },
   {
-    id: 'infrastructure',
-    pillar: 'IT Solutions',
-    title: 'Cloud and IT infrastructure',
-    summary:
-      'Networks, devices, Microsoft 365 or Google Workspace and cloud hosting set up properly, documented and supported.',
-    points: ['Office and remote setup', 'Cloud migration', 'Managed support'],
-  },
-  {
     id: 'software',
     pillar: 'IT Solutions',
     title: 'Websites and custom software',
     summary:
       'Fast, accessible websites, portals and internal tools built on modern stacks, bilingual where you need it.',
     points: ['Marketing websites', 'Web apps and portals', 'Integrations and APIs'],
+  },
+  {
+    id: 'infrastructure',
+    pillar: 'IT Solutions',
+    title: 'Cloud and IT infrastructure',
+    summary:
+      'Networks, devices, Microsoft 365 or Google Workspace and cloud hosting set up properly, documented and supported.',
+    points: ['Office and remote setup', 'Cloud migration', 'Managed support'],
   },
   {
     id: 'security',
