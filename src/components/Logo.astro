@@ -19,16 +19,24 @@
   .logo {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.45rem;
   }
+  /* Icon a little smaller and the name a little bigger, so they balance. */
   .mark {
-    width: 2.7rem;
-    height: 2.23rem;
+    width: 2.35rem;
+    height: 1.94rem;
     flex: none;
   }
+  /* Same bold, tight style as the big headings. */
   .word {
-    font-size: 1.15rem;
-    font-weight: 600;
-    letter-spacing: -0.04em;
+    font-family: var(--font-sans);
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.055em;
+  }
+  /* Arabic pages switch off letter spacing; the Latin wordmark keeps it. */
+  :global(:lang(ar)) .word {
+    letter-spacing: -0.055em !important;
   }
 </style>
