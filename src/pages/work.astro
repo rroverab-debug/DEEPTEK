@@ -224,7 +224,8 @@ const position = (slug: string) => projects.findIndex((p) => p.slug === slug);
   }
   @media (min-width: 56rem) {
     .cat-head {
-      grid-template-columns: 1fr 3fr auto;
+      grid-template-columns: auto 1fr auto;
+      column-gap: clamp(1.5rem, 3vw, 3rem);
       align-items: start;
     }
   }

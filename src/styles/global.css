@@ -250,17 +250,11 @@ ol[role='list'] {
   margin: 0;
 }
 
-/* Section header: label on the left, heading on the right */
+/* Section header: label above the heading, both aligned to the start */
 .section-head {
   display: grid;
-  gap: 1.5rem;
+  gap: 1.25rem;
   margin-bottom: clamp(3rem, 2rem + 4vw, 6rem);
-}
-@media (min-width: 64rem) {
-  .section-head {
-    grid-template-columns: 1fr 3fr;
-    align-items: start;
-  }
 }
 .section-head h2 {
   font-size: var(--fs-2xl);
