@@ -89,31 +89,31 @@ const t = {
 <section class="hero" aria-labelledby="hero-title" data-intro>
   <div class="backdrop" aria-hidden="true"></div>
 
-  <div class="feed" data-scene role="img" aria-label={t.feedLabel}>
-    <div class="feed-win theme-night" data-stage aria-hidden="true" data-batches={JSON.stringify(t.batches)}>
-      <div class="feed-bar">
-        <span>{t.feed[0]}</span>
-        <span class="mono">{t.feed[1]}</span>
-      </div>
-      <ul role="list">
-        {
-          t.batches[0].rows.map(([k, text, time], i) => (
-            <li data-step={i + 1} data-row>
-              <span class="k mono">{k}</span>
-              <span>{text}</span>
-              <span class="t mono">{time}</span>
-            </li>
-          ))
-        }
-      </ul>
-      <div class="feed-foot" data-step="5">
-        <span class="mono" data-total-label>{t.batches[0].total[0]}</span>
-        <b data-fx="count" data-to={t.batches[0].total[1]}>{t.batches[0].total[1]}</b>
+  <div class="container inner">
+    <div class="feed" data-scene role="img" aria-label={t.feedLabel}>
+      <div class="feed-win theme-night" data-stage aria-hidden="true" data-batches={JSON.stringify(t.batches)}>
+        <div class="feed-bar">
+          <span>{t.feed[0]}</span>
+          <span class="mono">{t.feed[1]}</span>
+        </div>
+        <ul role="list">
+          {
+            t.batches[0].rows.map(([k, text, time], i) => (
+              <li data-step={i + 1} data-row>
+                <span class="k mono">{k}</span>
+                <span>{text}</span>
+                <span class="t mono">{time}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="feed-foot" data-step="5">
+          <span class="mono" data-total-label>{t.batches[0].total[0]}</span>
+          <b data-fx="count" data-to={t.batches[0].total[1]}>{t.batches[0].total[1]}</b>
+        </div>
       </div>
     </div>
-  </div>
 
-  <div class="container inner">
     <p class="eyebrow" data-reveal>{t.eyebrow}</p>
 
     <h1 id="hero-title" class="title" data-split="now" set:html={hl(t.title)} />
@@ -152,18 +152,20 @@ const t = {
     justify-content: flex-end;
     overflow: hidden;
     padding-top: calc(var(--header-h) + 2rem);
+    isolation: isolate;
   }
   .hero > .inner {
     width: 100%;
   }
   /* Room for the floating WhatsApp button, so it never covers the pillars. */
-  @media (max-width: 63.99rem) {
+  @media (max-width: 47.99rem) {
     .hero {
       padding-bottom: 4.5rem;
     }
   }
   .backdrop {
     position: absolute;
+    z-index: -1;
     inset: 0;
     pointer-events: none;
     background-image:
@@ -177,17 +179,44 @@ const t = {
   .feed {
     display: none;
   }
-  /* Tablets and phones in desktop mode: the card sits in the flow, just above
-     the headline, instead of floating far away at the top of the screen. */
+  /* Tablets and phones in desktop mode: a smaller headline with a smaller
+     card beside it, like on a computer, instead of the card floating alone
+     above the heading. */
   @media (min-width: 48rem) and (max-width: 79.99rem) and (orientation: portrait) {
+    .hero {
+      min-height: 0;
+    }
+    .inner {
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 2rem;
+    }
+    .inner > :not(.feed):not(.title):not(.eyebrow) {
+      grid-column: 1 / -1;
+    }
+    .eyebrow,
+    .title {
+      grid-column: 1;
+    }
+    .title {
+      font-size: clamp(3rem, 0.8rem + 5.4vw, 4.75rem);
+    }
     .feed {
       display: block;
-      position: relative;
-      z-index: 1;
-      align-self: flex-end;
-      width: min(23rem, 100%);
-      margin-inline-end: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter)));
-      margin-block: 1rem 2.5rem;
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      align-self: end;
+      width: 18.5rem;
+      font-size: 0.875em;
+    }
+    .feed-win {
+      padding: 0.9rem 1rem;
+      font-size: var(--fs-xs);
+    }
+    .feed li {
+      padding-block: 0.5rem;
+    }
+    .feed-foot b {
+      font-size: 1.6rem;
     }
   }
   @media (min-width: 80rem) {
@@ -262,7 +291,6 @@ const t = {
   }
 
   .inner {
-    position: relative;
     display: grid;
     gap: clamp(1.5rem, 3vw, 2.5rem);
     padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
