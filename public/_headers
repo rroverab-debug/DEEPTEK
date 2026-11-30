@@ -18,6 +18,19 @@
 /js/*
   Cache-Control: public, max-age=3600
 
+# Demo photos rarely change: cache for a week.
+/demo/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/favicon.svg
+  Cache-Control: public, max-age=86400
+
+/logo-mark.svg
+  Cache-Control: public, max-age=86400
+
+/og.png
+  Cache-Control: public, max-age=86400
+
 # Keep preview deployments (*.pages.dev) out of search results.
 https://:project.pages.dev/*
   X-Robots-Tag: noindex

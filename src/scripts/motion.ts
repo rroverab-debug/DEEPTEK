@@ -80,9 +80,17 @@ function fades() {
 // Words brighten from faint to full as the paragraph scrolls through view.
 function progressiveText() {
   gsap.utils.toArray<HTMLElement>('[data-scrub-text]').forEach((el) => {
+    // Screen readers get one plain copy of the paragraph; the split words are
+    // hidden from them. (An aria-label on a <p> is not allowed, so SplitText's
+    // default labelling would be ignored by some screen readers.)
+    const copy = document.createElement('p');
+    copy.className = 'sr-only';
+    copy.textContent = el.textContent;
+    el.after(copy);
     SplitText.create(el, {
       type: 'words',
-      aria: 'auto',
+      tag: 'span',
+      aria: 'hidden',
       autoSplit: true,
       onSplit(self) {
         return gsap.fromTo(

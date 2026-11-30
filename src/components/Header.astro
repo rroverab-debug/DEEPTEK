@@ -44,7 +44,7 @@ const t = {
     </nav>
 
     <div class="end">
-    <a class="lang-switch" href={switchHref} hreflang={other} lang={other} aria-label={t.switchTo}>{switchLabel}</a>
+    <a class="lang-switch" href={switchHref} hreflang={other}><span lang={other}>{switchLabel}</span><span class="sr-only" lang="en">: {t.switchTo}</span></a>
 
     <a class="header-cta" href={l('/contact/')}>{t.cta}</a>
 
@@ -95,7 +95,9 @@ const t = {
 
   if (header) {
     const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 24);
-    onScroll();
+    // Check on the next frame, once layout is done, so page load is not
+    // held up by a forced layout.
+    requestAnimationFrame(onScroll);
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 
