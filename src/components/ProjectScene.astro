@@ -306,6 +306,126 @@ const devices = [
   ['Reception-02', 'iPadOS · Tablet', 'tablet'],
 ];
 const bars = [40, 55, 48, 70, 62, 88, 76];
+
+// Digital marketing scenes: a paid social campaign and a local business
+// profile for a fictional cafe. All figures are sample data for the design.
+const mk = {
+  en: {
+    sample: 'Sample data',
+    cafe: 'Rimal Coffee',
+    s: {
+      sub: 'Social media · Ads and content',
+      ch: ['Instagram', 'Facebook'],
+      k: [['Reach', '48.6', 'K', '+38%'], ['Engagement', '6.2', '%', '+1.9'], ['WhatsApp chats', '184', '', '+52'], ['New followers', '1,240', '', '+21%']],
+      chartH: 'Weekly reach',
+      l1: 'Ads',
+      l2: 'Organic posts',
+      x: ['W1', 'W3', 'W5', 'W8'],
+      calH: 'Content this week',
+      cal: [
+        ['Mon', 'Saffron latte is back', 'Reel', 'Posted', 'coffee'],
+        ['Wed', 'Weekend brunch menu', 'Carousel', 'Posted', 'hero'],
+        ['Thu', 'Brunch, 9am to 1pm', 'Story ad', 'Ad live', 'dates'],
+        ['Sat', 'Fresh kunafa, daily', 'Post', 'Scheduled', 'kunafa'],
+      ],
+    },
+    feed: { sp: 'Sponsored', badge: 'Weekend brunch', cta: 'Send message', cap: 'Brunch every Friday and Saturday, 9am to 1pm. Arabic coffee, dates and fresh kunafa.' },
+    l: {
+      sub: 'Business profile · Maps and search',
+      k: [['Profile views', '9.4', 'K'], ['Direction requests', '1,120', ''], ['Calls', '386', '']],
+      chartH: 'Customer actions, last 12 weeks',
+      leg: ['Directions', 'Calls', 'Website'],
+      x: ['W1', 'W4', 'W8', 'W12'],
+      qH: 'Searches that found you',
+      q: [['café near me', '1,240'], ['karak and breakfast', '610'], ['rimal coffee', '480']],
+      pin: 'Rimal Coffee',
+      near: 'You are here',
+    },
+    gbp: {
+      cat: 'Café · Dubai Marina',
+      open: 'Open',
+      closes: '· Closes 11 pm',
+      acts: ['Directions', 'Call', 'Website', 'Book'],
+      postH: 'Latest update',
+      post: 'Saffron latte is back for winter. Try it with fresh kunafa.',
+      rev: 'Lovely coffee and quick service.',
+      reply: 'Reply from the owner',
+      replyT: 'Thank you! See you again soon.',
+    },
+  },
+  ar: {
+    sample: 'بيانات توضيحية',
+    cafe: 'قهوة رمال',
+    s: {
+      sub: 'التواصل الاجتماعي · الإعلانات والمحتوى',
+      ch: ['Instagram', 'Facebook'],
+      k: [['الوصول', '48.6', 'ألف', '+38%'], ['التفاعل', '6.2', '%', '+1.9'], ['محادثات واتساب', '184', '', '+52'], ['متابعون جدد', '1,240', '', '+21%']],
+      chartH: 'الوصول الأسبوعي',
+      l1: 'الإعلانات',
+      l2: 'المنشورات',
+      x: ['أ1', 'أ3', 'أ5', 'أ8'],
+      calH: 'محتوى هذا الأسبوع',
+      cal: [
+        ['الإثنين', 'لاتيه الزعفران عاد', 'ريل', 'نُشر', 'coffee'],
+        ['الأربعاء', 'منيو فطور نهاية الأسبوع', 'منشور متعدد', 'نُشر', 'hero'],
+        ['الخميس', 'فطور من 9 حتى 1 ظهرًا', 'إعلان قصة', 'إعلان نشط', 'dates'],
+        ['السبت', 'كنافة طازجة يوميًا', 'منشور', 'مجدول', 'kunafa'],
+      ],
+    },
+    feed: { sp: 'إعلان ممول', badge: 'فطور نهاية الأسبوع', cta: 'أرسل رسالة', cap: 'فطور كل جمعة وسبت من 9 صباحًا حتى 1 ظهرًا. قهوة عربية وتمر وكنافة طازجة.' },
+    l: {
+      sub: 'الملف التجاري · الخرائط والبحث',
+      k: [['مشاهدات الملف', '9.4', 'ألف'], ['طلبات الاتجاهات', '1,120', ''], ['المكالمات', '386', '']],
+      chartH: 'إجراءات العملاء، آخر 12 أسبوعًا',
+      leg: ['الاتجاهات', 'المكالمات', 'الموقع'],
+      x: ['أ1', 'أ4', 'أ8', 'أ12'],
+      qH: 'عمليات بحث أوصلت إليك',
+      q: [['مقهى قريب مني', '1,240'], ['كرك وفطور', '610'], ['قهوة رمال', '480']],
+      pin: 'قهوة رمال',
+      near: 'موقعك',
+    },
+    gbp: {
+      cat: 'مقهى · دبي مارينا',
+      open: 'مفتوح',
+      closes: '· يغلق 11 مساءً',
+      acts: ['الاتجاهات', 'اتصال', 'الموقع', 'احجز'],
+      postH: 'آخر تحديث',
+      post: 'لاتيه الزعفران عاد لموسم الشتاء. جرّبه مع الكنافة الطازجة.',
+      rev: 'قهوة رائعة وخدمة سريعة.',
+      reply: 'رد من صاحب المقهى',
+      replyT: 'شكرًا لك! نراك قريبًا.',
+    },
+  },
+}[lang];
+
+// Smooth signal lines for the marketing charts (viewBox 0 0 300 100).
+function signal(values: number[], max: number) {
+  const pts = values.map((v, i) => [(i / (values.length - 1)) * 300, 96 - (v / max) * 84] as const);
+  let d = `M${pts[0][0]},${pts[0][1].toFixed(1)}`;
+  for (let i = 1; i < pts.length; i++) {
+    const [x0, y0] = pts[i - 1];
+    const [x1, y1] = pts[i];
+    const cx = (x0 + x1) / 2;
+    d += ` C${cx.toFixed(1)},${y0.toFixed(1)} ${cx.toFixed(1)},${y1.toFixed(1)} ${x1.toFixed(1)},${y1.toFixed(1)}`;
+  }
+  return { line: d, area: `${d} L300,100 L0,100 Z` };
+}
+// Weekly reach, stacked: ads and organic, as % of the chart height (rounded to 5s for CSS classes).
+const weekly = [[8, 22], [12, 24], [15, 23], [19, 26], [22, 27], [26, 29], [30, 31], [35, 33]];
+const toH = (v: number) => Math.round((v / 70) * 20) * 5;
+const weeks = weekly.map(([a, o]) => [toH(a), toH(o)]);
+const trend = weeks.map(([a, o], i) => `${i ? 'L' : 'M'}${(((i + 0.5) / 8) * 300).toFixed(1)},${100 - a - o - 6}`).join(' ');
+const sparks = [
+  signal([3, 4, 4, 6, 5, 7, 9, 10], 11).line,
+  signal([5, 4, 6, 6, 8, 7, 9, 10], 11).line,
+  signal([2, 3, 3, 5, 6, 6, 8, 9], 11).line,
+  signal([9, 8, 8, 7, 6, 6, 5, 5], 11).line,
+];
+const local = [
+  signal([20, 22, 25, 24, 29, 31, 35, 34, 39, 42, 44, 48], 52),
+  signal([12, 14, 13, 17, 16, 20, 22, 21, 25, 27, 26, 30], 52),
+  signal([8, 9, 9, 11, 10, 13, 14, 16, 15, 18, 19, 21], 52),
+];
 ---
 
 <div class:list={['scene', `scene--${scene}`]} data-scene role="img" aria-label={label}>
@@ -822,6 +942,298 @@ const bars = [40, 55, 48, 70, 62, 88, 76];
             </span>
             <div class="mscreen" data-live-view>
               <LiveSite kind="property" lang={lang} mobile />
+            </div>
+          </div>
+        </div>
+      )
+    }
+
+    {
+      scene === 'social' && (
+        <div class="duo">
+          <div class="laptop" data-step="1">
+            <div class="lid">
+              <span class="cam" />
+              <div class="screen mk-screen">
+                <div class="mk mk--light mk--social">
+                  <div class="mk-top">
+                    <span class="mk-brand">
+                      <span class="mk-logo">R</span>
+                      <span class="mk-name">
+                        <b>{mk.cafe}</b>
+                        <small>{mk.s.sub}</small>
+                      </span>
+                    </span>
+                    <span class="mk-tags" dir="ltr">
+                      {mk.s.ch.map((c) => <span class="mk-tag">{c}</span>)}
+                    </span>
+                    <span class="mk-sample">{mk.sample}</span>
+                  </div>
+                  <div class="mk-kpis mk-kpis--4">
+                    {mk.s.k.map(([label, val, unit, delta], i) => (
+                      <div class="mk-k" data-step="2">
+                        <span class="mk-kl">{label}</span>
+                        <span class="mk-kv">
+                          <b dir="ltr">
+                            {val}
+                            <i>{unit}</i>
+                          </b>
+                          <small class="mk-up" dir="ltr">{delta}</small>
+                        </span>
+                        <svg class="mk-spark" viewBox="0 0 300 100" preserveAspectRatio="none">
+                          <path d={sparks[i]} pathLength="1" data-fx="draw" />
+                        </svg>
+                      </div>
+                    ))}
+                  </div>
+                  <div class="mk-grid mk-grid--social">
+                    <div class="mk-card mk-chart" data-step="3">
+                      <div class="mk-ch">
+                        <b>{mk.s.chartH}</b>
+                        <span class="mk-legend">
+                          <span><i class="mk-sw mk-sw--l1" />{mk.s.l1}</span>
+                          <span><i class="mk-sw mk-sw--l3" />{mk.s.l2}</span>
+                        </span>
+                      </div>
+                      <div class="mk-barplot" dir="ltr">
+                        {weeks.map(([ads, org]) => (
+                          <span class="mk-wk" data-fx="grow-y">
+                            <i class:list={['mk-b', 'mk-b--ads', `h${ads}`]} />
+                            <i class:list={['mk-b', 'mk-b--org', `h${org}`]} />
+                          </span>
+                        ))}
+                        <svg viewBox="0 0 300 100" preserveAspectRatio="none" class="mk-trend">
+                          <path d={trend} data-fx="fade" />
+                        </svg>
+                      </div>
+                      <div class="mk-x" dir="ltr">
+                        {mk.s.x.map((d) => <span>{d}</span>)}
+                      </div>
+                    </div>
+                    <div class="mk-card mk-cal" data-step="4">
+                      <b class="mk-sh">{mk.s.calH}</b>
+                      {mk.s.cal.map(([day, title, type, status, img], i) => (
+                        <div class="mk-post" data-step={String(5 + i)}>
+                          <img src={`/demo/alnoor-${img}.webp`} alt="" width="80" height="80" loading="lazy" decoding="async" />
+                          <span class="mk-pt">
+                            <small>
+                              {day} · {type}
+                              <span class:list={['mk-st', `mk-st--${i}`]}>{status}</span>
+                            </small>
+                            <b>{title}</b>
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="base">
+              <span class="notch-b" />
+            </div>
+          </div>
+          <div class="mphone" data-step="9" data-fx="pop">
+            <span class="island" />
+            <span class="sbar" dir="ltr">
+              <b>9:41</b>
+              <span class="sig">
+                <i />
+                <i />
+                <i />
+              </span>
+            </span>
+            <div class="mscreen">
+              <div class="mk-feed">
+                <span class="mk-feed-top">
+                  <span class="mk-logo">R</span>
+                  <span class="mk-name">
+                    <b>{mk.cafe}</b>
+                    <small>{mk.feed.sp}</small>
+                  </span>
+                  <span class="mk-more">···</span>
+                </span>
+                <span class="mk-feed-img">
+                  <img src="/demo/alnoor-coffee.webp" alt="" width="312" height="315" loading="lazy" decoding="async" />
+                  <span class="mk-feed-badge">{mk.feed.badge}</span>
+                </span>
+                <span class="mk-feed-cta">
+                  <span>{mk.feed.cta}</span>
+                  <i>›</i>
+                </span>
+                <span class="mk-feed-icons" dir="ltr">
+                  <svg viewBox="0 0 20 20" class="mk-heart"><path d="M10 17s-6.5-4-6.5-8.5A3.5 3.5 0 0 1 10 6a3.5 3.5 0 0 1 6.5 2.5C16.5 13 10 17 10 17z" /></svg>
+                  <svg viewBox="0 0 20 20"><path d="M4 4h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H8l-4 3V5a1 1 0 0 1 1-1z" /></svg>
+                  <svg viewBox="0 0 20 20"><path d="M3 10 17 3l-4 14-3-6z" /></svg>
+                </span>
+                <span class="mk-feed-cap">
+                  <b>{mk.cafe}</b> {mk.feed.cap}
+                </span>
+                <span class="mk-feed-next">
+                  <span class="mk-feed-top">
+                    <span class="mk-logo">R</span>
+                    <span class="mk-name">
+                      <b>{mk.cafe}</b>
+                    </span>
+                  </span>
+                  <img src="/demo/alnoor-kunafa.webp" alt="" width="450" height="262" loading="lazy" decoding="async" />
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      )
+    }
+
+    {
+      scene === 'local' && (
+        <div class="duo">
+          <div class="laptop" data-step="1">
+            <div class="lid">
+              <span class="cam" />
+              <div class="screen mk-screen">
+                <div class="mk mk--light">
+                  <div class="mk-top">
+                    <span class="mk-brand">
+                      <span class="mk-logo">R</span>
+                      <span class="mk-name">
+                        <b>{mk.cafe}</b>
+                        <small>{mk.l.sub}</small>
+                      </span>
+                    </span>
+                    <span class="mk-sample">{mk.sample}</span>
+                  </div>
+                  <div class="mk-grid mk-grid--local">
+                    <div class="mk-map" data-step="2">
+                      <svg viewBox="0 0 120 150" preserveAspectRatio="xMidYMid slice">
+                        <rect width="120" height="150" class="mk-land" />
+                        <path class="mk-sea" d="M0,0H34C30,22 40,38 32,58C24,80 36,104 26,150H0Z" />
+                        <path class="mk-park" d="M78,96h26v20H78z" />
+                        <path class="mk-road mk-road--main" d="M44,0C40,40 50,90 42,150" />
+                        <path class="mk-road" d="M30,30H120M36,72H120M30,118H120M76,0V150M104,0V150" />
+                        <path class="mk-blocks" d="M50,6h20v18H50zM82,6h18v18H82zM52,38h20v28H52zM82,36h18v12H82zM82,52h18v14H82zM52,80h20v32H52zM50,124h22v20H50zM82,124h18v20H82zM108,40h10v26h-10zM108,80h10v30h-10z" />
+                        <circle class="mk-poi" cx="90" cy="44" r="2.2" />
+                        <circle class="mk-poi" cx="58" cy="128" r="2.2" />
+                        <circle class="mk-poi" cx="112" cy="90" r="2.2" />
+                        <circle class="mk-ring" cx="64" cy="76" r="22" />
+                      </svg>
+                      <span class="mk-pin" data-step="3" data-fx="pop">
+                        <span class="mk-pin-label">
+                          <b>{mk.l.pin}</b>
+                          <small dir="ltr">★ 4.8</small>
+                        </span>
+                        <svg viewBox="0 0 24 30"><path d="M12 29s9-9.3 9-16a9 9 0 0 0-18 0c0 6.7 9 16 9 16z" /><circle cx="12" cy="12.5" r="3.6" /></svg>
+                      </span>
+                    </div>
+                    <div class="mk-col">
+                      <div class="mk-kpis mk-kpis--3">
+                        {mk.l.k.map(([label, val, unit]) => (
+                          <div class="mk-k" data-step="4">
+                            <span class="mk-kl">{label}</span>
+                            <b dir="ltr">
+                              {val}
+                              <i>{unit}</i>
+                            </b>
+                          </div>
+                        ))}
+                      </div>
+                      <div class="mk-card mk-chart" data-step="5">
+                        <div class="mk-ch">
+                          <b>{mk.l.chartH}</b>
+                          <span class="mk-legend">
+                            {mk.l.leg.map((n, i) => (
+                              <span><i class:list={['mk-sw', `mk-sw--l${i + 1}`]} />{n}</span>
+                            ))}
+                          </span>
+                        </div>
+                        <div class="mk-plot mk-plot--short" dir="ltr">
+                          <svg viewBox="0 0 300 100" preserveAspectRatio="none">
+                            <path class="mk-gridl" d="M0,25H300M0,50H300M0,75H300" />
+                            {local.map((s, i) => (
+                              <path class:list={['mk-line', `mk-line--l${i + 1}`]} d={s.line} pathLength="1" data-fx="draw" />
+                            ))}
+                          </svg>
+                        </div>
+                        <div class="mk-x" dir="ltr">
+                          {mk.l.x.map((d) => <span>{d}</span>)}
+                        </div>
+                      </div>
+                      <div class="mk-card" data-step="6">
+                        <b class="mk-sh">{mk.l.qH}</b>
+                        <div class="mk-place mk-place--q">
+                          {mk.l.q.map(([n, v], i) => (
+                            <div class="mk-pr">
+                              <span>{n}</span>
+                              <span class="mk-bar">
+                                <i class:list={['mk-fill', `mk-fill--q${i + 1}`]} data-fx="grow-x" />
+                              </span>
+                              <b dir="ltr">{v}</b>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="base">
+              <span class="notch-b" />
+            </div>
+          </div>
+          <div class="mphone" data-step="7" data-fx="pop">
+            <span class="island" />
+            <span class="sbar" dir="ltr">
+              <b>9:41</b>
+              <span class="sig">
+                <i />
+                <i />
+                <i />
+              </span>
+            </span>
+            <div class="mscreen">
+              <div class="mk-gbp">
+              <span class="mk-gbp-map">
+                <svg viewBox="0 0 120 50" preserveAspectRatio="xMidYMid slice">
+                  <rect width="120" height="50" class="mk-land" />
+                  <path class="mk-sea" d="M0,0H22C18,18 26,32 18,50H0Z" />
+                  <path class="mk-road mk-road--main" d="M34,0C30,20 38,34 32,50" />
+                  <path class="mk-road" d="M20,16H120M24,36H120M70,0V50M100,0V50" />
+                  <path class="mk-blocks" d="M40,2h24v10H40zM76,2h20v10H76zM40,20h24v12H40zM104,20h14v12h-14z" />
+                </svg>
+                <svg class="mk-gbp-pin" viewBox="0 0 24 30"><path d="M12 29s9-9.3 9-16a9 9 0 0 0-18 0c0 6.7 9 16 9 16z" /><circle cx="12" cy="12.5" r="3.6" /></svg>
+              </span>
+              <span class="mk-gbp-body">
+                <span class="mk-gbp-photos">
+                  <img src="/demo/alnoor-coffee.webp" alt="" width="312" height="315" loading="lazy" decoding="async" />
+                  <img src="/demo/alnoor-kunafa.webp" alt="" width="450" height="262" loading="lazy" decoding="async" />
+                </span>
+                <b class="mk-gbp-name">{mk.cafe}</b>
+                <span class="mk-gbp-rate" dir="ltr"><b>4.8</b><span class="mk-stars">★★★★★</span><small>(212)</small></span>
+                <small class="mk-gbp-cat">{mk.gbp.cat}</small>
+                <small class="mk-gbp-open"><b>{mk.gbp.open}</b> {mk.gbp.closes}</small>
+                <span class="mk-gbp-acts">
+                  {mk.gbp.acts.map((a, i) => (
+                    <span class:list={['mk-act', { 'mk-act--on': i === 0 }]}>
+                      <i />
+                      <small>{a}</small>
+                    </span>
+                  ))}
+                </span>
+                <span class="mk-gbp-post">
+                  <small>{mk.gbp.postH}</small>
+                  <span>{mk.gbp.post}</span>
+                </span>
+                <span class="mk-gbp-rev">
+                  <span class="mk-stars" dir="ltr">★★★★★</span>
+                  <span>{mk.gbp.rev}</span>
+                  <span class="mk-gbp-reply">
+                    <small>{mk.gbp.reply}</small>
+                    <span>{mk.gbp.replyT}</span>
+                  </span>
+                </span>
+              </span>
+            </div>
             </div>
           </div>
         </div>
@@ -2728,6 +3140,754 @@ const bars = [40, 55, 48, 70, 62, 88, 76];
     }
     .msgs li:nth-child(3) {
       display: none;
+    }
+  }
+
+  /* ---------- digital marketing: paid social and local profile ---------- */
+  .scene--social { --a: #d85f2a; --a-soft: #fbe6da; --bg1: #f6dcc4; --bg2: #e9a57c; }
+  .scene--local { --a: #d85f2a; --a-soft: #fbe6da; --bg1: #efe3cc; --bg2: #c9d8b8; }
+  .mk-screen {
+    background: #fbf8f2;
+  }
+  .mk {
+    --o: #e0662f;
+    --sand: #c9a66b;
+    --tx: #1a1714;
+    --mut: #7a7065;
+    --card: #fff;
+    --ln: #ece5d9;
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    gap: 0.75em;
+    height: 100%;
+    padding: 1em 1.1em 1.1em;
+    font-size: 2.15cqi;
+    line-height: 1.25;
+    color: var(--tx);
+  }
+  .mk--light {
+    grid-template-rows: auto 1fr;
+  }
+  .mk-top {
+    display: flex;
+    align-items: center;
+    gap: 0.8em;
+  }
+  .mk-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    flex: 1;
+    min-width: 0;
+  }
+  .mk-logo {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.2em;
+    height: 2.2em;
+    border-radius: 0.7em;
+    background: linear-gradient(140deg, #e0662f, #a8431b);
+    color: #fff8ef;
+    font-weight: 800;
+    font-size: 0.95em;
+  }
+  .mk-name {
+    display: grid;
+    min-width: 0;
+    line-height: 1.2;
+  }
+  .mk-name b {
+    font-size: 1.1em;
+    letter-spacing: -0.01em;
+  }
+  .mk-name small {
+    color: var(--mut);
+    font-size: 0.78em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mk-tags {
+    display: flex;
+    gap: 0.35em;
+  }
+  .mk-tag {
+    padding: 0.25em 0.7em;
+    border: 1px solid var(--ln);
+    border-radius: 99px;
+    font-size: 0.74em;
+    color: var(--mut);
+  }
+  .mk-sample {
+    flex: none;
+    padding: 0.25em 0.7em;
+    border-radius: 99px;
+    background: color-mix(in srgb, var(--o) 16%, transparent);
+    color: var(--o);
+    font-size: 0.72em;
+    font-weight: 650;
+  }
+  .mk-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.6em;
+  }
+  .mk-kpis--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .mk-k {
+    position: relative;
+    display: grid;
+    gap: 0.15em;
+    padding: 0.65em 0.75em 0.6em;
+    border-radius: 0.8em;
+    background: var(--card);
+    border: 1px solid var(--ln);
+    overflow: hidden;
+  }
+  .mk-kl {
+    color: var(--mut);
+    font-size: 0.74em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mk-k b {
+    font-size: 1.45em;
+    font-weight: 750;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    justify-self: start;
+  }
+  .mk-k b i {
+    font-style: normal;
+    font-size: 0.55em;
+    font-weight: 600;
+    color: var(--mut);
+    margin-inline-start: 0.1em;
+  }
+  .mk-spark {
+    width: 100%;
+    height: 1.4em;
+    overflow: visible;
+  }
+  .mk-spark path {
+    fill: none;
+    stroke: var(--o);
+    stroke-width: 1.6px;
+    vector-effect: non-scaling-stroke;
+    stroke-linecap: round;
+  }
+  .mk-grid {
+    display: grid;
+    grid-template-columns: 1.65fr 1fr;
+    gap: 0.6em;
+    min-height: 0;
+  }
+  .mk-card {
+    display: grid;
+    align-content: start;
+    gap: 0.55em;
+    padding: 0.8em 0.9em;
+    border-radius: 0.9em;
+    background: var(--card);
+    border: 1px solid var(--ln);
+    min-width: 0;
+  }
+  .mk-ch {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.3em 0.8em;
+  }
+  .mk-ch b,
+  .mk-sh {
+    font-size: 0.86em;
+    font-weight: 650;
+  }
+  .mk-legend {
+    display: flex;
+    gap: 0.8em;
+    color: var(--mut);
+    font-size: 0.7em;
+  }
+  .mk-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+  }
+  .mk-sw {
+    width: 0.9em;
+    height: 0.22em;
+    border-radius: 99px;
+    background: var(--o);
+  }
+  .mk-sw--l1 { background: var(--o); }
+  .mk-sw--l2 { background: #1a1714; }
+  .mk-sw--l3 { background: var(--sand); }
+  .mk-plot {
+    position: relative;
+    height: 9.5em;
+  }
+  .mk-plot--short {
+    height: 5.6em;
+  }
+  .mk-plot svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .mk-gridl {
+    stroke: var(--ln);
+    stroke-width: 1px;
+    vector-effect: non-scaling-stroke;
+    stroke-dasharray: 2 3;
+  }
+  .mk-line {
+    fill: none;
+    stroke: var(--o);
+    stroke-width: 2.4px;
+    vector-effect: non-scaling-stroke;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .mk-line--l2 {
+    stroke: #1a1714;
+    stroke-width: 1.8px;
+  }
+  .mk-line--l3 {
+    stroke: var(--sand);
+    stroke-width: 1.8px;
+  }
+  .mk-x {
+    display: flex;
+    justify-content: space-between;
+    color: var(--mut);
+    font-size: 0.66em;
+  }
+  .mk-place {
+    display: grid;
+    gap: 0.45em;
+    margin-bottom: 0.3em;
+  }
+  .mk-pr {
+    display: grid;
+    grid-template-columns: 4.6em 1fr 2.4em;
+    align-items: center;
+    gap: 0.5em;
+    font-size: 0.78em;
+  }
+  .mk-place--q .mk-pr {
+    grid-template-columns: 9.5em 1fr 2.8em;
+  }
+  .mk-pr > span:first-child {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mk-pr b {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+  .mk-bar {
+    display: block;
+    height: 0.5em;
+    border-radius: 99px;
+    background: color-mix(in srgb, var(--tx) 9%, transparent);
+    overflow: hidden;
+  }
+  .mk-fill {
+    display: block;
+    height: 100%;
+    border-radius: 99px;
+    background: var(--o);
+    transform-origin: left;
+  }
+  [dir='rtl'] .mk-fill {
+    transform-origin: right;
+  }
+  .mk-fill--q1 { width: 100%; }
+  .mk-fill--q2 { width: 49%; background: #1a1714; }
+  .mk-fill--q3 { width: 39%; background: var(--sand); }
+
+  /* local profile: map + stats */
+  .mk-grid--local {
+    grid-template-columns: 0.85fr 1.5fr;
+  }
+  .mk-col {
+    display: grid;
+    align-content: start;
+    gap: 0.6em;
+    min-width: 0;
+  }
+  .mk-map {
+    position: relative;
+    border-radius: 0.9em;
+    overflow: hidden;
+    border: 1px solid var(--ln);
+  }
+  .mk-map > svg,
+  .mk-gbp-map > svg:first-child {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .mk-land { fill: #f1ebdf; }
+  .mk-sea { fill: #cfe0e4; }
+  .mk-park { fill: #d6e3c4; }
+  .mk-road {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2.2;
+  }
+  .mk-road--main {
+    stroke: #f2d2b3;
+    stroke-width: 4;
+  }
+  .mk-blocks { fill: #e6dece; }
+  .mk-poi { fill: #b9ad9b; }
+  .mk-ring {
+    fill: color-mix(in srgb, #e0662f 8%, transparent);
+    stroke: #e0662f;
+    stroke-width: 0.5;
+    stroke-dasharray: 2 2;
+  }
+  .mk-pin {
+    position: absolute;
+    left: 53%;
+    top: 50.6%;
+    display: grid;
+    justify-items: center;
+    transform: translate(-50%, -100%);
+  }
+  .mk-pin svg,
+  .mk-gbp-pin {
+    width: 1.9em;
+    height: 2.4em;
+    filter: drop-shadow(0 0.25em 0.3em rgb(26 23 20 / 0.3));
+  }
+  .mk-pin svg path,
+  .mk-gbp-pin path {
+    fill: #e0662f;
+  }
+  .mk-pin svg circle,
+  .mk-gbp-pin circle {
+    fill: #fff8ef;
+  }
+  .mk-pin-label {
+    display: grid;
+    margin-bottom: 0.3em;
+    padding: 0.35em 0.6em;
+    border-radius: 0.6em;
+    background: #1a1714;
+    color: #f8f4ec;
+    font-size: 0.74em;
+    line-height: 1.2;
+    white-space: nowrap;
+    text-align: center;
+  }
+  .mk-pin-label small {
+    color: #f3b58f;
+  }
+
+  /* paid social and content: stacked weekly bars, content calendar, feed post */
+  .mk--social {
+    grid-template-rows: auto auto 1fr;
+  }
+  .mk--social .mk-chart {
+    grid-template-rows: auto 1fr auto;
+    align-content: stretch;
+  }
+  .mk--social .mk-barplot {
+    height: auto;
+    min-height: 7em;
+  }
+  .mk-kv {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4em;
+    min-width: 0;
+  }
+  .mk-up {
+    padding: 0.05em 0.4em;
+    border-radius: 99px;
+    background: #e3f3e6;
+    color: #15803d;
+    font-size: 0.68em;
+    font-weight: 650;
+    white-space: nowrap;
+  }
+  .mk-grid--social {
+    grid-template-columns: 1.25fr 1fr;
+  }
+  .mk-barplot {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    align-items: end;
+    gap: 0 0.55em;
+    height: 9em;
+    padding-top: 0.6em;
+    border-bottom: 1px solid var(--ln);
+    background: repeating-linear-gradient(180deg, transparent 0 calc(25% - 1px), var(--ln) calc(25% - 1px) 25%);
+  }
+  .mk-wk {
+    display: flex;
+    flex-direction: column-reverse;
+    height: 100%;
+    gap: 0.12em;
+    transform-origin: bottom;
+  }
+  .mk-b {
+    display: block;
+    border-radius: 0.25em;
+  }
+  .mk-b--org {
+    background: var(--sand);
+    opacity: 0.75;
+  }
+  .mk-b--ads {
+    background: linear-gradient(180deg, #ef7a43, #d2561f);
+    border-radius: 0 0 0.25em 0.25em;
+  }
+  .mk-wk:last-of-type .mk-b--ads {
+    box-shadow: 0 0 0 0.15em color-mix(in srgb, var(--o) 25%, transparent);
+  }
+  .mk-b.h10 { height: 10%; }
+  .mk-b.h15 { height: 15%; }
+  .mk-b.h20 { height: 20%; }
+  .mk-b.h25 { height: 25%; }
+  .mk-b.h30 { height: 30%; }
+  .mk-b.h35 { height: 35%; }
+  .mk-b.h40 { height: 40%; }
+  .mk-b.h45 { height: 45%; }
+  .mk-b.h50 { height: 50%; }
+  .mk-trend {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .mk-trend path {
+    fill: none;
+    stroke: #1a1714;
+    stroke-width: 1.4px;
+    stroke-dasharray: 4 3;
+    vector-effect: non-scaling-stroke;
+  }
+  .mk-cal {
+    gap: 0.45em;
+  }
+  .mk-post {
+    display: grid;
+    grid-template-columns: 2.3em 1fr;
+    align-items: center;
+    gap: 0.55em;
+    padding: 0.3em;
+    border-radius: 0.6em;
+    background: #fbf8f2;
+  }
+  .mk-post img {
+    width: 2.3em;
+    height: 2.3em;
+    border-radius: 0.45em;
+    object-fit: cover;
+  }
+  .mk-pt {
+    display: grid;
+    min-width: 0;
+    line-height: 1.2;
+  }
+  .mk-pt small {
+    color: var(--mut);
+    font-size: 0.66em;
+  }
+  .mk-pt b {
+    font-size: 0.76em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mk-st {
+    margin-inline-start: 0.3em;
+    padding: 0.05em 0.5em;
+    border-radius: 99px;
+    font-size: 0.92em;
+    font-weight: 650;
+    white-space: nowrap;
+    background: #e3f3e6;
+    color: #15803d;
+  }
+  .mk-st--2 {
+    background: var(--o);
+    color: #fff8ef;
+  }
+  .mk-st--3 {
+    background: #efe8dc;
+    color: #6b5f50;
+  }
+
+  /* phone: social feed with a sponsored post */
+  .mk-feed {
+    display: grid;
+    align-content: start;
+    gap: 0.45em;
+    height: 100%;
+    background: #fff;
+    font-size: 5.8cqi;
+    line-height: 1.3;
+    color: #1a1714;
+  }
+  .mk-feed-top {
+    display: flex;
+    align-items: center;
+    gap: 0.45em;
+    padding: 0.5em 0.7em 0;
+  }
+  .mk-feed-top .mk-logo {
+    width: 1.8em;
+    height: 1.8em;
+    border-radius: 50%;
+    font-size: 0.9em;
+  }
+  .mk-feed-top .mk-name {
+    flex: 1;
+  }
+  .mk-feed-top .mk-name b {
+    font-size: 0.85em;
+  }
+  .mk-feed-top .mk-name small {
+    color: #7a7065;
+    font-size: 0.68em;
+  }
+  .mk-more {
+    color: #7a7065;
+  }
+  .mk-feed-img {
+    position: relative;
+    display: block;
+    aspect-ratio: 1;
+    overflow: hidden;
+  }
+  .mk-feed-img img,
+  .mk-feed-next img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .mk-feed-badge {
+    position: absolute;
+    inset-inline-start: 0.6em;
+    bottom: 0.6em;
+    padding: 0.3em 0.7em;
+    border-radius: 99px;
+    background: #fff8ef;
+    color: #1a1714;
+    font-size: 0.72em;
+    font-weight: 700;
+  }
+  .mk-feed-cta {
+    display: flex;
+    justify-content: space-between;
+    margin-top: -0.45em;
+    position: relative;
+    padding: 0.55em 0.75em;
+    background: #e0662f;
+    color: #fff8ef;
+    font-size: 0.78em;
+    font-weight: 700;
+  }
+  .mk-feed-cta i {
+    font-style: normal;
+  }
+  [dir='rtl'] .mk-feed-cta i {
+    transform: scaleX(-1);
+  }
+  .mk-feed-icons {
+    display: flex;
+    gap: 0.6em;
+    padding-inline: 0.7em;
+  }
+  [dir='rtl'] .mk-feed-icons {
+    justify-content: flex-end;
+  }
+  .mk-feed-icons svg {
+    width: 1.15em;
+    height: 1.15em;
+    fill: none;
+    stroke: #1a1714;
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+  }
+  .mk-feed-icons .mk-heart {
+    fill: #e0662f;
+    stroke: #e0662f;
+  }
+  .mk-feed-cap {
+    padding-inline: 0.7em;
+    font-size: 0.72em;
+    color: #4a423a;
+  }
+  .mk-feed-cap b {
+    color: #1a1714;
+  }
+  .mk-feed-next {
+    display: grid;
+    gap: 0.4em;
+    margin-top: 0.2em;
+    border-top: 1px solid #efe8dc;
+  }
+  .mk-feed-next img {
+    height: 6em;
+  }
+
+  /* phone: business profile in maps */
+  .mk-gbp {
+    height: 100%;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    background: #fff;
+    font-size: 5.6cqi;
+    line-height: 1.3;
+    color: #1a1714;
+  }
+  .mk-gbp-map {
+    position: relative;
+    display: block;
+    height: 4.6em;
+  }
+  .mk-gbp-pin {
+    position: absolute;
+    left: 58%;
+    top: 30%;
+    width: 1.6em;
+    height: 2em;
+  }
+  .mk-gbp-body {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 0.3em;
+    margin-top: -0.8em;
+    padding: 0.7em 0.8em;
+    border-radius: 1em 1em 0 0;
+    background: #fff;
+    box-shadow: 0 -0.3em 0.8em rgb(0 0 0 / 0.08);
+  }
+  .mk-gbp-photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.25em;
+    grid-template-rows: 3.6em;
+    overflow: hidden;
+    margin-bottom: 0.2em;
+  }
+  .mk-gbp-photos img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+    border-radius: 0.5em;
+  }
+  .mk-gbp-name {
+    font-size: 1.15em;
+    letter-spacing: -0.01em;
+  }
+  .mk-gbp-rate {
+    display: flex;
+    align-items: center;
+    gap: 0.3em;
+    font-size: 0.78em;
+  }
+  [dir='rtl'] .mk-gbp-rate {
+    justify-content: flex-end;
+  }
+  .mk-stars {
+    color: #e0a12f;
+    letter-spacing: 0.02em;
+  }
+  .mk-gbp-rate small,
+  .mk-gbp-cat {
+    color: #7a7065;
+    font-size: 0.78em;
+  }
+  .mk-gbp-rate small {
+    font-size: 1em;
+  }
+  .mk-gbp-open {
+    font-size: 0.78em;
+    color: #7a7065;
+  }
+  .mk-gbp-open b {
+    color: #15803d;
+  }
+  .mk-gbp-acts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.2em;
+    margin-block: 0.35em 0.2em;
+  }
+  .mk-act {
+    display: grid;
+    justify-items: center;
+    gap: 0.2em;
+  }
+  .mk-act i {
+    width: 1.9em;
+    height: 1.9em;
+    border-radius: 50%;
+    border: 1.5px solid #e6dece;
+    background: #fbf8f2;
+  }
+  .mk-act--on i {
+    background: #e0662f;
+    border-color: #e0662f;
+  }
+  .mk-act small {
+    font-size: 0.6em;
+    color: #4a423a;
+    white-space: nowrap;
+  }
+  .mk-gbp-post,
+  .mk-gbp-rev {
+    display: grid;
+    gap: 0.15em;
+    padding: 0.5em 0.6em;
+    border-radius: 0.6em;
+    background: #fbf8f2;
+    font-size: 0.72em;
+  }
+  .mk-gbp-post small {
+    color: #e0662f;
+    font-weight: 700;
+    font-size: 0.85em;
+  }
+  .mk-gbp-reply {
+    display: grid;
+    margin-top: 0.25em;
+    padding-inline-start: 0.6em;
+    border-inline-start: 2px solid #e0662f;
+  }
+  .mk-gbp-reply small {
+    font-weight: 700;
+    font-size: 0.85em;
+  }
+
+  @container (max-width: 34rem) {
+    .mk-kpis--4 .mk-k:nth-child(4),
+    .mk-tags,
+    .mk-legend,
+    .mk-spark {
+      display: none;
+    }
+    .mk-kpis--4 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 </style>
