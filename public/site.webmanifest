@@ -2,7 +2,7 @@
   "name": "DeepTek",
   "short_name": "DeepTek",
   "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }],
-  "theme_color": "#f8f4ec",
-  "background_color": "#f8f4ec",
+  "theme_color": "#faf8f4",
+  "background_color": "#faf8f4",
   "display": "standalone"
 }
