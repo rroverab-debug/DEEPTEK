@@ -82,7 +82,7 @@ const id = 'story-title';
     display: grid;
     gap: 3rem;
   }
-  @media (min-width: 56rem) {
+  @media (min-width: 64rem) {
     .grid {
       grid-template-columns: 1fr 1fr;
       gap: clamp(3rem, 8vw, 9rem);
@@ -91,7 +91,7 @@ const id = 'story-title';
       position: sticky;
       top: calc(var(--header-h) + 2rem);
       align-self: start;
-      min-height: calc(100vh - var(--header-h) - 4rem);
+      min-height: min(calc(100vh - var(--header-h) - 4rem), 52rem);
       display: flex;
       flex-direction: column;
     }
@@ -105,7 +105,7 @@ const id = 'story-title';
   .visual {
     display: none;
   }
-  @media (min-width: 56rem) {
+  @media (min-width: 64rem) {
     .visual {
       display: flex;
       align-items: end;
@@ -167,9 +167,9 @@ const id = 'story-title';
     padding-block: 2.5rem;
     border-top: 1px solid var(--line);
   }
-  @media (min-width: 56rem) {
+  @media (min-width: 64rem) {
     .step {
-      min-height: 70vh;
+      min-height: min(70vh, 36rem);
       transition: opacity 0.5s var(--ease);
     }
     :global(.js) .step:not(.active) {
