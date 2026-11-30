@@ -314,21 +314,22 @@ const mk = {
     sample: 'Sample data',
     cafe: 'Rimal Coffee',
     s: {
-      sub: 'Weekend brunch · Paid social',
+      sub: 'Social media · Ads and content',
       ch: ['Instagram', 'Facebook'],
-      k: [['Reach', '48.6', 'K'], ['Story replies', '312', ''], ['WhatsApp chats', '184', ''], ['Cost per chat', '3.9', ' AED']],
-      chartH: 'Reach, last 14 days',
-      l1: 'Reach',
-      l2: 'Chats',
-      note: 'New Reel',
-      x: ['1 Nov', '5 Nov', '9 Nov', '14 Nov'],
-      placeH: 'Where it ran',
-      place: [['Reels', '46%'], ['Stories', '31%'], ['Feed', '23%']],
-      audH: 'Audience',
-      aud: '3 km around the café',
-      age: 'Ages 21 to 40 · Arabic and English',
+      k: [['Reach', '48.6', 'K', '+38%'], ['Engagement', '6.2', '%', '+1.9'], ['WhatsApp chats', '184', '', '+52'], ['New followers', '1,240', '', '+21%']],
+      chartH: 'Weekly reach',
+      l1: 'Ads',
+      l2: 'Organic posts',
+      x: ['W1', 'W3', 'W5', 'W8'],
+      calH: 'Content this week',
+      cal: [
+        ['Mon', 'Saffron latte is back', 'Reel', 'Posted', 'coffee'],
+        ['Wed', 'Weekend brunch menu', 'Carousel', 'Posted', 'hero'],
+        ['Thu', 'Brunch, 9am to 1pm', 'Story ad', 'Ad live', 'dates'],
+        ['Sat', 'Fresh kunafa, daily', 'Post', 'Scheduled', 'kunafa'],
+      ],
     },
-    story: { sp: 'Sponsored', h: 'Weekend brunch, 9am to 1pm', sub: 'Arabic coffee, dates and fresh kunafa', cta: 'Send message' },
+    feed: { sp: 'Sponsored', badge: 'Weekend brunch', cta: 'Send message', cap: 'Brunch every Friday and Saturday, 9am to 1pm. Arabic coffee, dates and fresh kunafa.' },
     l: {
       sub: 'Business profile · Maps and search',
       k: [['Profile views', '9.4', 'K'], ['Direction requests', '1,120', ''], ['Calls', '386', '']],
@@ -356,21 +357,22 @@ const mk = {
     sample: 'بيانات توضيحية',
     cafe: 'قهوة رمال',
     s: {
-      sub: 'فطور نهاية الأسبوع · إعلانات التواصل',
+      sub: 'التواصل الاجتماعي · الإعلانات والمحتوى',
       ch: ['Instagram', 'Facebook'],
-      k: [['الوصول', '48.6', 'ألف'], ['ردود القصص', '312', ''], ['محادثات واتساب', '184', ''], ['تكلفة المحادثة', '3.9', ' د.إ']],
-      chartH: 'الوصول، آخر 14 يومًا',
-      l1: 'الوصول',
-      l2: 'المحادثات',
-      note: 'ريل جديد',
-      x: ['1 نوفمبر', '5 نوفمبر', '9 نوفمبر', '14 نوفمبر'],
-      placeH: 'أين ظهر الإعلان',
-      place: [['ريلز', '46%'], ['القصص', '31%'], ['الصفحة الرئيسية', '23%']],
-      audH: 'الجمهور',
-      aud: 'ضمن 3 كم حول المقهى',
-      age: 'الأعمار 21 إلى 40 · عربي وإنجليزي',
+      k: [['الوصول', '48.6', 'ألف', '+38%'], ['التفاعل', '6.2', '%', '+1.9'], ['محادثات واتساب', '184', '', '+52'], ['متابعون جدد', '1,240', '', '+21%']],
+      chartH: 'الوصول الأسبوعي',
+      l1: 'الإعلانات',
+      l2: 'المنشورات',
+      x: ['أ1', 'أ3', 'أ5', 'أ8'],
+      calH: 'محتوى هذا الأسبوع',
+      cal: [
+        ['الإثنين', 'لاتيه الزعفران عاد', 'ريل', 'نُشر', 'coffee'],
+        ['الأربعاء', 'منيو فطور نهاية الأسبوع', 'منشور متعدد', 'نُشر', 'hero'],
+        ['الخميس', 'فطور من 9 حتى 1 ظهرًا', 'إعلان قصة', 'إعلان نشط', 'dates'],
+        ['السبت', 'كنافة طازجة يوميًا', 'منشور', 'مجدول', 'kunafa'],
+      ],
     },
-    story: { sp: 'إعلان ممول', h: 'فطور نهاية الأسبوع، من 9 صباحًا حتى 1 ظهرًا', sub: 'قهوة عربية وتمر وكنافة طازجة', cta: 'أرسل رسالة' },
+    feed: { sp: 'إعلان ممول', badge: 'فطور نهاية الأسبوع', cta: 'أرسل رسالة', cap: 'فطور كل جمعة وسبت من 9 صباحًا حتى 1 ظهرًا. قهوة عربية وتمر وكنافة طازجة.' },
     l: {
       sub: 'الملف التجاري · الخرائط والبحث',
       k: [['مشاهدات الملف', '9.4', 'ألف'], ['طلبات الاتجاهات', '1,120', ''], ['المكالمات', '386', '']],
@@ -408,8 +410,11 @@ function signal(values: number[], max: number) {
   }
   return { line: d, area: `${d} L300,100 L0,100 Z` };
 }
-const reach = signal([14, 17, 16, 21, 19, 26, 34, 31, 38, 43, 40, 47, 52, 56], 60);
-const chats = signal([4, 5, 5, 7, 6, 9, 13, 12, 15, 17, 16, 19, 22, 24], 60);
+// Weekly reach, stacked: ads and organic, as % of the chart height (rounded to 5s for CSS classes).
+const weekly = [[8, 22], [12, 24], [15, 23], [19, 26], [22, 27], [26, 29], [30, 31], [35, 33]];
+const toH = (v: number) => Math.round((v / 70) * 20) * 5;
+const weeks = weekly.map(([a, o]) => [toH(a), toH(o)]);
+const trend = weeks.map(([a, o], i) => `${i ? 'L' : 'M'}${(((i + 0.5) / 8) * 300).toFixed(1)},${100 - a - o - 6}`).join(' ');
 const sparks = [
   signal([3, 4, 4, 6, 5, 7, 9, 10], 11).line,
   signal([5, 4, 6, 6, 8, 7, 9, 10], 11).line,
@@ -949,8 +954,8 @@ const local = [
           <div class="laptop" data-step="1">
             <div class="lid">
               <span class="cam" />
-              <div class="screen mk-screen mk-screen--dark">
-                <div class="mk mk--dark">
+              <div class="screen mk-screen">
+                <div class="mk mk--light mk--social">
                   <div class="mk-top">
                     <span class="mk-brand">
                       <span class="mk-logo">R</span>
@@ -965,76 +970,60 @@ const local = [
                     <span class="mk-sample">{mk.sample}</span>
                   </div>
                   <div class="mk-kpis mk-kpis--4">
-                    {mk.s.k.map(([label, val, unit], i) => (
+                    {mk.s.k.map(([label, val, unit, delta], i) => (
                       <div class="mk-k" data-step="2">
                         <span class="mk-kl">{label}</span>
-                        <b dir="ltr">
-                          {val}
-                          <i>{unit}</i>
-                        </b>
-                        <svg class:list={['mk-spark', { 'mk-spark--down': i === 3 }]} viewBox="0 0 300 100" preserveAspectRatio="none">
+                        <span class="mk-kv">
+                          <b dir="ltr">
+                            {val}
+                            <i>{unit}</i>
+                          </b>
+                          <small class="mk-up" dir="ltr">{delta}</small>
+                        </span>
+                        <svg class="mk-spark" viewBox="0 0 300 100" preserveAspectRatio="none">
                           <path d={sparks[i]} pathLength="1" data-fx="draw" />
                         </svg>
                       </div>
                     ))}
                   </div>
-                  <div class="mk-grid">
+                  <div class="mk-grid mk-grid--social">
                     <div class="mk-card mk-chart" data-step="3">
                       <div class="mk-ch">
                         <b>{mk.s.chartH}</b>
                         <span class="mk-legend">
-                          <span><i class="mk-sw mk-sw--1" />{mk.s.l1}</span>
-                          <span><i class="mk-sw mk-sw--2" />{mk.s.l2}</span>
+                          <span><i class="mk-sw mk-sw--l1" />{mk.s.l1}</span>
+                          <span><i class="mk-sw mk-sw--l3" />{mk.s.l2}</span>
                         </span>
                       </div>
-                      <div class="mk-plot" dir="ltr">
-                        <svg viewBox="0 0 300 100" preserveAspectRatio="none">
-                          <defs>
-                            <linearGradient id="mk-reach-fill" x1="0" y1="0" x2="0" y2="1">
-                              <stop offset="0" stop-color="#e0662f" stop-opacity="0.45" />
-                              <stop offset="1" stop-color="#e0662f" stop-opacity="0" />
-                            </linearGradient>
-                          </defs>
-                          <path class="mk-gridl" d="M0,25H300M0,50H300M0,75H300" />
-                          <path class="mk-area" d={reach.area} data-fx="fade" />
-                          <path class="mk-line mk-line--a" d={reach.line} pathLength="1" data-fx="draw" />
-                          <path class="mk-line mk-line--b" d={chats.line} data-fx="fade" />
+                      <div class="mk-barplot" dir="ltr">
+                        {weeks.map(([ads, org]) => (
+                          <span class="mk-wk" data-fx="grow-y">
+                            <i class:list={['mk-b', 'mk-b--ads', `h${ads}`]} />
+                            <i class:list={['mk-b', 'mk-b--org', `h${org}`]} />
+                          </span>
+                        ))}
+                        <svg viewBox="0 0 300 100" preserveAspectRatio="none" class="mk-trend">
+                          <path d={trend} data-fx="fade" />
                         </svg>
-                        <span class="mk-mark mk-mark--reel">
-                          <span class="mk-flag">{mk.s.note}</span>
-                        </span>
-                        <span class="mk-dot mk-dot--end" />
                       </div>
                       <div class="mk-x" dir="ltr">
                         {mk.s.x.map((d) => <span>{d}</span>)}
                       </div>
                     </div>
-                    <div class="mk-card mk-side" data-step="4">
-                      <b class="mk-sh">{mk.s.placeH}</b>
-                      <div class="mk-place">
-                        {mk.s.place.map(([n, v], i) => (
-                          <div class="mk-pr">
-                            <span>{n}</span>
-                            <span class="mk-bar">
-                              <i class:list={['mk-fill', `mk-fill--${i + 1}`]} data-fx="grow-x" />
-                            </span>
-                            <b dir="ltr">{v}</b>
-                          </div>
-                        ))}
-                      </div>
-                      <b class="mk-sh">{mk.s.audH}</b>
-                      <div class="mk-aud">
-                        <svg viewBox="0 0 40 40" class="mk-radar">
-                          <circle cx="20" cy="20" r="18" />
-                          <circle cx="20" cy="20" r="12" />
-                          <circle cx="20" cy="20" r="6" />
-                          <circle cx="20" cy="20" r="2.4" class="mk-radar-c" />
-                        </svg>
-                        <span class="mk-audt">
-                          <b>{mk.s.aud}</b>
-                          <small>{mk.s.age}</small>
-                        </span>
-                      </div>
+                    <div class="mk-card mk-cal" data-step="4">
+                      <b class="mk-sh">{mk.s.calH}</b>
+                      {mk.s.cal.map(([day, title, type, status, img], i) => (
+                        <div class="mk-post" data-step={String(5 + i)}>
+                          <img src={`/demo/alnoor-${img}.webp`} alt="" width="80" height="80" loading="lazy" decoding="async" />
+                          <span class="mk-pt">
+                            <small>
+                              {day} · {type}
+                              <span class:list={['mk-st', `mk-st--${i}`]}>{status}</span>
+                            </small>
+                            <b>{title}</b>
+                          </span>
+                        </div>
+                      ))}
                     </div>
                   </div>
                 </div>
@@ -1044,29 +1033,52 @@ const local = [
               <span class="notch-b" />
             </div>
           </div>
-          <div class="mphone" data-step="5" data-fx="pop">
+          <div class="mphone" data-step="9" data-fx="pop">
             <span class="island" />
-            <div class="mscreen mk-screen-story">
-              <div class="mk-story">
-              <img src="/demo/alnoor-coffee.webp" alt="" width="312" height="315" loading="lazy" decoding="async" />
-              <span class="mk-story-shade" />
-              <span class="mk-bars" dir="ltr"><i class="on" /><i /><i /></span>
-              <span class="mk-story-who">
-                <span class="mk-logo">R</span>
-                <span class="mk-name">
-                  <b>{mk.cafe}</b>
-                  <small>{mk.story.sp}</small>
-                </span>
+            <span class="sbar" dir="ltr">
+              <b>9:41</b>
+              <span class="sig">
+                <i />
+                <i />
+                <i />
               </span>
-              <span class="mk-story-copy">
-                <b>{mk.story.h}</b>
-                <small>{mk.story.sub}</small>
-                <span class="mk-story-cta">
+            </span>
+            <div class="mscreen">
+              <div class="mk-feed">
+                <span class="mk-feed-top">
+                  <span class="mk-logo">R</span>
+                  <span class="mk-name">
+                    <b>{mk.cafe}</b>
+                    <small>{mk.feed.sp}</small>
+                  </span>
+                  <span class="mk-more">···</span>
+                </span>
+                <span class="mk-feed-img">
+                  <img src="/demo/alnoor-coffee.webp" alt="" width="312" height="315" loading="lazy" decoding="async" />
+                  <span class="mk-feed-badge">{mk.feed.badge}</span>
+                </span>
+                <span class="mk-feed-cta">
+                  <span>{mk.feed.cta}</span>
+                  <i>›</i>
+                </span>
+                <span class="mk-feed-icons" dir="ltr">
+                  <svg viewBox="0 0 20 20" class="mk-heart"><path d="M10 17s-6.5-4-6.5-8.5A3.5 3.5 0 0 1 10 6a3.5 3.5 0 0 1 6.5 2.5C16.5 13 10 17 10 17z" /></svg>
                   <svg viewBox="0 0 20 20"><path d="M4 4h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H8l-4 3V5a1 1 0 0 1 1-1z" /></svg>
-                  {mk.story.cta}
+                  <svg viewBox="0 0 20 20"><path d="M3 10 17 3l-4 14-3-6z" /></svg>
                 </span>
-              </span>
-            </div>
+                <span class="mk-feed-cap">
+                  <b>{mk.cafe}</b> {mk.feed.cap}
+                </span>
+                <span class="mk-feed-next">
+                  <span class="mk-feed-top">
+                    <span class="mk-logo">R</span>
+                    <span class="mk-name">
+                      <b>{mk.cafe}</b>
+                    </span>
+                  </span>
+                  <img src="/demo/alnoor-kunafa.webp" alt="" width="450" height="262" loading="lazy" decoding="async" />
+                </span>
+              </div>
             </div>
           </div>
         </div>
@@ -3137,9 +3149,6 @@ const local = [
   .mk-screen {
     background: #fbf8f2;
   }
-  .mk-screen--dark {
-    background: #1a1714;
-  }
   .mk {
     --o: #e0662f;
     --sand: #c9a66b;
@@ -3155,12 +3164,6 @@ const local = [
     font-size: 2.15cqi;
     line-height: 1.25;
     color: var(--tx);
-  }
-  .mk--dark {
-    --tx: #f8f4ec;
-    --mut: #a59a8c;
-    --card: #24201c;
-    --ln: #3a332c;
   }
   .mk--light {
     grid-template-rows: auto 1fr;
@@ -3276,9 +3279,6 @@ const local = [
     vector-effect: non-scaling-stroke;
     stroke-linecap: round;
   }
-  .mk-spark--down path {
-    stroke: var(--sand);
-  }
   .mk-grid {
     display: grid;
     grid-template-columns: 1.65fr 1fr;
@@ -3324,23 +3324,12 @@ const local = [
     border-radius: 99px;
     background: var(--o);
   }
-  .mk-sw--2 {
-    background: repeating-linear-gradient(90deg, var(--tx) 0 0.2em, transparent 0.2em 0.35em);
-  }
   .mk-sw--l1 { background: var(--o); }
   .mk-sw--l2 { background: #1a1714; }
   .mk-sw--l3 { background: var(--sand); }
   .mk-plot {
     position: relative;
     height: 9.5em;
-  }
-  .mk--dark .mk-chart {
-    grid-template-rows: auto 1fr auto;
-    align-content: stretch;
-  }
-  .mk--dark .mk-plot {
-    height: auto;
-    min-height: 7em;
   }
   .mk-plot--short {
     height: 5.6em;
@@ -3357,9 +3346,6 @@ const local = [
     vector-effect: non-scaling-stroke;
     stroke-dasharray: 2 3;
   }
-  .mk-area {
-    fill: url(#mk-reach-fill);
-  }
   .mk-line {
     fill: none;
     stroke: var(--o);
@@ -3368,12 +3354,6 @@ const local = [
     stroke-linecap: round;
     stroke-linejoin: round;
   }
-  .mk-line--b {
-    stroke: var(--tx);
-    stroke-width: 1.4px;
-    stroke-dasharray: 3 4;
-    opacity: 0.7;
-  }
   .mk-line--l2 {
     stroke: #1a1714;
     stroke-width: 1.8px;
@@ -3381,35 +3361,6 @@ const local = [
   .mk-line--l3 {
     stroke: var(--sand);
     stroke-width: 1.8px;
-  }
-  /* "New Reel" marker at day 7 of 14. */
-  .mk-mark {
-    position: absolute;
-    inset-block: 0;
-    left: 46.2%;
-    border-left: 1px dashed color-mix(in srgb, var(--tx) 35%, transparent);
-  }
-  .mk-flag {
-    position: absolute;
-    top: -0.2em;
-    left: 0.4em;
-    padding: 0.15em 0.5em;
-    border-radius: 99px;
-    background: var(--tx);
-    color: var(--card);
-    font-size: 0.66em;
-    font-weight: 650;
-    white-space: nowrap;
-  }
-  .mk-dot--end {
-    position: absolute;
-    right: -0.35em;
-    top: calc(96% - 78.4% - 0.35em);
-    width: 0.7em;
-    height: 0.7em;
-    border-radius: 50%;
-    background: var(--o);
-    box-shadow: 0 0 0 0.3em color-mix(in srgb, var(--o) 30%, transparent);
   }
   .mk-x {
     display: flex;
@@ -3458,40 +3409,9 @@ const local = [
   [dir='rtl'] .mk-fill {
     transform-origin: right;
   }
-  .mk-fill--1 { width: 92%; }
-  .mk-fill--2 { width: 62%; background: color-mix(in srgb, var(--o) 70%, var(--sand)); }
-  .mk-fill--3 { width: 46%; background: var(--sand); }
   .mk-fill--q1 { width: 100%; }
   .mk-fill--q2 { width: 49%; background: #1a1714; }
   .mk-fill--q3 { width: 39%; background: var(--sand); }
-  .mk-aud {
-    display: flex;
-    align-items: center;
-    gap: 0.6em;
-  }
-  .mk-radar {
-    flex: none;
-    width: 3.2em;
-    height: 3.2em;
-  }
-  .mk-radar circle {
-    fill: color-mix(in srgb, var(--o) 10%, transparent);
-    stroke: color-mix(in srgb, var(--o) 55%, transparent);
-    stroke-width: 0.6;
-  }
-  .mk-radar .mk-radar-c {
-    fill: var(--o);
-    stroke: none;
-  }
-  .mk-audt {
-    display: grid;
-    gap: 0.15em;
-    font-size: 0.78em;
-  }
-  .mk-audt small {
-    color: var(--mut);
-    font-size: 0.88em;
-  }
 
   /* local profile: map + stats */
   .mk-grid--local {
@@ -3573,101 +3493,258 @@ const local = [
     color: #f3b58f;
   }
 
-  /* phone: story ad */
-  .mk-screen-story {
-    grid-row: 1 / -1;
-    border-radius: 1.45em;
+  /* paid social and content: stacked weekly bars, content calendar, feed post */
+  .mk--social {
+    grid-template-rows: auto auto 1fr;
   }
-  .mk-story {
+  .mk--social .mk-chart {
+    grid-template-rows: auto 1fr auto;
+    align-content: stretch;
+  }
+  .mk--social .mk-barplot {
+    height: auto;
+    min-height: 7em;
+  }
+  .mk-kv {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4em;
+    min-width: 0;
+  }
+  .mk-up {
+    padding: 0.05em 0.4em;
+    border-radius: 99px;
+    background: #e3f3e6;
+    color: #15803d;
+    font-size: 0.68em;
+    font-weight: 650;
+    white-space: nowrap;
+  }
+  .mk-grid--social {
+    grid-template-columns: 1.25fr 1fr;
+  }
+  .mk-barplot {
     position: relative;
-    height: 100%;
-    background: #1a1714;
-    font-size: 6cqi;
-    color: #fff;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    align-items: end;
+    gap: 0 0.55em;
+    height: 9em;
+    padding-top: 0.6em;
+    border-bottom: 1px solid var(--ln);
+    background: repeating-linear-gradient(180deg, transparent 0 calc(25% - 1px), var(--ln) calc(25% - 1px) 25%);
   }
-  .mk-story img {
+  .mk-wk {
+    display: flex;
+    flex-direction: column-reverse;
+    height: 100%;
+    gap: 0.12em;
+    transform-origin: bottom;
+  }
+  .mk-b {
+    display: block;
+    border-radius: 0.25em;
+  }
+  .mk-b--org {
+    background: var(--sand);
+    opacity: 0.75;
+  }
+  .mk-b--ads {
+    background: linear-gradient(180deg, #ef7a43, #d2561f);
+    border-radius: 0 0 0.25em 0.25em;
+  }
+  .mk-wk:last-of-type .mk-b--ads {
+    box-shadow: 0 0 0 0.15em color-mix(in srgb, var(--o) 25%, transparent);
+  }
+  .mk-b.h10 { height: 10%; }
+  .mk-b.h15 { height: 15%; }
+  .mk-b.h20 { height: 20%; }
+  .mk-b.h25 { height: 25%; }
+  .mk-b.h30 { height: 30%; }
+  .mk-b.h35 { height: 35%; }
+  .mk-b.h40 { height: 40%; }
+  .mk-b.h45 { height: 45%; }
+  .mk-b.h50 { height: 50%; }
+  .mk-trend {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .mk-trend path {
+    fill: none;
+    stroke: #1a1714;
+    stroke-width: 1.4px;
+    stroke-dasharray: 4 3;
+    vector-effect: non-scaling-stroke;
+  }
+  .mk-cal {
+    gap: 0.45em;
+  }
+  .mk-post {
+    display: grid;
+    grid-template-columns: 2.3em 1fr;
+    align-items: center;
+    gap: 0.55em;
+    padding: 0.3em;
+    border-radius: 0.6em;
+    background: #fbf8f2;
+  }
+  .mk-post img {
+    width: 2.3em;
+    height: 2.3em;
+    border-radius: 0.45em;
     object-fit: cover;
-    object-position: 40% 50%;
   }
-  .mk-story-shade {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgb(0 0 0 / 0.45) 0%, transparent 28%, transparent 45%, rgb(20 14 8 / 0.88) 78%);
+  .mk-pt {
+    display: grid;
+    min-width: 0;
+    line-height: 1.2;
   }
-  .mk-bars {
-    position: absolute;
-    top: 2.6em;
-    inset-inline: 0.8em;
-    display: flex;
-    gap: 0.25em;
+  .mk-pt small {
+    color: var(--mut);
+    font-size: 0.66em;
   }
-  .mk-bars i {
-    flex: 1;
-    height: 0.18em;
+  .mk-pt b {
+    font-size: 0.76em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mk-st {
+    margin-inline-start: 0.3em;
+    padding: 0.05em 0.5em;
     border-radius: 99px;
-    background: rgb(255 255 255 / 0.4);
+    font-size: 0.92em;
+    font-weight: 650;
+    white-space: nowrap;
+    background: #e3f3e6;
+    color: #15803d;
   }
-  .mk-bars .on {
+  .mk-st--2 {
+    background: var(--o);
+    color: #fff8ef;
+  }
+  .mk-st--3 {
+    background: #efe8dc;
+    color: #6b5f50;
+  }
+
+  /* phone: social feed with a sponsored post */
+  .mk-feed {
+    display: grid;
+    align-content: start;
+    gap: 0.45em;
+    height: 100%;
     background: #fff;
+    font-size: 5.8cqi;
+    line-height: 1.3;
+    color: #1a1714;
   }
-  .mk-story-who {
-    position: absolute;
-    top: 3.3em;
-    inset-inline: 0.8em;
+  .mk-feed-top {
     display: flex;
     align-items: center;
     gap: 0.45em;
+    padding: 0.5em 0.7em 0;
+  }
+  .mk-feed-top .mk-logo {
+    width: 1.8em;
+    height: 1.8em;
+    border-radius: 50%;
     font-size: 0.9em;
   }
-  .mk-story-who .mk-logo {
-    width: 1.9em;
-    height: 1.9em;
-    border-radius: 50%;
-    border: 1.5px solid #fff;
+  .mk-feed-top .mk-name {
+    flex: 1;
   }
-  .mk-story-who small {
-    color: rgb(255 255 255 / 0.8);
-    font-size: 0.75em;
+  .mk-feed-top .mk-name b {
+    font-size: 0.85em;
   }
-  .mk-story-copy {
+  .mk-feed-top .mk-name small {
+    color: #7a7065;
+    font-size: 0.68em;
+  }
+  .mk-more {
+    color: #7a7065;
+  }
+  .mk-feed-img {
+    position: relative;
+    display: block;
+    aspect-ratio: 1;
+    overflow: hidden;
+  }
+  .mk-feed-img img,
+  .mk-feed-next img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .mk-feed-badge {
     position: absolute;
-    inset-inline: 0.9em;
-    bottom: 1em;
-    display: grid;
-    gap: 0.35em;
-  }
-  .mk-story-copy b {
-    font-size: 1.25em;
-    line-height: 1.12;
-    letter-spacing: -0.02em;
-  }
-  .mk-story-copy small {
-    font-size: 0.78em;
-    color: rgb(255 255 255 / 0.85);
-  }
-  .mk-story-cta {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.4em;
-    margin-top: 0.5em;
-    padding: 0.6em;
+    inset-inline-start: 0.6em;
+    bottom: 0.6em;
+    padding: 0.3em 0.7em;
     border-radius: 99px;
     background: #fff8ef;
     color: #1a1714;
+    font-size: 0.72em;
     font-weight: 700;
-    font-size: 0.85em;
   }
-  .mk-story-cta svg {
-    width: 1.1em;
-    height: 1.1em;
+  .mk-feed-cta {
+    display: flex;
+    justify-content: space-between;
+    margin-top: -0.45em;
+    position: relative;
+    padding: 0.55em 0.75em;
+    background: #e0662f;
+    color: #fff8ef;
+    font-size: 0.78em;
+    font-weight: 700;
+  }
+  .mk-feed-cta i {
+    font-style: normal;
+  }
+  [dir='rtl'] .mk-feed-cta i {
+    transform: scaleX(-1);
+  }
+  .mk-feed-icons {
+    display: flex;
+    gap: 0.6em;
+    padding-inline: 0.7em;
+  }
+  [dir='rtl'] .mk-feed-icons {
+    justify-content: flex-end;
+  }
+  .mk-feed-icons svg {
+    width: 1.15em;
+    height: 1.15em;
     fill: none;
+    stroke: #1a1714;
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+  }
+  .mk-feed-icons .mk-heart {
+    fill: #e0662f;
     stroke: #e0662f;
-    stroke-width: 2;
+  }
+  .mk-feed-cap {
+    padding-inline: 0.7em;
+    font-size: 0.72em;
+    color: #4a423a;
+  }
+  .mk-feed-cap b {
+    color: #1a1714;
+  }
+  .mk-feed-next {
+    display: grid;
+    gap: 0.4em;
+    margin-top: 0.2em;
+    border-top: 1px solid #efe8dc;
+  }
+  .mk-feed-next img {
+    height: 6em;
   }
 
   /* phone: business profile in maps */

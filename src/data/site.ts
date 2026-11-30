@@ -313,13 +313,13 @@ export const projects: Project[] = [
   {
     slug: 'cafe-social-ads',
     category: 'marketing',
-    title: 'Instagram and Facebook ads for a neighbourhood cafe',
+    title: 'Social media ads and content for a cafe',
     sector: 'Cafes and restaurants',
-    services: ['Meta Ads', 'Content', 'WhatsApp'],
+    services: ['Meta Ads', 'Social media management', 'Content'],
     summary:
-      'A cafe posting on Instagram most days, boosting posts at random and unsure whether any of it brought people through the door.',
+      'A cafe posting on Instagram when someone had time, boosting posts at random, with no plan and no idea which posts brought customers in.',
     outcome:
-      'Short Reels and Stories aimed at people within a few kilometres, with a Send message button that opens WhatsApp and weekly reach and chat reports.',
+      'A weekly content calendar of Reels, carousels and Stories, paid ads aimed at people nearby with a Send message button to WhatsApp, and one simple monthly report on reach, engagement and chats.',
     scene: 'social',
   },
   {
