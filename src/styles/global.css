@@ -1,26 +1,26 @@
-/* DeepTek design system: ivory, charcoal and logo orange (60-30-10).
+/* DeepTek design system: ivory, logo navy and logo orange (60-30-10).
    Bold tight headings, bracketed labels, rounded cards and dark rounded panels. */
 @import '@fontsource-variable/inter-tight/wght.css';
 @import '@fontsource-variable/jetbrains-mono/wght.css';
 @import '@fontsource-variable/noto-kufi-arabic/wght.css';
 
 :root {
-  /* Colour: 60-30-10.
-     60% ivory surfaces, 30% warm charcoal (text and dark sections),
-     10% the orange from the logo for actions and small accents. */
+  /* Colour: 60-30-10, taken from the brand logo.
+     60% ivory surfaces, 30% logo navy #001627 (text and dark sections),
+     10% the logo orange #F84F16 for actions and small accents. */
   --paper: #faf8f4; /* soft off-white with a faint warm touch, main background */
   --paper-2: #fffefb; /* near-white: cards and panels sit on --paper */
-  --ink: #1a1714; /* warm charcoal, 16.3:1 on --paper */
-  --ink-2: #3a342e;
-  --muted: #5e564c; /* 6.6:1 on --paper, 7.1:1 on --paper-2 */
-  --line: #e5e0d7;
-  --night: #1a1714;
-  --night-2: #252019;
-  --night-line: #3a332b;
-  --night-muted: #b9b0a3; /* 8.3:1 on --night */
-  --accent: #d85f2a; /* logo orange: shapes, lines and large text; 4.8:1 on --night */
-  --accent-strong: #b0461a; /* orange for small text and buttons, 5.1:1 on --paper */
-  --on-accent: #faf8f4; /* text on --accent-strong, 5.1:1 */
+  --ink: #001627; /* logo navy ("eeptek"), 17.3:1 on --paper */
+  --ink-2: #1c2f40;
+  --muted: #526170; /* navy grey, 6.0:1 on --paper, 6.3:1 on --paper-2 */
+  --line: #e0e2e3;
+  --night: #001627; /* logo navy */
+  --night-2: #0b2236;
+  --night-line: #1f3a52;
+  --night-muted: #a9b6c3; /* 8.9:1 on --night */
+  --accent: #f84f16; /* exact logo orange: headline words, brackets, lines, shapes; 5.4:1 on --night, 3.2:1 on --paper (large text only) */
+  --accent-strong: #c73b0b; /* same orange, a shade deeper, for small text and buttons on ivory, 4.9:1 on --paper */
+  --on-accent: #faf8f4; /* text on --accent-strong, 4.9:1 */
   --focus: var(--accent-strong);
 
   /* Type */
@@ -224,7 +224,7 @@ ol[role='list'] {
 }
 
 /* One highlighted word in big headings, in the logo orange.
-   Only used on large text, where it passes contrast (3.4:1 on ivory). */
+   Only used on large text, where it passes contrast (3.2:1 on ivory, 5.4:1 on navy). */
 .hl {
   color: var(--accent);
 }
