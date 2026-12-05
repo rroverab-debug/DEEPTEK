@@ -197,10 +197,31 @@ const story = t.story;
     font-size: var(--fs-lg);
     max-width: 44ch;
   }
+  /* Five facts: one column on phones, then three over two (the last two
+     share the row evenly), then all five in one row. Never a lone fact. */
   .fact-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
     gap: 2.5rem 2rem;
+  }
+  @media (min-width: 40rem) {
+    .fact-grid {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .fact-grid div {
+      grid-column: span 2;
+    }
+    .fact-grid div:nth-child(n + 4) {
+      grid-column: span 3;
+    }
+  }
+  @media (min-width: 80rem) {
+    .fact-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+    .fact-grid div,
+    .fact-grid div:nth-child(n + 4) {
+      grid-column: auto;
+    }
   }
   .fact-grid div {
     display: grid;

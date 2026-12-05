@@ -167,7 +167,7 @@ While the site is still being finished it can be previewed on Vercel's free Hobb
 1. vercel.com → Add New → Project → import the `deeptek` GitHub repository.
 2. Leave the detected settings (Astro, `npm run build`, output `dist`) and deploy. Every push to `main` redeploys.
 
-Limits on Vercel: the contact form endpoint (`functions/api/contact.ts`) is a Cloudflare Pages Function and does not run there, so the form shows an error; email, phone and WhatsApp links work. Remove `vercel.json` (or ignore it) when moving to Cloudflare Pages.
+Limits on Vercel: the contact form endpoint (`functions/api/contact.ts`) is a Cloudflare Pages Function and does not run there, so sending fails there. When it fails (here or anywhere), the form offers to send the same message on WhatsApp or by email, already filled in, so no enquiry is lost. Remove `vercel.json` (or ignore it) when moving to Cloudflare Pages.
 
 ## Visitor analytics
 
@@ -182,22 +182,32 @@ Use Cloudflare Web Analytics. It is free, sets no cookies and stores no personal
 `deeptek.ae` is used as a placeholder in `astro.config.mjs`, `src/data/site.ts`, `public/robots.txt` and the email addresses.
 
 1. Check availability and ownership. `.ae` domains are registered through accredited registrars under the TDRA/.aeDA rules, which may require a UAE trade licence or trademark. `.com` can be registered anywhere (Cloudflare Registrar sells at cost).
-2. If you use `deeptek.com` instead, set `SITE_URL=https://deeptek.com`, and update `site.url` and `site.email` in `src/data/site.ts` and the sitemap line in `public/robots.txt`.
+2. If you use `deeptek.com` instead, set `SITE_URL=https://deeptek.com` (canonical links, sitemap and `site.url` all follow it), then update `site.email` in `src/data/site.ts` and the sitemap line in `public/robots.txt`.
 3. In Cloudflare Pages → Custom domains, add the apex domain and `www`. Redirect `www` to the apex with a Cloudflare Redirect Rule.
 4. If you own both, point the second domain at the first with a 301 redirect so search engines see one site.
 
 ## Before launch checklist
 
-- [ ] Confirm domain and update placeholders
-- [ ] Trade licence number, issuing authority, office address and social links in `src/data/site.ts` (empty values stay hidden)
+**Needs the owner**
+
+- [ ] Buy the domain (`deeptek.ae` or `deeptek.com`) and set `SITE_URL`; update the sitemap line in `public/robots.txt`
+- [ ] Set up `info@<domain>` and switch `site.email` in `src/data/site.ts` and `CONTACT_TO_EMAIL` from the temporary Gmail address
+- [ ] Trade licence number, issuing authority and office address in `src/data/site.ts` (empty values stay hidden)
+- [ ] YouTube and TikTok profile links in `site.social` / `site.socialDev` (empty values stay hidden; icons are ready)
+- [ ] Confirm the LinkedIn company page address
+- [ ] Cloudflare account: create the Pages project, Turnstile keys, email provider (Resend) with the domain verified, then the variables above
+- [ ] Real projects and photos for `/work/` (the current ones are labelled as examples), and a team photo for `/about/`
+- [ ] Native Arabic speaker review of the Arabic copy, and a review of the privacy notice (English and Arabic)
+
+**Technical, once the above is in place**
+
+- [ ] Send a real test enquiry through the live form (English and Arabic) and check it arrives
+- [ ] WAF rate limit rule on `/api/contact`; "Always Use HTTPS" on; "Email Address Obfuscation" off
+- [ ] Remove `vercel.json` (it adds `noindex`) or stop the Vercel project, so only the real domain is indexed
 - [ ] Enable Cloudflare Web Analytics
-- [ ] Replace sample projects on `/work/` with real case studies
-- [ ] Have the privacy notice reviewed (English and Arabic)
-- [ ] Native speaker review of the Arabic copy
-- [ ] Turnstile keys, email provider and variables set
-- [ ] WAF rate limit rule on `/api/contact`
+- [ ] Make the printed QR code for `/connect/` on the final domain
 - [ ] Submit `sitemap-index.xml` in Google Search Console and Bing Webmaster Tools
-- [ ] Run Lighthouse on the preview URL
+- [ ] Run Lighthouse on the live URL
 
 ## Blog
 
