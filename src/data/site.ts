@@ -4,7 +4,7 @@
 export const site = {
   name: 'DeepTek',
   // Registered company name, shown in the footer and structured data.
-  legalName: 'DeepTek Innovations FZ LLC',
+  legalName: 'DeepTek Innovations FZC LLC',
   tagline: 'IT solutions, digital marketing and AI automation for businesses across the GCC.',
   description:
     'DeepTek helps businesses across the UAE and GCC build reliable technology, grow with measurable digital marketing and save time with practical AI automation.',
