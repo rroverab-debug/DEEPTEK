@@ -8,8 +8,11 @@ export const site = {
   tagline: 'IT solutions, digital marketing and AI automation for businesses across the GCC.',
   description:
     'DeepTek helps businesses across the UAE and GCC build reliable technology, grow with measurable digital marketing and save time with practical AI automation.',
-  // Placeholder domain until ownership is verified (deeptek.com is the alternative).
-  url: 'https://deeptek.ae',
+  // Production origin. Comes from the SITE_URL build setting (see
+  // astro.config.mjs), so switching between deeptek.ae and deeptek.com is one
+  // environment variable: canonicals, hreflang, schema, sitemap, robots.txt
+  // and llms.txt all follow it.
+  url: String(import.meta.env.SITE ?? 'https://deeptek.ae').replace(/\/$/, ''),
   // Temporary inbox until info@deeptek.ae is set up with the domain; switch back then.
   email: 'deeptekuae@gmail.com',
   phone: {
