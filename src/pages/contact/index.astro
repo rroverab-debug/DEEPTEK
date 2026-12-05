@@ -28,7 +28,7 @@ const t = {
     email: 'Email',
     phone: 'Phone and WhatsApp',
     whatsapp: 'Message us on WhatsApp',
-    location: 'Location',
+    location: 'Office',
     follow: 'Follow us',
     next: 'What happens next',
     faqLabel: 'Questions',
@@ -84,7 +84,7 @@ const t = {
     email: 'البريد الإلكتروني',
     phone: 'الهاتف وواتساب',
     whatsapp: 'راسلنا على واتساب',
-    location: 'المقر',
+    location: 'المكتب',
     follow: 'تابعنا',
     next: 'ماذا يحدث بعد ذلك',
     faqLabel: 'أسئلة',
@@ -268,7 +268,7 @@ const hasSocial = [...Object.values(site.social), ...Object.values(site.socialDe
         </div>
         <div>
           <h2 class="mono">{t.location}</h2>
-          <p>{site.location}</p>
+          <p><a href={site.mapUrl} target="_blank" rel="noopener noreferrer">{site.address}</a></p>
         </div>
         {
           hasSocial && (

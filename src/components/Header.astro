@@ -81,7 +81,7 @@ const t = {
       <p class="mobile-meta">
         <a href={`mailto:${site.email}`}>{site.email}</a>
         <a href={`tel:${site.phone.tel}`}><bdi dir="ltr">{site.phone.display}</bdi></a>
-        <span>{site.location}</span>
+        <a href={site.mapUrl} target="_blank" rel="noopener noreferrer">{site.address}</a>
         <a href={switchHref} hreflang={other} lang={other}>{switchLabel}</a>
       </p>
     </nav>
