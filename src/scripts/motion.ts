@@ -71,6 +71,8 @@ function fades() {
         duration: 0.55,
         ease: EASE,
         stagger: 0.04,
+        // Hand the transform back to CSS once in, so card hover lifts work.
+        clearProps: 'transform',
         scrollTrigger: { trigger: group, start: 'top 95%', once: true },
       },
     );
