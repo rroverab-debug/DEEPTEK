@@ -1,0 +1,323 @@
+---
+// One service page (/solutions/<slug>/ and /ar/solutions/<slug>/).
+// Answer-first layout for search and AI answer engines: a direct answer under
+// the heading, a plain-language explanation, what is included, who it is for,
+// how it works, where we work, real FAQs, then related reading and examples.
+// Uses the site's existing classes and colour tokens only.
+import Base from '../layouts/Base.astro';
+import PageHero from './PageHero.astro';
+import Faq from './Faq.astro';
+import CallToAction from './CallToAction.astro';
+import BlogCard from './BlogCard.astro';
+import { hl } from '../lib/hl';
+import { content, langOf, localize } from '../i18n';
+import { getPosts, slugOf } from '../lib/blog';
+import { servicePages, type ServicePage } from '../data/service-pages';
+
+interface Props {
+  page: ServicePage;
+}
+const { page } = Astro.props;
+const lang = langOf(Astro.url);
+const { site } = content(lang);
+const l = (href: string) => localize(href, lang);
+
+const posts = (await getPosts(lang)).filter((p) => page.posts.includes(slugOf(p)));
+const others = servicePages(lang).filter((p) => p.slug !== page.slug);
+
+const t = {
+  en: {
+    solutions: 'Solutions',
+    included: 'What is included',
+    includedHeading: 'What we set up for you.',
+    forWho: 'Who it is for',
+    forWhoHeading: 'Built for small businesses.',
+    steps: 'How it works',
+    stepsHeading: 'Four clear steps.',
+    areas: 'Where we work',
+    areasHeading: 'Across the UAE and the GCC.',
+    faq: 'Questions',
+    faqHeading: 'Frequently asked.',
+    reading: 'Further reading',
+    readingHeading: 'Guides from our blog.',
+    examples: 'See example projects',
+    more: 'Other solutions',
+    contact: 'Talk to us',
+  },
+  ar: {
+    solutions: 'الحلول',
+    included: 'ما يشمله',
+    includedHeading: 'ما نجهزه لك.',
+    forWho: 'لمن هذه الخدمة',
+    forWhoHeading: 'مصممة للشركات الصغيرة.',
+    steps: 'كيف نعمل',
+    stepsHeading: 'أربع خطوات واضحة.',
+    areas: 'أين نعمل',
+    areasHeading: 'في أنحاء الإمارات والخليج.',
+    faq: 'أسئلة',
+    faqHeading: 'الأسئلة الشائعة.',
+    reading: 'قراءات إضافية',
+    readingHeading: 'أدلة من مدونتنا.',
+    examples: 'شاهد أمثلة المشاريع',
+    more: 'حلول أخرى',
+    contact: 'تحدث معنا',
+  },
+}[lang];
+
+const url = new URL(l(`/solutions/${page.slug}/`), site.url).href;
+const orgId = new URL('/#organization', site.url).href;
+const gcc = ['United Arab Emirates', 'Saudi Arabia', 'Qatar', 'Kuwait', 'Bahrain', 'Oman'];
+const cities = ['Dubai', 'Abu Dhabi', 'Sharjah', 'Ajman', 'Ras Al Khaimah', 'Fujairah', 'Umm Al Quwain', 'Al Ain'];
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${url}#service`,
+  name: page.label,
+  serviceType: page.serviceType,
+  description: page.answer,
+  url,
+  inLanguage: lang,
+  provider: { '@id': orgId },
+  availableLanguage: ['en', 'ar'],
+  areaServed: [
+    ...gcc.map((name) => ({ '@type': 'Country', name })),
+    ...cities.map((name) => ({ '@type': 'City', name })),
+  ],
+  audience: { '@type': 'BusinessAudience', audienceType: 'Small and medium-sized businesses' },
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: page.label,
+    itemListElement: page.included.map((i) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: i.title, description: i.body },
+    })),
+  },
+};
+---
+
+<Base
+  title={page.label}
+  seoTitle={page.seoTitle}
+  description={page.description}
+  crumbs={[{ name: t.solutions, href: l('/solutions/') }]}
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+
+  <PageHero label={page.label} title={page.heading} lead={page.answer}>
+    <div class="hero-links" data-reveal data-delay="0.45">
+      <a class="btn" href={l('/contact/')}>{t.contact} <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="link-arrow" href={l(`/work/#${page.workAnchor}`)}>{t.examples} <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </PageHero>
+
+  <section class="section" aria-labelledby="what-title">
+    <div class="container split">
+      <div class="section-head">
+        <p class="eyebrow">{page.whatLabel}</p>
+        <h2 id="what-title" data-split set:html={hl(page.whatHeading)} />
+      </div>
+      <div class="prose" data-reveal>
+        {page.what.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bordered" aria-labelledby="included-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">{t.included}</p>
+        <h2 id="included-title" data-split set:html={hl(t.includedHeading)} />
+      </div>
+      <ul class="grid" role="list" data-reveal-stagger>
+        {
+          page.included.map((i, n) => (
+            <li>
+              <span class="mono">{String(n + 1).padStart(2, '0')}</span>
+              <h3>{i.title}</h3>
+              <p>{i.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section theme-night" aria-labelledby="who-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">{t.forWho}</p>
+        <h2 id="who-title" data-split set:html={hl(t.forWhoHeading)} />
+      </div>
+      <ul class="grid grid--two" role="list" data-reveal-stagger>
+        {
+          page.forWho.map((i) => (
+            <li>
+              <h3>{i.title}</h3>
+              <p>{i.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="steps-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">{t.steps}</p>
+        <h2 id="steps-title" data-split set:html={hl(t.stepsHeading)} />
+      </div>
+      <ol class="grid grid--four" role="list" data-reveal-stagger>
+        {
+          page.steps.map((s, n) => (
+            <li>
+              <span class="mono">{String(n + 1).padStart(2, '0')}</span>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section bordered" aria-labelledby="areas-title">
+    <div class="container split">
+      <div class="section-head">
+        <p class="eyebrow">{t.areas}</p>
+        <h2 id="areas-title" data-split set:html={hl(t.areasHeading)} />
+      </div>
+      <p class="prose" data-reveal>{page.areas}</p>
+    </div>
+  </section>
+
+  <Faq label={t.faq} heading={t.faqHeading} items={page.faqs} />
+
+  {
+    posts.length > 0 && (
+      <section class="section bordered" aria-labelledby="reading-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">{t.reading}</p>
+            <h2 id="reading-title" data-split set:html={hl(t.readingHeading)} />
+          </div>
+          <div class="posts">
+            {posts.map((post) => (
+              <BlogCard post={post} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <nav class="section bordered" aria-labelledby="more-title">
+    <div class="container">
+      <p class="eyebrow" id="more-title">{t.more}</p>
+      <ul class="more" role="list">
+        {
+          others.map((o) => (
+            <li>
+              <a class="link-arrow" href={l(`/solutions/${o.slug}/`)}>
+                {o.nav} <span class="arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </nav>
+
+  <CallToAction />
+</Base>
+
+<style>
+  .hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem 2rem;
+  }
+  .bordered {
+    border-top: 1px solid var(--line);
+  }
+  .split {
+    display: grid;
+    gap: 2rem;
+  }
+  @media (min-width: 56rem) {
+    .split {
+      grid-template-columns: 2fr 3fr;
+      gap: clamp(3rem, 8vw, 8rem);
+    }
+  }
+  .prose {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 62ch;
+    font-size: var(--fs-lg);
+    color: var(--muted);
+  }
+  .theme-night .prose {
+    color: inherit;
+  }
+  .grid {
+    display: grid;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-top: 2.5rem;
+  }
+  @media (min-width: 40rem) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 64rem) {
+    .grid:not(.grid--two) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .grid.grid--four {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .grid li {
+    display: grid;
+    align-content: start;
+    gap: 0.6rem;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    background: var(--paper);
+  }
+  .theme-night .grid li {
+    background: var(--night);
+  }
+  .grid .mono {
+    color: var(--muted);
+  }
+  .grid h3 {
+    font-size: var(--fs-lg);
+    letter-spacing: -0.015em;
+  }
+  .grid p {
+    color: var(--muted);
+  }
+  .posts {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  @media (min-width: 56rem) {
+    .posts {
+      grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    }
+  }
+  .more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2.5rem;
+    margin-top: 1.25rem;
+  }
+</style>

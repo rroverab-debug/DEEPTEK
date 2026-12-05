@@ -1,0 +1,12 @@
+---
+// Service pages: /solutions/ai-automation/, /solutions/websites/ and so on.
+import ServicePage from '../../components/ServicePage.astro';
+import { servicePages, type ServicePage as Page } from '../../data/service-pages';
+
+export function getStaticPaths() {
+  return servicePages('en').map((page) => ({ params: { slug: page.slug }, props: { page } }));
+}
+const { page } = Astro.props as { page: Page };
+---
+
+<ServicePage page={page} />

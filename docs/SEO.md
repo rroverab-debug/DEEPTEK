@@ -1,0 +1,63 @@
+# SEO and GEO notes
+
+How search (Google, Bing) and AI answer engines (Google AI Overviews, ChatGPT,
+Perplexity, Copilot) are handled on this site, and what to keep doing.
+
+## Domain
+
+One setting controls every absolute URL: the `SITE_URL` build variable
+(see `astro.config.mjs`, default `https://deeptek.ae`). Canonicals, hreflang,
+Open Graph, JSON-LD, the sitemap, `robots.txt` and `llms.txt` all follow it.
+If the domain is `deeptek.com`, set `SITE_URL=https://deeptek.com` in the host's
+build settings. Nothing else needs to change.
+
+Before launch on a real host: the temporary `vercel.json` sends
+`X-Robots-Tag: noindex, nofollow` on every page. Remove that header if the site
+stays on Vercel, or it will never be indexed. Cloudflare Pages uses
+`public/_headers`, which already allows indexing.
+
+## What is in place
+
+| Item | Where |
+| --- | --- |
+| Organization / ProfessionalService (a LocalBusiness type) with legal name, phone, email, areas served, social profiles | `src/layouts/Base.astro` |
+| WebSite, WebPage and BreadcrumbList on every indexable page | `src/layouts/Base.astro` |
+| Service schema + FAQPage on each service page | `src/components/ServicePage.astro`, `src/components/Faq.astro` |
+| ItemList of service pages | `src/pages/solutions.astro` |
+| BlogPosting + FAQPage on articles | `src/components/BlogPost.astro` |
+| hreflang en / ar / x-default (pages and sitemap) | `Base.astro`, `astro.config.mjs` |
+| robots.txt (generated) | `src/pages/robots.txt.ts` |
+| llms.txt (generated) | `src/pages/llms.txt.ts` |
+| Service pages, English and Arabic | `src/data/service-pages.ts` -> `/solutions/<slug>/`, `/ar/solutions/<slug>/` |
+
+The street address and trade licence are left out of the schema until they
+exist. Fill `site.address` and `site.licence` in `src/data/site.ts` and they
+appear automatically. Never add review or rating markup until there are real
+reviews on the site itself.
+
+`/connect` is private: noindex header and meta tag, not in the sitemap, not in
+`llms.txt`, not linked from any page. Keep it that way.
+
+## Writing rules (for pages and articles)
+
+- Answer first: the first two sentences under a heading should answer the
+  question on their own, naming DeepTek, the service and the place.
+- No invented numbers, prices, clients, reviews or addresses. Projects are examples.
+- One honest "Where we work" paragraph per service. No separate city or
+  country pages that repeat the same text (doorway pages hurt rankings).
+- Every article links to its service page and to `/contact/`; every service
+  page links to its articles. Make each change in English and Arabic.
+
+## Keyword map (one page per intent)
+
+| Page | Main searches |
+| --- | --- |
+| `/solutions/ai-automation/` | AI automation Dubai, AI automation UAE, business automation UAE, WhatsApp chatbot UAE |
+| `/solutions/websites/` | website for restaurants UAE, website design Dubai small business, bilingual website UAE |
+| `/solutions/digital-marketing/` | digital marketing agency UAE small business, local SEO Dubai, Google Ads management UAE |
+| `/solutions/it-support/` | IT support Dubai small business, Microsoft 365 setup UAE, IT company Sharjah |
+| `/solutions/` | IT solutions UAE, IT and digital marketing company GCC |
+| Blog articles | the longer questions: costs, checklists, how-to, country guides |
+
+Arabic pages target the same intents in Arabic (for example
+"تصميم مواقع للمطاعم في الإمارات", "أتمتة الأعمال بالذكاء الاصطناعي دبي").
