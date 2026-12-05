@@ -1,0 +1,14 @@
+BEGIN:VCARD
+VERSION:3.0
+N:;;;;
+FN:DeepTek Innovations FZC LLC
+ORG:DeepTek Innovations FZC LLC
+X-ABShowAs:COMPANY
+TEL;TYPE=WORK,VOICE:+971503961050
+item1.TEL:+971503961050
+item1.X-ABLabel:WhatsApp
+EMAIL;TYPE=WORK,INTERNET:deeptekuae@gmail.com
+URL:https://www.deeptek.ae
+ADR;TYPE=WORK:;;26th Floor, Amber Gem Tower, Sheikh Khalifa Street;Ajman;;;United Arab Emirates
+NOTE:IT solutions, digital marketing and AI automation for businesses across the UAE and GCC.
+END:VCARD
