@@ -5,7 +5,8 @@ import PageHero from '../components/PageHero.astro';
 import StickyStory from '../components/StickyStory.astro';
 import Faq from '../components/Faq.astro';
 import CallToAction from '../components/CallToAction.astro';
-import { content, langOf } from '../i18n';
+import { content, langOf, localize } from '../i18n';
+import { servicePages } from '../data/service-pages';
 
 const lang = langOf(Astro.url);
 const { faqs, pillars, process } = content(lang);
@@ -78,9 +79,25 @@ const t = {
 }[lang];
 const engagements = t.engagements;
 
+// Dedicated pages for each service, linked from their pillar below.
+const pages = servicePages(lang);
+const detail = (nav: string) => (lang === 'ar' ? `${nav} بالتفصيل` : `${nav} in detail`);
+const listSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: t.title,
+  itemListElement: pages.map((p, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: p.label,
+    url: new URL(localize(`/solutions/${p.slug}/`, lang), Astro.site).href,
+  })),
+};
+
 ---
 
 <Base title={t.title} seoTitle={t.seoTitle} description={t.description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(listSchema)} />
 
   <PageHero
     label={t.label}
@@ -135,6 +152,17 @@ const engagements = t.engagements;
                 </ul>
               </div>
             </div>
+            <ul role="list" class="deeper">
+              {pages
+                .filter((sp) => sp.pillar === p.id)
+                .map((sp) => (
+                  <li>
+                    <a class="link-arrow" href={localize(`/solutions/${sp.slug}/`, lang)}>
+                      {detail(sp.nav)} <span class="arrow" aria-hidden="true">→</span>
+                    </a>
+                  </li>
+                ))}
+            </ul>
           </div>
         </div>
       </section>
@@ -169,6 +197,11 @@ const engagements = t.engagements;
 </Base>
 
 <style>
+  .deeper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+  }
   .jump {
     display: flex;
     flex-wrap: wrap;

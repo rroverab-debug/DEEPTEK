@@ -60,12 +60,20 @@ const orgSchema = {
   '@id': orgId,
   name: site.name,
   legalName: site.legalName,
+  // The two social brands, so engines tie their profiles to one company.
+  alternateName: ['DeepTek Innovations', 'DeepTek Digital', 'DeepTek Dev'],
+  slogan: site.tagline,
   url: home,
   inLanguage: ['en', 'ar'],
   email: site.email,
   telephone: site.phone.tel,
   description: site.description,
-  logo: new URL('/deeptek-logo.png', site.url).href,
+  logo: { '@type': 'ImageObject', url: new URL('/deeptek-logo.png', site.url).href },
+  knowsLanguage: ['en', 'ar'],
+  // Shown only once the owner fills in the trade licence in site.ts.
+  ...(site.licence.number
+    ? { identifier: { '@type': 'PropertyValue', propertyID: site.licence.authority || 'Trade licence', value: site.licence.number } }
+    : {}),
   image: new URL('/og.png', site.url).href,
   priceRange: '$$',
   areaServed: [
@@ -101,12 +109,30 @@ const orgSchema = {
   sameAs: [...Object.values(site.social), ...Object.values(site.socialDev)].filter(Boolean),
 };
 
+const siteId = new URL('/#website', site.url).href;
 const siteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
+  '@id': siteId,
   name: site.name,
+  alternateName: site.legalName,
   url: home,
   inLanguage: lang,
+  publisher: { '@id': orgId },
+};
+
+// This page, tied to the site and the company, so answer engines know who
+// is speaking and in which language.
+const pageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `${canonical}#webpage`,
+  url: canonical,
+  name: fullTitle,
+  description,
+  inLanguage: lang,
+  isPartOf: { '@id': siteId },
+  about: { '@id': orgId },
   publisher: { '@id': orgId },
 };
 
@@ -164,6 +190,7 @@ const breadcrumbSchema = title && {
 
     <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
     <script type="application/ld+json" set:html={JSON.stringify(siteSchema)} />
+    {!noindex && <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />}
     {breadcrumbSchema && !noindex && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />}
     {onVercel && <script is:inline defer src="/_vercel/insights/script.js"></script>}
     <slot name="head" />
