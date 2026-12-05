@@ -90,10 +90,12 @@ const year = new Date().getFullYear();
   }
   .col ul {
     display: grid;
-    gap: 0.5rem;
+    gap: 0.125rem;
     font-size: var(--fs-sm);
   }
   .col a {
+    display: inline-block;
+    padding-block: 0.3rem; /* bigger tap area on phones, same look */
     text-decoration: none;
   }
   .col :global(.footer-social) {
