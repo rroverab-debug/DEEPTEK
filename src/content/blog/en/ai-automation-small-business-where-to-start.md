@@ -62,4 +62,4 @@ Before you automate, note how long the task takes and how often it goes wrong. C
 
 The businesses that get the most from automation start with one useful task, prove it works, and then add the next. Over a few months those small wins add up to a team that spends its time on customers instead of copy and paste.
 
-DeepTek helps small and growing businesses across the UAE and GCC find the right first automation and build it safely. [Book a free consultation](/contact/) to talk through your week.
+DeepTek helps small and growing businesses across the UAE and GCC find the right first automation and build it safely. [Book a free consultation](/contact/) to talk through your week. Read how our [AI automation service](/solutions/ai-automation/) works.

@@ -61,4 +61,4 @@ Even a small business needs someone accountable for IT, whether that is a team m
 
 ## Need a hand?
 
-DeepTek helps small businesses in Oman and across the GCC set up and look after reliable, secure IT, with everything documented in plain language. [Contact us](/contact/) for a free review of your current setup.
+DeepTek helps small businesses in Oman and across the GCC set up and look after reliable, secure IT, with everything documented in plain language. [Contact us](/contact/) for a free review of your current setup. See our [IT support and cloud service](/solutions/it-support/).

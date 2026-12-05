@@ -63,4 +63,4 @@ The most expensive website is the one you rebuild a year later. It usually happe
 
 You do not need every feature on day one. Many small businesses start with a fast, bilingual site that explains what they do and makes it easy to call, WhatsApp or book. Once it brings in enquiries, add online ordering, automation or a customer portal in stages.
 
-At DeepTek we quote websites at a fixed or capped price after a free call, with everything included listed in writing. If you would like a clear quote for your business, [get in touch](/contact/).
+At DeepTek we quote websites at a fixed or capped price after a free call, with everything included listed in writing. If you would like a clear quote for your business, [get in touch](/contact/). See what is included in our [websites for small businesses](/solutions/websites/).
