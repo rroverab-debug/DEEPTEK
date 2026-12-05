@@ -68,6 +68,10 @@ const t = {
     errSpam: 'Please wait a moment for the spam check to finish, then try again.',
     errGeneric: 'Something went wrong. Please try again or email us directly.',
     errNetwork: 'We could not reach the server. Check your connection or email us directly.',
+    fallbackLead: 'You can also send the same message another way:',
+    fallbackWa: 'Send on WhatsApp',
+    fallbackEmail: 'Send by email',
+    fallbackSubject: 'Website enquiry',
   },
   ar: {
     title: 'تواصل معنا',
@@ -116,6 +120,10 @@ const t = {
     errSpam: 'يُرجى الانتظار لحظة حتى يكتمل التحقق من البريد المزعج، ثم المحاولة مرة أخرى.',
     errGeneric: 'حدث خطأ ما. يُرجى المحاولة مرة أخرى أو مراسلتنا عبر البريد الإلكتروني مباشرة.',
     errNetwork: 'تعذر الوصول إلى الخادم. تحقق من اتصالك أو راسلنا عبر البريد الإلكتروني مباشرة.',
+    fallbackLead: 'يمكنك أيضاً إرسال الرسالة نفسها بطريقة أخرى:',
+    fallbackWa: 'أرسلها عبر واتساب',
+    fallbackEmail: 'أرسلها بالبريد الإلكتروني',
+    fallbackSubject: 'استفسار من الموقع',
   },
 }[lang];
 const budgets = budgetValues.map((value, i) => ({ value, label: t.budgets[i] }));
@@ -138,37 +146,6 @@ const hasSocial = [...Object.values(site.social), ...Object.values(site.socialDe
 
   <section class="section" aria-labelledby="form-title">
     <div class="container layout">
-      <aside class="info" data-reveal>
-        <div>
-          <h2 class="mono">{t.email}</h2>
-          <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
-        </div>
-        <div>
-          <h2 class="mono">{t.phone}</h2>
-          <p><a href={`tel:${site.phone.tel}`} dir="ltr">{site.phone.display}</a></p>
-          <p class="wa-line">
-            <a href={`https://wa.me/${site.whatsapp}`} rel="noopener noreferrer" target="_blank">{t.whatsapp}</a>
-          </p>
-        </div>
-        <div>
-          <h2 class="mono">{t.location}</h2>
-          <p>{site.location}</p>
-        </div>
-        {
-          hasSocial && (
-            <div>
-              <h2 class="mono">{t.follow}</h2>
-              <SocialLinks />
-            </div>
-          )
-        }
-        <div>
-          <h2 class="mono">{t.next}</h2>
-          <ol role="list" class="next">
-            {t.steps.map((step, i) => <li><span class="mono">{String(i + 1).padStart(2, '0')}</span> {step}</li>)}
-          </ol>
-        </div>
-      </aside>
 
       <div class="form-wrap" data-reveal>
         <h2 id="form-title" class="sr-only">{t.formTitle}</h2>
@@ -184,6 +161,9 @@ const hasSocial = [...Object.values(site.social), ...Object.values(site.socialDe
           data-err-spam={t.errSpam}
           data-err-generic={t.errGeneric}
           data-err-network={t.errNetwork}
+          data-wa={site.whatsapp}
+          data-email={site.email}
+          data-subject={t.fallbackSubject}
           aria-describedby="form-note"
         >
           <div class="row">
@@ -193,7 +173,7 @@ const hasSocial = [...Object.values(site.social), ...Object.values(site.socialDe
             </div>
             <div class="field">
               <label for="email">{t.workEmail} <span aria-hidden="true">*</span></label>
-              <input id="email" name="email" type="email" autocomplete="email" required maxlength="200" />
+              <input id="email" name="email" type="email" autocomplete="email" required maxlength="200" dir="ltr" />
             </div>
           </div>
           <div class="row">
@@ -203,7 +183,7 @@ const hasSocial = [...Object.values(site.social), ...Object.values(site.socialDe
             </div>
             <div class="field">
               <label for="phone">{t.phoneField} <span class="opt">{t.optional}</span></label>
-              <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30" inputmode="tel" />
+              <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30" inputmode="tel" dir="ltr" />
             </div>
           </div>
 
@@ -262,8 +242,49 @@ const hasSocial = [...Object.values(site.social), ...Object.values(site.socialDe
           </div>
 
           <p class="status" role="status" aria-live="polite" data-status></p>
+          <div class="fallback" data-fallback hidden>
+            <p>{t.fallbackLead}</p>
+            <div class="fallback-actions">
+              <a class="btn" data-fallback-wa href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer">
+                {t.fallbackWa} <span class="arrow" aria-hidden="true">→</span>
+              </a>
+              <a class="btn btn--ghost" data-fallback-email href={`mailto:${site.email}`}>{t.fallbackEmail}</a>
+            </div>
+          </div>
         </form>
       </div>
+
+      <aside class="info" data-reveal>
+        <div>
+          <h2 class="mono">{t.email}</h2>
+          <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        </div>
+        <div>
+          <h2 class="mono">{t.phone}</h2>
+          <p><a href={`tel:${site.phone.tel}`} dir="ltr">{site.phone.display}</a></p>
+          <p class="wa-line">
+            <a href={`https://wa.me/${site.whatsapp}`} rel="noopener noreferrer" target="_blank">{t.whatsapp}</a>
+          </p>
+        </div>
+        <div>
+          <h2 class="mono">{t.location}</h2>
+          <p>{site.location}</p>
+        </div>
+        {
+          hasSocial && (
+            <div>
+              <h2 class="mono">{t.follow}</h2>
+              <SocialLinks />
+            </div>
+          )
+        }
+        <div>
+          <h2 class="mono">{t.next}</h2>
+          <ol role="list" class="next">
+            {t.steps.map((step, i) => <li><span class="mono">{String(i + 1).padStart(2, '0')}</span> {step}</li>)}
+          </ol>
+        </div>
+      </aside>
     </div>
   </section>
 
@@ -290,6 +311,32 @@ const hasSocial = [...Object.values(site.social), ...Object.values(site.socialDe
     status.dataset.kind = kind;
   };
 
+  // If sending fails (server down, spam check blocked, offline), offer the same
+  // message on WhatsApp or by email so the enquiry is never lost.
+  const fallback = form?.querySelector<HTMLElement>('[data-fallback]');
+  const showFallback = (f: HTMLFormElement) => {
+    if (!fallback) return;
+    const data = new FormData(f);
+    const get = (k: string) => String(data.get(k) ?? '').trim();
+    const interests = data.getAll('interest').map(String).join(', ');
+    const lines = [
+      get('message'),
+      '',
+      get('name'),
+      get('company'),
+      get('email'),
+      get('phone'),
+      interests,
+      get('budget'),
+    ].filter((v, i) => i < 2 || v);
+    const body = lines.join('\n');
+    const wa = fallback.querySelector<HTMLAnchorElement>('[data-fallback-wa]');
+    const mail = fallback.querySelector<HTMLAnchorElement>('[data-fallback-email]');
+    if (wa) wa.href = `https://wa.me/${text('wa')}?text=${encodeURIComponent(body)}`;
+    if (mail) mail.href = `mailto:${text('email')}?subject=${encodeURIComponent(text('subject'))}&body=${encodeURIComponent(body)}`;
+    fallback.hidden = false;
+  };
+
   const validate = (f: HTMLFormElement): HTMLElement | null => {
     let firstInvalid: HTMLElement | null = null;
     f.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input[required], textarea[required]').forEach((el) => {
@@ -312,6 +359,7 @@ const hasSocial = [...Object.values(site.social), ...Object.values(site.socialDe
     const data = new FormData(form);
     if (!data.get('cf-turnstile-response')) {
       setStatus(text('errSpam'), 'error');
+      showFallback(form);
       return;
     }
 
@@ -331,8 +379,10 @@ const hasSocial = [...Object.values(site.social), ...Object.values(site.socialDe
         return;
       }
       setStatus(body.error ?? text('errGeneric'), 'error');
+      showFallback(form);
     } catch {
       setStatus(text('errNetwork'), 'error');
+      showFallback(form);
     }
     turnstile()?.reset();
     button?.removeAttribute('disabled');
@@ -348,6 +398,8 @@ const hasSocial = [...Object.values(site.social), ...Object.values(site.socialDe
 </script>
 
 <style>
+  /* The form comes first in the page (on phones it is the first thing under
+     the heading); on wide screens the details sit on the left as before. */
   .layout {
     display: grid;
     gap: 3.5rem;
@@ -357,6 +409,37 @@ const hasSocial = [...Object.values(site.social), ...Object.values(site.socialDe
       grid-template-columns: 1fr 2fr;
       gap: clamp(3rem, 8vw, 8rem);
     }
+    .info {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .form-wrap {
+      grid-column: 2;
+      grid-row: 1;
+    }
+  }
+  @media (max-width: 55.99rem) {
+    .info {
+      padding-top: 3rem;
+      border-top: 1px solid var(--line);
+    }
+  }
+  .fallback {
+    display: grid;
+    gap: 1rem;
+    color: var(--muted);
+    font-size: var(--fs-sm);
+  }
+  .fallback[hidden] {
+    display: none;
+  }
+  .fallback-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  :global([dir='rtl']) input[dir='ltr'] {
+    text-align: right;
   }
   .info {
     display: grid;
@@ -524,11 +607,15 @@ const hasSocial = [...Object.values(site.social), ...Object.values(site.socialDe
     font-weight: 400;
     color: var(--muted);
   }
+  .consent {
+    cursor: pointer;
+  }
   .consent input {
     flex: none;
-    width: 1.15rem;
-    height: 1.15rem;
-    margin-top: 0.15rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-top: 0.05rem;
+    cursor: pointer;
     accent-color: var(--ink);
   }
 
