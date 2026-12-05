@@ -5,7 +5,7 @@ export const site = {
   name: 'DeepTek',
   // Registered company name, shown in the footer and structured data.
   legalName: 'DeepTek Innovations FZC LLC',
-  tagline: 'IT solutions, digital marketing and AI automation for businesses across the GCC.',
+  tagline: 'AI automation, digital marketing, creative media and IT solutions for businesses across the GCC.',
   description:
     'DeepTek helps businesses across the UAE and GCC build reliable technology, grow with measurable digital marketing and save time with practical AI automation.',
   // Production origin. Comes from the SITE_URL build setting (see
@@ -163,9 +163,26 @@ export const pillars = [
     outcomes: ['More qualified enquiries', 'Lower cost per lead', 'Reporting tied to business goals'],
   },
   {
-    id: 'it',
+    id: 'creative',
     index: '03',
-    title: 'IT Solutions',
+    title: 'Creative Media',
+    lead: 'A brand people recognise, and content that keeps it visible.',
+    body: 'We design logos and visual identities, then produce the content that carries them: social posts, Reels, product photos, video, print and AI visuals, in English and Arabic. One accountable team, managed by DeepTek, keeps everything consistent.',
+    offerings: [
+      'Brand strategy, naming and positioning',
+      'Logo design and visual identity',
+      'Graphic design for print and digital',
+      'Social media content and Reels',
+      'Product, food and corporate photography',
+      'Video production and motion graphics',
+      'AI product visuals and AI video',
+    ],
+    outcomes: ['A consistent, recognisable brand', 'Content ready to publish every week', 'Files and rights you own'],
+  },
+  {
+    id: 'it',
+    index: '04',
+    title: 'End-to-end IT Solutions',
     lead: 'Dependable technology that your team does not have to think about.',
     body: 'We design, set up and look after the systems a growing company runs on, from laptops and email to cloud hosting, websites and custom software. Everything is documented, secured and handed over in plain language.',
     offerings: [

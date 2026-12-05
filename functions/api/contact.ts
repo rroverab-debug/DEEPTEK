@@ -37,7 +37,16 @@ type Fields = {
 const TURNSTILE_TEST_SECRET = '1x0000000000000000000000000000000AA';
 const MAX_BODY_BYTES = 32 * 1024;
 const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]{1,64}@[A-Za-z0-9.-]{1,253}\.[A-Za-z]{2,24}$/;
-const ALLOWED_INTERESTS = new Set(['IT Solutions', 'Digital Marketing', 'AI Automation', 'Not sure']);
+// Must match the English pillar titles in src/data/site.ts. 'IT Solutions' stays
+// accepted for pages cached before the rename.
+const ALLOWED_INTERESTS = new Set([
+  'AI Automation',
+  'Digital Marketing',
+  'Creative Media',
+  'End-to-end IT Solutions',
+  'IT Solutions',
+  'Not sure',
+]);
 
 type Lang = 'en' | 'ar';
 
