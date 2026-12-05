@@ -59,6 +59,9 @@ reviews on the site itself.
 | `/solutions/paid-ads/` | Google Ads agency Dubai, Meta ads agency UAE, TikTok ads UAE |
 | `/solutions/seo/` | SEO company UAE, local SEO Dubai, Google Business Profile management, AI search visibility |
 | `/solutions/creative-media/` | creative media agency UAE, branding and design agency Ajman |
+| `/solutions/branding/` | branding agency UAE, logo design company UAE, branding company Ajman, تصميم شعار |
+| `/solutions/graphic-design/` | graphic design company UAE, company profile design UAE, menu design, brochure design Dubai |
+| `/solutions/restaurant-ordering/` | online ordering system for restaurants UAE, QR menu UAE, restaurant app Dubai |
 | `/solutions/it-support/` | IT support Dubai small business, Microsoft 365 setup UAE, IT company Sharjah |
 | `/solutions/` | IT solutions UAE, IT and digital marketing company GCC |
 | Blog articles | the longer questions: costs, checklists, how-to, country guides |
