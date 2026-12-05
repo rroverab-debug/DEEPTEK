@@ -31,6 +31,23 @@
 /og.png
   Cache-Control: public, max-age=86400
 
+# Private QR landing page (/connect): only reachable from the business-card QR code
+# or a shared link. Keep it out of search; the page also has a noindex meta tag.
+/connect
+  ! X-Robots-Tag
+  X-Robots-Tag: noindex, nofollow
+
+/connect/*
+  ! X-Robots-Tag
+  X-Robots-Tag: noindex, nofollow
+
+# Contact card for the /connect "Save contact" button: phones open "Add contact" directly.
+/shareef-k.vcf
+  ! X-Robots-Tag
+  Content-Type: text/vcard; charset=utf-8
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: public, max-age=3600
+
 # Keep preview deployments (*.pages.dev) out of search results.
 https://:project.pages.dev/*
   X-Robots-Tag: noindex
