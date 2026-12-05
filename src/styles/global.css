@@ -18,10 +18,9 @@
   --night-2: #0b2236;
   --night-line: #1f3a52;
   --night-muted: #a9b6c3; /* 8.9:1 on --night */
-  --accent: #f84f16; /* exact logo orange: headline words, brackets, lines, shapes; 5.4:1 on --night, 3.2:1 on --paper (large text only) */
-  --accent-strong: #c73b0b; /* same orange, a shade deeper, for small text and buttons on ivory, 4.9:1 on --paper */
-  --on-accent: #faf8f4; /* text on --accent-strong, 4.9:1 */
-  --focus: var(--accent-strong);
+  --accent: #f84f16; /* exact logo orange, the only orange on the site: headline words, brackets, lines, shapes, button hovers. 5.4:1 on --night, 3.2:1 on --paper, so small text on ivory stays navy */
+  --on-accent: #001627; /* navy text on --accent, 5.3:1 (white on this orange is too faint) */
+  --focus: var(--accent);
 
   /* Type */
   --font-sans: 'Inter Tight Variable', 'Inter Tight', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
@@ -129,7 +128,7 @@ ol[role='list'] {
 }
 
 ::selection {
-  background: var(--accent-strong);
+  background: var(--accent);
   color: var(--on-accent);
 }
 
@@ -294,7 +293,7 @@ ol[role='list'] {
   transition: transform 0.3s var(--ease);
 }
 .btn:hover {
-  --btn-bg: var(--accent-strong);
+  --btn-bg: var(--accent);
   --btn-fg: var(--on-accent);
 }
 .btn:hover::before {
@@ -326,7 +325,7 @@ ol[role='list'] {
   --btn-fg: var(--ink);
 }
 .theme-night .btn:hover {
-  --btn-bg: var(--accent-strong);
+  --btn-bg: var(--accent);
   --btn-fg: var(--on-accent);
 }
 .theme-night .btn--ghost:hover {
