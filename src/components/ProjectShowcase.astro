@@ -11,8 +11,8 @@ interface Props {
 const { project, index, detailed = false } = Astro.props;
 const flip = index % 2 === 1;
 const t = {
-  en: { illustration: 'Illustration', challenge: 'Challenge', approach: 'Approach', services: 'Services' },
-  ar: { illustration: 'رسم توضيحي', challenge: 'التحدي', approach: 'الحل', services: 'الخدمات' },
+  en: { example: 'Example design', illustration: 'Illustration', challenge: 'Challenge', approach: 'Approach', services: 'Services' },
+  ar: { example: 'تصميم توضيحي', illustration: 'رسم توضيحي', challenge: 'التحدي', approach: 'الحل', services: 'الخدمات' },
 }[langOf(Astro.url)];
 ---
 
@@ -22,7 +22,7 @@ const t = {
   </div>
   <div class="body">
     <div class="meta mono">
-      <span>{String(index + 1).padStart(2, '0')}</span>
+      <span class="ex">{t.example}</span>
       <span>{project.sector}</span>
     </div>
     <h3 id={`${project.slug}-title`}>{project.title}</h3>
@@ -71,10 +71,10 @@ const t = {
     overflow: hidden;
     border-radius: var(--radius);
   }
-  @media (max-width: 40rem) {
-    .media {
-      aspect-ratio: auto;
-    }
+  /* The scene sizes to its own content, so no empty band sits above and
+     below the devices on wide screens. */
+  .media {
+    aspect-ratio: auto;
   }
   .body {
     display: grid;
@@ -83,8 +83,18 @@ const t = {
   }
   .meta {
     display: flex;
-    gap: 1.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
     color: var(--muted);
+  }
+  /* Every showcase is a sample, not client work: say so right next to its title. */
+  .meta .ex {
+    padding: 0.2rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--paper-2);
+    color: var(--ink);
   }
   h3 {
     font-size: var(--fs-xl);

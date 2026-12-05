@@ -23,7 +23,6 @@ const ar = lang === 'ar';
 
 const t = {
   en: {
-    example: 'Example design',
     w: {
       url: 'alnoor.example',
       brand: 'AL NOOR',
@@ -151,7 +150,6 @@ const t = {
     },
   },
   ar: {
-    example: 'تصميم توضيحي',
     w: {
       url: 'alnoor.example',
       brand: 'النور',
@@ -433,7 +431,6 @@ const small = (img: string) => `/demo/${smallPhoto[img] ?? `alnoor-${img}`}.webp
 ---
 
 <div class:list={['scene', `scene--${scene}`]} data-scene role="img" aria-label={label}>
-  <span class="ex" aria-hidden="true" dir={dir} lang={lang}>{t.example}</span>
   <div class="stage" data-stage aria-hidden="true" dir={dir} lang={lang}>
     {
       scene === 'website' && (
@@ -1356,20 +1353,6 @@ const small = (img: string) => `/demo/${smallPhoto[img] ?? `alnoor-${img}`}.webp
   .scene--growth { --a: #7c3aed; --a-soft: #efe6fe; --bg1: #e6dcfd; --bg2: #b8cdf8; }
   .scene--flow { --a: #d97706; --a-soft: #fdf0dc; --bg1: #fdeccb; --bg2: #f4c39c; }
 
-  .ex {
-    position: absolute;
-    inset-block-start: 0.85rem;
-    inset-inline-start: 0.85rem;
-    z-index: 2;
-    padding: 0.25rem 0.65rem;
-    border-radius: 99px;
-    background: #fff;
-    border: 1px solid rgb(15 23 42 / 0.08);
-    color: #334155;
-    font-size: 0.7rem;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-  }
   .stage {
     /* Fades in and out on a loop: keep it on its own layer so it never repaints. */
     will-change: opacity;
@@ -1377,7 +1360,7 @@ const small = (img: string) => `/demo/${smallPhoto[img] ?? `alnoor-${img}`}.webp
     height: 100%;
     display: grid;
     place-items: center;
-    padding: clamp(2.6rem, 6cqi, 3.6rem) clamp(12px, 5cqi, 3rem) clamp(14px, 5cqi, 3rem);
+    padding: clamp(14px, 5cqi, 3rem) clamp(12px, 5cqi, 3rem);
     font-size: clamp(9.5px, 1.95cqi, 14px);
   }
   .head {
@@ -3102,11 +3085,6 @@ const small = (img: string) => `/demo/${smallPhoto[img] ?? `alnoor-${img}`}.webp
   @container (max-width: 26rem) {
     .stage {
       font-size: 9.5px;
-      padding-top: 2.9rem;
-    }
-    .ex {
-      inset-block-start: 0.7rem;
-      inset-inline-start: 0.7rem;
     }
     .site-wrap {
       padding-inline-end: 3em;
