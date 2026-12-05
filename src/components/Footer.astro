@@ -2,9 +2,12 @@
 import Logo from './Logo.astro';
 import SocialLinks from './SocialLinks.astro';
 import { content, langOf, localize } from '../i18n';
+import { servicePages } from '../data/service-pages';
 
 const lang = langOf(Astro.url);
-const { nav, site, pillars } = content(lang);
+const { nav, site } = content(lang);
+// One link per service page (/solutions/<slug>/), in the same order as the site.
+const services = servicePages(lang);
 const l = (href: string) => localize(href, lang);
 const t = {
   en: { home: 'Home', homeLabel: `${site.name} home`, pages: 'Pages', solutions: 'Solutions', contact: 'Contact', footer: 'Footer', rights: 'All rights reserved.', licence: 'Trade licence', privacy: 'Privacy' },
@@ -31,7 +34,7 @@ const year = new Date().getFullYear();
       <div class="col">
         <h2 class="mono">{t.solutions}</h2>
         <ul role="list">
-          {pillars.map((p) => <li><a href={l(`/solutions/#${p.id}`)}>{p.title}</a></li>)}
+          {services.map((p) => <li><a href={l(`/solutions/${p.slug}/`)}>{p.nav}</a></li>)}
         </ul>
       </div>
       <div class="col">
