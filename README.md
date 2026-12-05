@@ -190,7 +190,7 @@ Use Cloudflare Web Analytics. It is free, sets no cookies and stores no personal
 
 **Needs the owner**
 
-- [ ] Buy the domain (`deeptek.ae` or `deeptek.com`) and set `SITE_URL`; update the sitemap line in `public/robots.txt`
+- [ ] Buy the domain (`deeptek.ae` or `deeptek.com`) and set `SITE_URL` (see Domains above)
 - [ ] Set up `info@<domain>` and switch `site.email` in `src/data/site.ts` and `CONTACT_TO_EMAIL` from the temporary Gmail address
 - [ ] Trade licence number, issuing authority and office address in `src/data/site.ts` (empty values stay hidden)
 - [ ] YouTube and TikTok profile links in `site.social` / `site.socialDev` (empty values stay hidden; icons are ready)
