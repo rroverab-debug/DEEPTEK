@@ -426,6 +426,10 @@ const local = [
   signal([12, 14, 13, 17, 16, 20, 22, 21, 25, 27, 26, 30], 52),
   signal([8, 9, 9, 11, 10, 13, 14, 16, 15, 18, 19, 21], 52),
 ];
+
+// The scene thumbnails are tiny, so they use the small copies of the demo photos.
+const smallPhoto: Record<string, string> = { hero: 'alnoor-hero-360', kunafa: 'alnoor-kunafa-240', coffee: 'alnoor-coffee-240' };
+const small = (img: string) => `/demo/${smallPhoto[img] ?? `alnoor-${img}`}.webp`;
 ---
 
 <div class:list={['scene', `scene--${scene}`]} data-scene role="img" aria-label={label}>
@@ -1014,7 +1018,7 @@ const local = [
                       <b class="mk-sh">{mk.s.calH}</b>
                       {mk.s.cal.map(([day, title, type, status, img], i) => (
                         <div class="mk-post" data-step={String(5 + i)}>
-                          <img src={`/demo/alnoor-${img}.webp`} alt="" width="80" height="80" loading="lazy" decoding="async" />
+                          <img src={small(img)} alt="" width="80" height="80" loading="lazy" decoding="async" />
                           <span class="mk-pt">
                             <small>
                               {day} · {type}
@@ -1054,7 +1058,7 @@ const local = [
                   <span class="mk-more">···</span>
                 </span>
                 <span class="mk-feed-img">
-                  <img src="/demo/alnoor-coffee.webp" alt="" width="312" height="315" loading="lazy" decoding="async" />
+                  <img src="/demo/alnoor-coffee-240.webp" alt="" width="312" height="315" loading="lazy" decoding="async" />
                   <span class="mk-feed-badge">{mk.feed.badge}</span>
                 </span>
                 <span class="mk-feed-cta">
@@ -1076,7 +1080,7 @@ const local = [
                       <b>{mk.cafe}</b>
                     </span>
                   </span>
-                  <img src="/demo/alnoor-kunafa.webp" alt="" width="450" height="262" loading="lazy" decoding="async" />
+                  <img src="/demo/alnoor-kunafa-240.webp" alt="" width="450" height="262" loading="lazy" decoding="async" />
                 </span>
               </div>
             </div>
@@ -1205,8 +1209,8 @@ const local = [
               </span>
               <span class="mk-gbp-body">
                 <span class="mk-gbp-photos">
-                  <img src="/demo/alnoor-coffee.webp" alt="" width="312" height="315" loading="lazy" decoding="async" />
-                  <img src="/demo/alnoor-kunafa.webp" alt="" width="450" height="262" loading="lazy" decoding="async" />
+                  <img src="/demo/alnoor-coffee-240.webp" alt="" width="312" height="315" loading="lazy" decoding="async" />
+                  <img src="/demo/alnoor-kunafa-240.webp" alt="" width="450" height="262" loading="lazy" decoding="async" />
                 </span>
                 <b class="mk-gbp-name">{mk.cafe}</b>
                 <span class="mk-gbp-rate" dir="ltr"><b>4.8</b><span class="mk-stars">★★★★★</span><small>(212)</small></span>

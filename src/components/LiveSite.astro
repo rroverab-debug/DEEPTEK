@@ -147,6 +147,15 @@ const villa = mobile
       srcset: '/demo/wadi-villas-640.webp 640w, /demo/wadi-villas-1280.webp 1280w',
       sizes: '(min-width: 56rem) 50vw, 90vw',
     };
+
+// Smaller copies of the demo photos (made from the originals), so phones and
+// the scaled-down device frames do not download more pixels than they show.
+const dishSet: Record<string, string> = {
+  kunafa: '/demo/alnoor-kunafa-240.webp 240w, /demo/alnoor-kunafa.webp 450w',
+  coffee: '/demo/alnoor-coffee-240.webp 240w, /demo/alnoor-coffee.webp 312w',
+};
+const dishSizes = '(min-width: 64rem) 13vw, 23vw';
+const galSizes = '(min-width: 64rem) 19vw, 34vw';
 ---
 
 <div class:list={['lp', `lp--${kind}`, { 'lp--m': mobile }]} dir={lang === 'ar' ? 'rtl' : 'ltr'} data-live-page>
@@ -213,7 +222,7 @@ const villa = mobile
         )}
       </nav>
       <header class="rh">
-        <img class="rh-img" src="/demo/alnoor-hero.webp" alt="" width="666" height="535" loading="lazy" decoding="async" />
+        <img class="rh-img" src="/demo/alnoor-hero.webp" srcset="/demo/alnoor-hero-360.webp 360w, /demo/alnoor-hero.webp 666w" sizes="(min-width: 64rem) 27vw, 46vw" alt="" width="666" height="535" loading="lazy" decoding="async" />
         <span class="rh-fade" />
         <div class="rh-t">
           <span class="rh-h">
@@ -251,7 +260,7 @@ const villa = mobile
           {c.dishes.map(([n, p, k]) => (
             <span class="lp-dish">
               <span class="lp-dish-img">
-                <img class="lp-photo lp-fill" src={`/demo/alnoor-${k}.webp`} alt="" width="450" height="262" loading="lazy" decoding="async" />
+                <img class="lp-photo lp-fill" src={`/demo/alnoor-${k}.webp`} srcset={dishSet[k]} sizes={dishSet[k] && dishSizes} alt="" width="450" height="262" loading="lazy" decoding="async" />
               </span>
               <span class="lp-dish-t">
                 <b>{n}</b>
@@ -289,11 +298,11 @@ const villa = mobile
     property ? (
       <section class="lp-gal">
         <span class="lp-shot lp-shot--living">
-          <img class="lp-photo lp-fill" src="/demo/wadi-living.webp" alt="" width="610" height="424" loading="lazy" decoding="async" />
+          <img class="lp-photo lp-fill" src="/demo/wadi-living.webp" srcset="/demo/wadi-living-320.webp 320w, /demo/wadi-living.webp 610w" sizes={galSizes} alt="" width="610" height="424" loading="lazy" decoding="async" />
           <span class="lp-cap">{c.gal[0]}</span>
         </span>
         <span class="lp-shot lp-shot--pool">
-          <img class="lp-photo lp-fill" src="/demo/wadi-pool.webp" alt="" width="596" height="615" loading="lazy" decoding="async" />
+          <img class="lp-photo lp-fill" src="/demo/wadi-pool.webp" srcset="/demo/wadi-pool-320.webp 320w, /demo/wadi-pool.webp 596w" sizes={galSizes} alt="" width="596" height="615" loading="lazy" decoding="async" />
           <span class="lp-cap">{c.gal[1]}</span>
         </span>
         {mobile && (
