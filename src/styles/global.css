@@ -430,3 +430,38 @@ body:lang(ar) {
 [dir='rtl'] .link-arrow:hover .arrow {
   transform: scaleX(-1) translateX(3px);
 }
+
+/* Light pop-up for standalone cards: a small lift, a soft navy shadow and an
+   orange edge. Mouse hover only (touch screens would leave it stuck on), and
+   whenever a link inside the card has keyboard focus. Only transform and
+   shadow change, so it never re-lays out the page. */
+.pop {
+  border: 1px solid transparent;
+  transition:
+    transform 0.25s var(--ease),
+    box-shadow 0.25s var(--ease),
+    border-color 0.25s var(--ease),
+    background-color 0.4s var(--ease),
+    color 0.4s var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .pop:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 36px -18px rgb(0 22 39 / 0.28);
+    border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+}
+.pop:focus-within {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px -18px rgb(0 22 39 / 0.28);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pop {
+    transition: none;
+  }
+  .pop:hover,
+  .pop:focus-within {
+    transform: none;
+  }
+}
