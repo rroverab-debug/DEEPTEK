@@ -39,7 +39,7 @@ const year = new Date().getFullYear();
         <ul role="list">
           <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
           <li><a href={`tel:${site.phone.tel}`} dir="ltr">{site.phone.display}</a></li>
-          <li>{site.address || site.location}</li>
+          <li><a href={site.mapUrl} target="_blank" rel="noopener noreferrer" class="addr">{site.address}</a></li>
         </ul>
         <SocialLinks class="footer-social" />
       </div>
@@ -132,6 +132,11 @@ const year = new Date().getFullYear();
   }
   .col :global(.footer-social a:hover) {
     text-decoration: none;
+  }
+  .col a.addr {
+    max-width: 18rem;
+    line-height: 1.5;
+    padding-block: 0.35rem;
   }
   .col a:hover {
     text-decoration: underline;

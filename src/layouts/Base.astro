@@ -80,7 +80,14 @@ const orgSchema = {
     ...gcc.map((name) => ({ '@type': 'Country', name })),
     ...cities.map((name) => ({ '@type': 'City', name })),
   ],
-  address: { '@type': 'PostalAddress', addressCountry: 'AE', ...(site.address ? { streetAddress: site.address } : {}) },
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.addressParts.street,
+    addressLocality: site.addressParts.city,
+    addressRegion: site.addressParts.region,
+    addressCountry: site.addressParts.country,
+  },
+  hasMap: site.mapUrl,
   contactPoint: {
     '@type': 'ContactPoint',
     contactType: 'sales',

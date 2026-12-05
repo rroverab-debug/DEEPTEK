@@ -55,6 +55,15 @@ const href = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}
       opacity 0.2s var(--ease),
       visibility 0.2s;
   }
+  /* Mouse over, keyboard focus or tap: the site orange, with navy text and
+     icon (4.9:1; white on this orange would be too faint). */
+  .wa:hover,
+  .wa:focus-visible,
+  .wa:active {
+    background: var(--accent);
+    color: var(--night);
+    border-color: var(--accent);
+  }
   .wa:hover {
     transform: translateY(-2px);
   }

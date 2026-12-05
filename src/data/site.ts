@@ -27,7 +27,16 @@ export const site = {
     number: '',
     authority: '', // e.g. the free zone authority that issued the licence
   },
-  address: '', // e.g. office or desk address shown in the footer
+  // Office address (owner, 2026-12-05). Shown in the footer, the mobile menu,
+  // the contact page and the search markup.
+  address: '26th Floor, Amber Gem Tower, Sheikh Khalifa Street, Ajman, UAE',
+  addressParts: {
+    street: '26th Floor, Amber Gem Tower, Sheikh Khalifa Street',
+    city: 'Ajman',
+    region: 'Ajman',
+    country: 'AE',
+  },
+  mapUrl: 'https://maps.google.com/?q=Amber+Gem+Tower+Ajman',
   locale: 'en_AE',
   social: {
     // Full profile URLs. Empty ones are hidden everywhere (footer, contact
