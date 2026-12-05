@@ -65,11 +65,30 @@ const year = new Date().getFullYear();
     padding-block: clamp(3rem, 6vw, 5rem) 2rem;
     margin-bottom: clamp(0.5rem, 1.2vw, 1rem);
   }
+  /* Fixed column counts (no auto-fit), so no column is ever left alone on
+     its own row. Phones: brand and contact full width, Pages and Solutions
+     side by side. Tablets: two by two. Wide screens and desktop mode: four. */
   .cols {
     display: grid;
-    gap: 2.5rem;
+    gap: 2.5rem 1.5rem;
     padding-block: 0 3rem;
-    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .brand-col,
+  .col:last-child {
+    grid-column: 1 / -1;
+  }
+  @media (min-width: 40rem) {
+    .brand-col,
+    .col:last-child {
+      grid-column: auto;
+    }
+  }
+  @media (min-width: 60rem) {
+    .cols {
+      grid-template-columns: 1.3fr 1fr 1fr 1.2fr;
+      gap: 2.5rem;
+    }
   }
   .brand-col {
     max-width: 22rem;
@@ -90,11 +109,23 @@ const year = new Date().getFullYear();
   }
   .col ul {
     display: grid;
-    gap: 0.5rem;
+    gap: 0;
     font-size: var(--fs-sm);
   }
+  .col li:not(:has(a)) {
+    padding-block: 0.25rem;
+  }
+  /* Bigger tap area (about 32px, 44px on touch screens) with the same look. */
   .col a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2rem;
     text-decoration: none;
+  }
+  @media (pointer: coarse) {
+    .col a {
+      min-height: 2.75rem;
+    }
   }
   .col :global(.footer-social) {
     margin-top: 1.5rem;
@@ -114,5 +145,24 @@ const year = new Date().getFullYear();
     border-top: 1px solid var(--night-line);
     color: var(--night-muted);
     font-size: var(--fs-xs);
+  }
+  .base a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin-block: -0.75rem;
+  }
+  /* Keep the floating WhatsApp button from covering the last footer line:
+     on phones (round button) leave room below, on wider screens (pill
+     button) leave room at the end of the line. */
+  @media (max-width: 47.99rem) {
+    .site-footer {
+      padding-bottom: 5.5rem;
+    }
+  }
+  @media (min-width: 48rem) {
+    .base {
+      padding-inline-end: 13.5rem;
+    }
   }
 </style>

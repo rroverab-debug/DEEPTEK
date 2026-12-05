@@ -213,6 +213,9 @@ const t = {
     text-decoration: none;
     padding-block: 0.5rem;
   }
+  .desktop-nav a {
+    display: inline-block; /* so the padding counts toward the click area */
+  }
   /* Menu links in square brackets: [ Solutions ] */
   .desktop-nav a::before {
     content: '[\00a0';
@@ -238,10 +241,12 @@ const t = {
     gap: clamp(1rem, 2vw, 1.75rem);
   }
   .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px; /* comfortable tap target in both languages */
     font-size: var(--fs-sm);
     font-weight: 500;
     text-decoration: none;
-    padding-block: 0.5rem;
     opacity: 0.8;
     transition: opacity 0.3s var(--ease);
   }
@@ -349,10 +354,16 @@ const t = {
   }
   .mobile-meta {
     display: grid;
-    gap: 0.5rem;
-    margin-top: 2.5rem;
+    justify-items: start;
+    gap: 0;
+    margin-top: 2rem;
     color: var(--night-muted);
     font-size: var(--fs-sm);
+  }
+  .mobile-meta > * {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px; /* tap target */
   }
 
   /* Small screens: with JS use the menu button, without JS show links inline. */

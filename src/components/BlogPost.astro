@@ -321,7 +321,10 @@ const faqSchema = faqs.length > 0 && {
     margin-inline-end: 0.5rem;
   }
   .crumbs a {
+    display: inline-block;
     color: inherit;
+    padding-block: 0.6rem; /* larger tap area */
+    margin-block: -0.6rem;
   }
   .crumbs a:hover {
     color: var(--ink);
@@ -364,12 +367,16 @@ const faqSchema = faqs.length > 0 && {
     display: grid;
     gap: 0.6rem;
   }
+  .toc ol {
+    gap: 0;
+  }
   .toc a {
     display: block;
     color: var(--muted);
     text-decoration: none;
     font-size: var(--fs-sm);
     line-height: 1.4;
+    padding-block: 0.3rem; /* larger tap area */
     padding-inline-start: 0.85rem;
     border-inline-start: 1px solid var(--line);
     transition:
@@ -487,7 +494,9 @@ const faqSchema = faqs.length > 0 && {
   :global(:lang(ar)) .prose :global(h3) {
     line-height: 1.5;
   }
-  .tags {
+  /* .prose .tags so the article's list styles (a one-column grid) don't
+     stretch every topic pill across the full width. */
+  .prose .tags {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
@@ -572,9 +581,11 @@ const faqSchema = faqs.length > 0 && {
     display: grid;
     column-gap: clamp(1.5rem, 4vw, 3rem);
   }
-  @media (min-width: 48rem) {
+  /* Three related articles: one list until there is room for all three
+     side by side, so one card is never left alone on a row. */
+  @media (min-width: 64rem) {
     .grid {
-      grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 </style>

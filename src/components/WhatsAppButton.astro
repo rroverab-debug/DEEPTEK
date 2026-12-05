@@ -51,7 +51,9 @@ const href = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}
     font-weight: 500;
     transition:
       transform 0.3s var(--ease),
-      background-color 0.3s var(--ease);
+      background-color 0.3s var(--ease),
+      opacity 0.2s var(--ease),
+      visibility 0.2s;
   }
   .wa:hover {
     transform: translateY(-2px);
@@ -80,8 +82,52 @@ const href = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}
       white-space: nowrap;
     }
   }
+  /* Hidden while it would cover a page's own buttons (see script). */
+  .wa.is-tucked {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wa {
+      transition: none;
+    }
+  }
   :global(.menu-open) ~ :global(*) .wa,
   :global(body:has(.menu-open)) .wa {
     display: none;
   }
 </style>
+
+<script>
+  // Tuck the floating button away while it overlaps buttons marked
+  // data-wa-avoid (the home hero's own call-to-action buttons), so it never
+  // covers them. Checked on scroll and resize, once per frame at most.
+  const wa = document.querySelector<HTMLElement>('[data-wa]');
+  const avoid = [...document.querySelectorAll<HTMLElement>('[data-wa-avoid]')];
+  if (wa && avoid.length) {
+    let queued = false;
+    const check = () => {
+      queued = false;
+      const tucked = wa.classList.contains('is-tucked');
+      wa.classList.remove('is-tucked');
+      const w = wa.getBoundingClientRect();
+      if (tucked) wa.classList.add('is-tucked');
+      const pad = 12;
+      const hit = avoid.some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.left < w.right + pad && r.right > w.left - pad && r.top < w.bottom + pad && r.bottom > w.top - pad;
+      });
+      wa.classList.toggle('is-tucked', hit);
+    };
+    const queue = () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(check);
+      }
+    };
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    queue();
+  }
+</script>

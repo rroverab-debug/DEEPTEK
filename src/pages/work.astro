@@ -259,9 +259,25 @@ const position = (slug: string) => projects.findIndex((p) => p.slug === slug);
   }
   .sector-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    /* Twelve sectors: 1, 2, 3 or 4 columns, all of which divide 12 evenly. */
+    grid-template-columns: 1fr;
     border-top: 1px solid var(--line);
     border-inline-start: 1px solid var(--line);
+  }
+  @media (min-width: 36rem) {
+    .sector-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 56rem) {
+    .sector-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 80rem) {
+    .sector-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
   }
   .sector-grid li {
     display: grid;

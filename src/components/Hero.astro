@@ -120,7 +120,7 @@ const t = {
 
     <div class="sub">
       <p class="lead" data-reveal data-delay="0.4">{t.lead}</p>
-      <div class="actions" data-reveal data-delay="0.55">
+      <div class="actions" data-reveal data-delay="0.55" data-wa-avoid>
         <a class="btn" href={l('/contact/')}>{t.primary} <span class="arrow" aria-hidden="true">→</span></a>
         <a class="btn btn--ghost" href={l('/solutions/')}>{t.secondary}</a>
       </div>
@@ -198,7 +198,7 @@ const t = {
       grid-column: 1;
     }
     .title {
-      font-size: clamp(3rem, 0.8rem + 5.4vw, 4.75rem);
+      font-size: clamp(2.8rem, 0.75rem + 5.1vw, 4.45rem);
     }
     .feed {
       display: block;
@@ -296,7 +296,9 @@ const t = {
     padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
   }
   .title {
-    font-size: var(--fs-display);
+    /* About 6% smaller than --fs-display (owner asked for a slightly smaller
+       main heading, 2026-12-05). */
+    font-size: clamp(2.8rem, 1.3rem + 6vw, 7.75rem);
     font-weight: 600;
     line-height: 0.96;
     letter-spacing: -0.055em;
