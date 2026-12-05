@@ -13,8 +13,7 @@
   --white: #FFFFFF;
   --navy: #001627;          /* logo navy */
   --orange: #F84F16;        /* logo orange: icons, dots, lines */
-  --orange-fill: #C73B0B;   /* deeper orange behind white text (meets 4.5:1 contrast) */
-  --orange-text: #C73B0B;   /* small orange text on ivory */
+  --on-orange: #001627;     /* navy text on orange: white on #F84F16 is too hard to read */
   --muted: #526170;
   --chip-text: #3D4654;
   --line: #E4E0D6;
@@ -75,7 +74,7 @@ svg { display: block; }
 
 .pulse {
   fill: none;
-  stroke: #FFB08A;
+  stroke: var(--orange);
   stroke-width: 9;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -85,7 +84,7 @@ svg { display: block; }
   animation: dt-pulse 2s cubic-bezier(.45,0,.55,1) infinite;
 }
 .spark {
-  fill: #FFD3BD;
+  fill: var(--orange);
   opacity: 0;
   transform-box: fill-box;
   transform-origin: center;
@@ -145,11 +144,11 @@ svg { display: block; }
 .btn svg { width: 18px; height: 18px; }
 .btn--plain { background: var(--white); color: var(--navy); box-shadow: var(--shadow); }
 .btn--plain svg { color: var(--orange); }
-.btn--wa { background: var(--orange-fill); color: var(--white); }
+.btn--wa { background: var(--orange); color: var(--on-orange); }
 
-.btn--plain:hover, .btn--plain:active { background: var(--orange-fill); color: var(--white); transform: translateY(-2px); }
-.btn--plain:hover svg, .btn--plain:active svg { color: var(--white); }
-.btn--wa:hover, .btn--wa:active { background: var(--navy); transform: translateY(-2px); }
+.btn--plain:hover, .btn--plain:active { background: var(--orange); color: var(--on-orange); transform: translateY(-2px); }
+.btn--plain:hover svg, .btn--plain:active svg { color: var(--on-orange); }
+.btn--wa:hover, .btn--wa:active { background: var(--navy); color: var(--white); transform: translateY(-2px); }
 
 /* ---------- Website bar ---------- */
 .web {
@@ -159,12 +158,12 @@ svg { display: block; }
   transition: background-color var(--ease), transform var(--ease);
 }
 .web svg { width: 20px; height: 20px; color: var(--orange); stroke-width: 2.2; }
-.web:hover, .web:active { background: var(--orange-fill); transform: translateY(-2px); }
-.web:hover svg, .web:active svg { color: var(--white); }
+.web:hover, .web:active { background: var(--orange); color: var(--on-orange); transform: translateY(-2px); }
+.web:hover svg, .web:active svg { color: var(--on-orange); }
 
 /* ---------- Social ---------- */
 .follow { display: flex; flex-direction: column; gap: 10px; }
-.label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--orange-text); }
+.label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--orange); }
 .social { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 10px; }
 .span-3 { grid-column: span 3; }
 .span-4 { grid-column: span 4; }
