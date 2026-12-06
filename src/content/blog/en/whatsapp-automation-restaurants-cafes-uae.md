@@ -1,5 +1,6 @@
 ---
 title: 'WhatsApp automation for restaurants and cafes in the UAE'
+seoTitle: 'WhatsApp automation for UAE restaurants & cafes | DeepTek'
 description: 'How UAE restaurants and cafes use WhatsApp automation for bookings, orders and questions, what it can and cannot do, and how to set it up the right way.'
 date: 2026-10-10
 category: ai

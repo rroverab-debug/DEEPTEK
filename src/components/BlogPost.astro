@@ -18,7 +18,7 @@ const l = (href: string) => localize(href, lang);
 const { Content, headings } = await render(post);
 const toc = headings.filter((h) => h.depth === 2);
 const minutes = readingMinutes(post);
-const { title, description, date, updated, category, tags, faqs } = post.data;
+const { title, seoTitle, description, date, updated, category, tags, faqs } = post.data;
 
 // Same topic first, then the newest of the rest.
 const others = (await getPosts(lang)).filter((p) => p.id !== post.id);
@@ -99,7 +99,7 @@ const faqSchema = faqs.length > 0 && {
 };
 ---
 
-<Base title={title} seoTitle={`${title} | ${site.name}`} description={description} ogType="article" crumbs={[{ name: t.blog, href: l('/blog/') }]}>
+<Base title={title} seoTitle={seoTitle ?? `${title} | ${site.name}`} description={description} ogType="article" crumbs={[{ name: t.blog, href: l('/blog/') }]}>
   <Fragment slot="head">
     <meta property="article:published_time" content={date.toISOString()} />
     <meta property="article:modified_time" content={(updated ?? date).toISOString()} />

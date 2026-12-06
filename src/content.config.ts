@@ -8,6 +8,8 @@ const blog = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
   schema: z.object({
     title: z.string(),
+    // Optional shorter title for search results (60 characters or less); the page heading keeps title.
+    seoTitle: z.string().optional(),
     // Shown in search results: aim for 140 to 160 characters.
     description: z.string(),
     date: z.coerce.date(),
