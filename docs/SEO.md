@@ -64,7 +64,10 @@ reviews on the site itself.
 | `/solutions/branding/` | branding agency UAE, logo design company UAE, branding company Ajman, تصميم شعار |
 | `/solutions/graphic-design/` | graphic design company UAE, company profile design UAE, menu design, brochure design Dubai |
 | `/solutions/ai-video/` | AI video production Dubai, AI product photography UAE, AI video ads, Arabic voice-over and dubbing |
+| `/solutions/photography/` | product photography Dubai, food photography UAE, corporate headshots Ajman |
+| `/solutions/video-production/` | video production company Dubai, Reels production UAE, corporate video Sharjah |
 | `/solutions/restaurant-ordering/` | online ordering system for restaurants UAE, QR menu UAE, restaurant app Dubai |
+| `/solutions/mobile-apps/` | mobile app development UAE, app development company Dubai, Arabic app development |
 | `/solutions/it-support/` | IT support Dubai small business, Microsoft 365 setup UAE, IT company Sharjah |
 | `/solutions/` | IT solutions UAE, IT and digital marketing company GCC |
 | Blog articles | the longer questions: costs, checklists, how-to, country guides |
