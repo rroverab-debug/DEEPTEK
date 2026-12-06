@@ -73,57 +73,92 @@ export type Service = {
   pillar: string;
   title: string;
   summary: string;
-  points: string[];
+  /** Main service page under /solutions/ the card title links to. */
+  slug: string;
+  /** Each point links to its own service page under /solutions/. */
+  points: { label: string; slug: string }[];
 };
 
+/** The six service cards on Home, in division order:
+    AI Automation, Digital Marketing, Creative Media, End-to-end IT Solutions. */
 export const services: Service[] = [
   {
     id: 'automation',
     pillar: 'AI Automation',
     title: 'AI automation and assistants',
     summary:
-      'Automate repetitive work: lead handling, document processing, reporting and customer replies, with people kept in control.',
-    points: ['Workflow automation', 'AI assistants and chat', 'Data and reporting'],
+      'AI agents, chatbots and WhatsApp automations that answer customers, capture leads and take repetitive work off your team.',
+    slug: 'ai-automation',
+    points: [
+      { label: 'AI agents and chatbots', slug: 'ai-agents' },
+      { label: 'WhatsApp automation', slug: 'whatsapp-automation' },
+      { label: 'Workflow automation', slug: 'ai-automation' },
+    ],
+  },
+  {
+    id: 'social',
+    pillar: 'Digital Marketing',
+    title: 'Social media management',
+    summary:
+      'Monthly content planned, designed and published for you in English and Arabic, with comments and messages looked after.',
+    slug: 'social-media',
+    points: [
+      { label: 'Content calendar and posting', slug: 'social-media' },
+      { label: 'Reels and short video', slug: 'video-production' },
+      { label: 'Monthly report', slug: 'digital-marketing' },
+    ],
   },
   {
     id: 'growth',
     pillar: 'Digital Marketing',
-    title: 'SEO and performance marketing',
+    title: 'Ads, SEO and Google Maps',
     summary:
-      'Search, paid social and Google Ads campaigns planned around revenue, with reporting you can actually read.',
-    points: ['Technical and local SEO', 'Google and Meta Ads', 'Conversion tracking'],
+      'Get found by people already searching for what you sell, with tracking that shows which calls and messages each campaign brings.',
+    slug: 'digital-marketing',
+    points: [
+      { label: 'Google and Meta ads', slug: 'paid-ads' },
+      { label: 'SEO and Google Maps', slug: 'seo' },
+      { label: 'Tracking and reporting', slug: 'digital-marketing' },
+    ],
   },
   {
-    id: 'brand',
-    pillar: 'Digital Marketing',
-    title: 'Content and social',
+    id: 'creative',
+    pillar: 'Creative Media',
+    title: 'Branding and creative media',
     summary:
-      'Consistent content in English and Arabic that explains what you do and why customers should choose you.',
-    points: ['Content strategy', 'Social media management', 'Email campaigns'],
+      'A logo and look people remember, and the designs, photos and videos that keep your brand consistent everywhere.',
+    slug: 'creative-media',
+    points: [
+      { label: 'Branding and logo design', slug: 'branding' },
+      { label: 'Graphic design', slug: 'graphic-design' },
+      { label: 'Photography and video', slug: 'photography' },
+    ],
   },
   {
-    id: 'software',
-    pillar: 'IT Solutions',
-    title: 'Websites and custom software',
+    id: 'web',
+    pillar: 'End-to-end IT Solutions',
+    title: 'Websites, apps and ordering',
     summary:
-      'Fast, accessible websites, portals and internal tools built on modern stacks, bilingual where you need it.',
-    points: ['Marketing websites', 'Web apps and portals', 'Integrations and APIs'],
+      'Fast bilingual websites, mobile apps and QR menu and ordering systems for cafes and restaurants, built and looked after by us.',
+    slug: 'websites',
+    points: [
+      { label: 'Websites', slug: 'websites' },
+      { label: 'Mobile apps', slug: 'mobile-apps' },
+      { label: 'Cafe and restaurant ordering', slug: 'restaurant-ordering' },
+    ],
   },
   {
-    id: 'infrastructure',
-    pillar: 'IT Solutions',
-    title: 'Cloud and IT infrastructure',
+    id: 'it',
+    pillar: 'End-to-end IT Solutions',
+    title: 'IT support, cloud and security',
     summary:
-      'Networks, devices, Microsoft 365 or Google Workspace and cloud hosting set up properly, documented and supported.',
-    points: ['Office and remote setup', 'Cloud migration', 'Managed support'],
-  },
-  {
-    id: 'security',
-    pillar: 'IT Solutions',
-    title: 'Cybersecurity and compliance',
-    summary:
-      'Practical security baselines, backups and access control aligned with local data protection laws.',
-    points: ['Security reviews', 'Backup and recovery', 'Policy and training'],
+      'Devices, networks, Microsoft 365 or Google Workspace, backups and security set up properly, documented and supported.',
+    slug: 'it-support',
+    points: [
+      { label: 'IT support and setup', slug: 'it-support' },
+      { label: 'Cloud and email', slug: 'it-support' },
+      { label: 'Backups and security', slug: 'it-support' },
+    ],
   },
 ];
 
