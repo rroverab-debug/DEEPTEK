@@ -103,7 +103,7 @@ const total = String(services.length).padStart(2, '0');
   .head {
     display: grid;
     gap: 1.25rem;
-    margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+    margin-bottom: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
   }
   .head h2 {
     font-size: var(--fs-2xl);
@@ -234,9 +234,9 @@ const total = String(services.length).padStart(2, '0');
     gap: clamp(0.5rem, 1.6vh, 1.25rem);
     margin-bottom: clamp(1rem, 3.5vh, 2.5rem);
   }
+  /* Same two-line title as the other sections; only shrinks on short screens. */
   .rail:global(.is-pinned) .head h2 {
-    font-size: min(var(--fs-2xl), 6.5vh);
-    max-width: none;
+    font-size: min(var(--fs-2xl), 7vh);
   }
   .rail:global(.is-pinned) .viewport {
     flex: 1;
@@ -277,7 +277,7 @@ const total = String(services.length).padStart(2, '0');
   /* Short laptop screens: tighten a little more so the cards still fit. */
   @media (max-height: 46rem) {
     .rail:global(.is-pinned) .head h2 {
-      font-size: min(var(--fs-2xl), 5.5vh);
+      font-size: min(var(--fs-2xl), 6vh);
     }
     .rail:global(.is-pinned) .card {
       gap: 0.5rem;

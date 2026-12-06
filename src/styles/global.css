@@ -38,7 +38,7 @@
 
   /* Space and layout */
   --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
-  --section: clamp(5rem, 3rem + 8vw, 11rem);
+  --section: clamp(3.5rem, 2rem + 4.5vw, 6.5rem);
   --max: 90rem;
   --radius: 1rem; /* cards */
   --radius-lg: 1.5rem; /* dark panels */
@@ -254,7 +254,7 @@ ol[role='list'] {
 .section-head {
   display: grid;
   gap: 1.25rem;
-  margin-bottom: clamp(3rem, 2rem + 4vw, 6rem);
+  margin-bottom: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
 }
 .section-head h2 {
   font-size: var(--fs-2xl);
