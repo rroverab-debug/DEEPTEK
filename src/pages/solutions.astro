@@ -18,8 +18,8 @@ const t = {
     description:
       'IT support, cloud, cybersecurity, web design, SEO, Google and Meta ads, and AI automation services for businesses in Dubai, Abu Dhabi, the UAE and GCC.',
     label: 'Solutions',
-    heading: 'Three disciplines. One accountable team.',
-    lead: 'Pick one area or combine all three. Either way you get a single point of contact, clear pricing and work that fits together.',
+    heading: 'Four disciplines. One accountable team.',
+    lead: 'Pick one area or combine them. Either way you get a single point of contact, clear pricing and work that fits together.',
     jump: 'Solutions on this page',
     whatWeDo: 'What we do',
     whatYouGet: 'What you get',
@@ -50,8 +50,8 @@ const t = {
     description:
       'خدمات تقنية المعلومات والتسويق الرقمي والأتمتة بالذكاء الاصطناعي للشركات في دبي وأبوظبي والإمارات والخليج: السحابة والأمان والمواقع وتحسين محركات البحث والإعلانات وأتمتة سير العمل.',
     label: 'الحلول',
-    heading: 'ثلاثة تخصصات. فريق واحد مسؤول.',
-    lead: 'اختر مجالاً واحداً أو اجمع الثلاثة. في الحالتين تحصل على جهة تواصل واحدة وأسعار واضحة وأعمال متكاملة.',
+    heading: 'أربعة تخصصات. فريق واحد مسؤول.',
+    lead: 'اختر مجالاً واحداً أو اجمع بينها. في الحالتين تحصل على جهة تواصل واحدة وأسعار واضحة وأعمال متكاملة.',
     jump: 'الحلول في هذه الصفحة',
     whatWeDo: 'ما نقدمه',
     whatYouGet: 'ما تحصل عليه',
@@ -117,7 +117,7 @@ const listSchema = {
 
   {
     pillars.map((p, i) => (
-      <section class:list={['pillar section', { 'theme-night': i === 1 }]} id={p.id} aria-labelledby={`${p.id}-title`}>
+      <section class:list={['pillar section', { 'theme-night': i % 2 === 1 }]} id={p.id} aria-labelledby={`${p.id}-title`}>
         <div class="container layout">
           <div class="side">
             <span class="index" aria-hidden="true">

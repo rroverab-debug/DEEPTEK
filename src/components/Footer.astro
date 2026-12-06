@@ -2,12 +2,21 @@
 import Logo from './Logo.astro';
 import SocialLinks from './SocialLinks.astro';
 import { content, langOf, localize } from '../i18n';
-import { servicePages } from '../data/service-pages';
 
 const lang = langOf(Astro.url);
 const { nav, site } = content(lang);
-// One link per service page (/solutions/<slug>/), in the same order as the site.
-const services = servicePages(lang);
+// The four divisions, in the owner's order (2026-12-05): AI automation,
+// Digital marketing, Creative media, End-to-end IT solutions. Each links to
+// its hub page; IT solutions (websites, software, IT support) links to its
+// section on /solutions/.
+const { pillars } = content(lang);
+const hubs: Record<string, string> = {
+  ai: '/solutions/ai-automation/',
+  marketing: '/solutions/digital-marketing/',
+  creative: '/solutions/creative-media/',
+  it: '/solutions/#it',
+};
+const services = pillars.map((p) => ({ label: p.title, href: hubs[p.id] ?? `/solutions/#${p.id}` }));
 const l = (href: string) => localize(href, lang);
 const t = {
   en: { home: 'Home', homeLabel: `${site.name} home`, pages: 'Pages', solutions: 'Solutions', contact: 'Contact', footer: 'Footer', rights: 'All rights reserved.', licence: 'Trade licence', privacy: 'Privacy' },
@@ -34,7 +43,7 @@ const year = new Date().getFullYear();
       <div class="col">
         <h2 class="mono">{t.solutions}</h2>
         <ul role="list">
-          {services.map((p) => <li><a href={l(`/solutions/${p.slug}/`)}>{p.nav}</a></li>)}
+          {services.map((p) => <li><a href={l(p.href)}>{p.label}</a></li>)}
         </ul>
       </div>
       <div class="col">

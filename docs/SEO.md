@@ -55,6 +55,10 @@ reviews on the site itself.
 | `/solutions/ai-automation/` | AI automation Dubai, AI automation UAE, business automation UAE, WhatsApp chatbot UAE |
 | `/solutions/websites/` | website for restaurants UAE, website design Dubai small business, bilingual website UAE |
 | `/solutions/digital-marketing/` | digital marketing agency UAE small business, local SEO Dubai, Google Ads management UAE |
+| `/solutions/social-media/` | social media management Dubai, social media agency Ajman, Instagram management UAE |
+| `/solutions/paid-ads/` | Google Ads agency Dubai, Meta ads agency UAE, TikTok ads UAE |
+| `/solutions/seo/` | SEO company UAE, local SEO Dubai, Google Business Profile management, AI search visibility |
+| `/solutions/creative-media/` | creative media agency UAE, branding and design agency Ajman |
 | `/solutions/it-support/` | IT support Dubai small business, Microsoft 365 setup UAE, IT company Sharjah |
 | `/solutions/` | IT solutions UAE, IT and digital marketing company GCC |
 | Blog articles | the longer questions: costs, checklists, how-to, country guides |

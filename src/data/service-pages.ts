@@ -7,8 +7,17 @@
 // "Where we work" section, never as separate thin pages.
 // The Arabic copy needs a native speaker's review before launch.
 import type { Lang } from '../i18n';
+import { enPhase1, arPhase1 } from './service-pages-phase1';
 
-export type ServiceSlug = 'ai-automation' | 'websites' | 'digital-marketing' | 'it-support';
+export type ServiceSlug =
+  | 'ai-automation'
+  | 'websites'
+  | 'digital-marketing'
+  | 'it-support'
+  | 'social-media'
+  | 'paid-ads'
+  | 'seo'
+  | 'creative-media';
 
 type Item = { title: string; body: string };
 type Faq = { q: string; a: string };
@@ -16,7 +25,7 @@ type Faq = { q: string; a: string };
 export type ServicePage = {
   slug: ServiceSlug;
   /** Pillar on /solutions/ this page belongs to (anchor id). */
-  pillar: 'ai' | 'marketing' | 'it';
+  pillar: 'ai' | 'marketing' | 'creative' | 'it';
   /** Section on /work/ with matching example projects. */
   workAnchor: string;
   /** Related blog article slugs (same file name in en and ar). */
@@ -554,6 +563,22 @@ const ar: ServicePage[] = [
   },
 ];
 
-export const servicePages = (lang: Lang): ServicePage[] => (lang === 'ar' ? ar : en);
+// Display order (owner, 2026-12-05): AI automation, Digital marketing,
+// Creative media, then End-to-end IT solutions.
+const order: ServiceSlug[] = [
+  'ai-automation',
+  'digital-marketing',
+  'social-media',
+  'paid-ads',
+  'seo',
+  'creative-media',
+  'websites',
+  'it-support',
+];
+const sorted = (pages: ServicePage[]) => [...pages].sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));
+const enAll = sorted([...en, ...enPhase1]);
+const arAll = sorted([...ar, ...arPhase1]);
+
+export const servicePages = (lang: Lang): ServicePage[] => (lang === 'ar' ? arAll : enAll);
 export const servicePage = (lang: Lang, slug: string) => servicePages(lang).find((p) => p.slug === slug);
-export const serviceSlugs = en.map((p) => p.slug);
+export const serviceSlugs = enAll.map((p) => p.slug);

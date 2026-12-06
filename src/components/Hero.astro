@@ -8,7 +8,7 @@ const l = (href: string) => localize(href, lang);
 const t = {
   en: {
     feedLabel: 'Example of what a client’s business gets from DeepTek each day: enquiries routed and answered, backups verified, emails and reports sent, invoices filed',
-    eyebrow: 'AI automation · Digital marketing · IT · UAE & GCC',
+    eyebrow: 'AI automation · Digital marketing · Creative media · IT · UAE & GCC',
     title: 'Technology that moves your business forward.',
     lead: 'DeepTek is a technology partner for businesses across the UAE and GCC. We set up reliable IT, grow your brand online and automate the work that slows your team down, all under one accountable team.',
     primary: 'Book a free consultation',
@@ -47,7 +47,7 @@ const t = {
   },
   ar: {
     feedLabel: 'مثال على ما تحصل عليه أعمال العميل من DeepTek كل يوم: توجيه الاستفسارات والرد عليها، والتحقق من النسخ الاحتياطي، وإرسال الرسائل والتقارير، وحفظ الفواتير',
-    eyebrow: 'الأتمتة بالذكاء الاصطناعي · التسويق الرقمي · تقنية المعلومات · الإمارات والخليج',
+    eyebrow: 'الأتمتة بالذكاء الاصطناعي · التسويق الرقمي · الإعلام الإبداعي · تقنية المعلومات · الإمارات والخليج',
     title: 'تقنية تدفع أعمالك إلى الأمام.',
     lead: 'DeepTek شريك تقني للشركات في الإمارات ودول الخليج. نجهّز لك تقنية معلومات موثوقة، وننمّي علامتك التجارية على الإنترنت، ونؤتمت الأعمال التي تبطئ فريقك، كل ذلك مع فريق واحد مسؤول.',
     primary: 'احجز استشارة مجانية',
@@ -126,7 +126,7 @@ const t = {
       </div>
     </div>
 
-    <ul class="pillars" role="list" data-reveal-stagger>
+    <ul class="pillars" role="list" data-reveal-stagger data-wa-avoid>
       {
         pillars.map((p) => (
           <li>
@@ -320,10 +320,11 @@ const t = {
     gap: 0.75rem;
   }
 
-  /* Three pillars in a row split by thin vertical rules. */
+  /* Four pillars in a row split by thin vertical rules (two by two on
+     tablets, one list on phones). */
   .pillars {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     margin-top: clamp(0.5rem, 2vw, 1.5rem);
   }
   .pillars li + li {
@@ -349,6 +350,18 @@ const t = {
   }
   .pillars .mono {
     color: var(--accent-strong);
+  }
+  @media (min-width: 40.01rem) and (max-width: 56rem) {
+    .pillars {
+      grid-template-columns: repeat(2, 1fr);
+      row-gap: 1rem;
+    }
+    .pillars li:nth-child(3) {
+      border-inline-start: 0;
+    }
+    .pillars li:nth-child(3) a {
+      padding-inline-start: 0;
+    }
   }
   @media (max-width: 40rem) {
     .pillars {
