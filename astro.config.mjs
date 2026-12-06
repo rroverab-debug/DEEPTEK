@@ -24,7 +24,6 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      lastmod: new Date(),
       filter: (page) => !page.includes('/contact/thanks') && !page.includes('/404'),
       // English at the root, Arabic under /ar/; adds hreflang links to the sitemap.
       // Plain 'en' / 'ar' (not en-AE) to match the page tags: the site serves

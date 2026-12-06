@@ -101,6 +101,8 @@ const orgSchema = {
     'Website development', 'Digital marketing', 'SEO', 'Google Ads', 'Social media marketing',
     'AI automation', 'WhatsApp chatbots', 'Business process automation',
     'Social media management', 'Branding', 'Logo design', 'Graphic design', 'Content creation',
+    'AI agents', 'AI chatbots', 'WhatsApp Business API', 'AI video production', 'Photography',
+    'Video production', 'Mobile app development', 'Online ordering systems', 'QR menus', 'Meta Ads',
   ],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
@@ -165,8 +167,8 @@ const breadcrumbSchema = title && {
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
-    <link rel="alternate" hreflang="x-default" href={alternates[0].href} />
+    {!noindex && alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={alternates[0].href} />}
     {noindex && <meta name="robots" content="noindex, follow" />}
     <meta name="theme-color" content="#faf8f4" />
     <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />

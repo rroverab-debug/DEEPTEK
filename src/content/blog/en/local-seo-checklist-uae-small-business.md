@@ -66,4 +66,4 @@ Connect Google Search Console to see which searches show your site, and use anal
 
 ## Need a hand?
 
-DeepTek helps businesses in Dubai, Abu Dhabi and across the UAE and GCC with local SEO, bilingual websites and Google Business Profile setup. [Contact us](/contact/) for a free review of where you stand today. See our [digital marketing and local SEO service](/solutions/digital-marketing/).
+DeepTek helps businesses in Dubai, Abu Dhabi and across the UAE and GCC with local SEO, bilingual websites and Google Business Profile setup. [Contact us](/contact/) for a free review of where you stand today. See our [SEO and Google Maps service](/solutions/seo/).

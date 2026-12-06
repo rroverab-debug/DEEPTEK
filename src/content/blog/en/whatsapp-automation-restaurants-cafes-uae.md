@@ -59,4 +59,4 @@ Customer names, phone numbers and order history are personal data. The UAE's Per
 3. Decide which messages must always go to a person.
 4. Start with these basics, measure how many chats are fully answered, then add bookings or orders.
 
-DeepTek sets up WhatsApp assistants for restaurants, cafes and retail businesses across the UAE and GCC, connected to the tools you already use. [Tell us about your business](/contact/) and we will suggest where to start. See what is included in our [AI automation service](/solutions/ai-automation/).
+DeepTek sets up WhatsApp assistants for restaurants, cafes and retail businesses across the UAE and GCC, connected to the tools you already use. [Tell us about your business](/contact/) and we will suggest where to start. See what is included in our [WhatsApp automation service](/solutions/whatsapp-automation/), or our [online ordering systems for cafes and restaurants](/solutions/restaurant-ordering/).
