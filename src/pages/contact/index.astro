@@ -4,6 +4,7 @@ import SocialLinks from '../../components/SocialLinks.astro';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import { pillars as enPillars } from '../../data/site';
+import { servicePages } from '../../data/service-pages';
 import { content, langOf, localize } from '../../i18n';
 
 const lang = langOf(Astro.url);
@@ -11,6 +12,12 @@ const { pillars, site } = content(lang);
 const l = (href: string) => localize(href, lang);
 
 // Cloudflare's always-pass test key is used until a real key is set at build time.
+// Service page buttons link here with ?service=<slug>; this map ticks the matching
+// interest and is passed to the script as a data attribute (no inline script).
+const serviceInterest = Object.fromEntries(
+  servicePages('en').map((p) => [p.slug, enPillars.find((x) => x.id === p.pillar)?.title ?? '']),
+);
+
 const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '1x00000000000000000000AA';
 
 // Values stay in English so every enquiry email reads the same; labels follow the page language.
@@ -164,6 +171,7 @@ const hasSocial = [...Object.values(site.social), ...Object.values(site.socialDe
           data-wa={site.whatsapp}
           data-email={site.email}
           data-subject={t.fallbackSubject}
+          data-services={JSON.stringify(serviceInterest)}
           aria-describedby="form-note"
         >
           <div class="row">
@@ -217,6 +225,12 @@ const hasSocial = [...Object.values(site.social), ...Object.values(site.socialDe
             <label for="message">{t.details} <span aria-hidden="true">*</span></label>
             <textarea id="message" name="message" rows="6" required minlength="20" maxlength="4000"></textarea>
           </div>
+
+          <!-- Enquiry source: filled by the page script (see src/scripts/source.ts). -->
+          <input type="hidden" name="service" value="" data-src="service" />
+          <input type="hidden" name="landing" value="" data-src="landing" />
+          <input type="hidden" name="referrer" value="" data-src="referrer" />
+          <input type="hidden" name="utm" value="" data-src="utm" />
 
           <!-- Honeypot: hidden from people, often filled by bots. -->
           <div class="hp" aria-hidden="true">
@@ -302,6 +316,35 @@ const hasSocial = [...Object.values(site.social), ...Object.values(site.socialDe
   type Turnstile = { reset: (el?: string | HTMLElement) => void };
   const turnstile = () => (window as unknown as { turnstile?: Turnstile }).turnstile;
 
+  // Enquiry source: which service page sent the visitor here, plus how they
+  // first arrived on the site this visit (stored by src/scripts/source.ts).
+  if (form) {
+    const setSrc = (k: string, v: string) => {
+      const el = form.querySelector<HTMLInputElement>(`[data-src="${k}"]`);
+      if (el) el.value = v;
+    };
+    let services: Record<string, string> = {};
+    try {
+      services = JSON.parse(form.dataset.services ?? '{}');
+    } catch {
+      /* ignore */
+    }
+    const slug = new URLSearchParams(window.location.search).get('service') ?? '';
+    if (slug && Object.prototype.hasOwnProperty.call(services, slug)) {
+      setSrc('service', slug);
+      const box = Array.from(form.querySelectorAll<HTMLInputElement>('input[name="interest"]')).find(
+        (b) => b.value === services[slug],
+      );
+      if (box) box.checked = true;
+    }
+    try {
+      const first = JSON.parse(sessionStorage.getItem('dt-source') ?? '{}') as Record<string, string>;
+      ['landing', 'referrer', 'utm'].forEach((k) => setSrc(k, String(first[k] ?? '').slice(0, 120)));
+    } catch {
+      /* storage blocked: leave blank */
+    }
+  }
+
   // JS handles validation messages; without JS the browser's built-in checks apply.
   if (form) form.noValidate = true;
 
@@ -328,6 +371,7 @@ const hasSocial = [...Object.values(site.social), ...Object.values(site.socialDe
       get('phone'),
       interests,
       get('budget'),
+      get('service') && `Page: /solutions/${get('service')}/`,
     ].filter((v, i) => i < 2 || v);
     const body = lines.join('\n');
     const wa = fallback.querySelector<HTMLAnchorElement>('[data-fallback-wa]');

@@ -32,6 +32,7 @@ type Fields = {
   budget: string;
   interest: string[];
   message: string;
+  source: { service: string; landing: string; referrer: string; utm: string };
 };
 
 const TURNSTILE_TEST_SECRET = '1x0000000000000000000000000000000AA';
@@ -231,13 +232,26 @@ function validate(form: FormData): Fields {
     .map((v) => clean(str(v), 40))
     .filter((v) => ALLOWED_INTERESTS.has(v));
 
+  // Enquiry source (hidden fields filled by the page script). Optional and
+  // never shown to the visitor; anything unexpected is dropped, not rejected.
+  const pick = (key: string, re: RegExp, max: number) => {
+    const v = clean(str(form.get(key)), max);
+    return re.test(v) ? v : '';
+  };
+  const source = {
+    service: pick('service', /^[a-z0-9-]{1,40}$/, 40),
+    landing: pick('landing', /^\/[A-Za-z0-9\-._~/%]{0,119}$/, 120),
+    referrer: pick('referrer', /^[A-Za-z0-9.-]{1,100}$/, 100),
+    utm: clean(str(form.get('utm')), 200),
+  };
+
   if (name.length < 2) throw new FormError('name');
   if (!EMAIL_RE.test(email)) throw new FormError('email');
   if (phone && !/^[+()\d\s-]{6,30}$/.test(phone)) throw new FormError('phone');
   if (message.length < 20) throw new FormError('message');
   if (str(form.get('consent')) !== 'yes') throw new FormError('consent');
 
-  return { name, email, company, phone, budget, interest, message };
+  return { name, email, company, phone, budget, interest, message, source };
 }
 
 /* ---------------- email ---------------- */
@@ -258,6 +272,12 @@ async function sendEmail(f: Fields, env: Env, lang: Lang) {
     `Interest:  ${f.interest.join(', ') || '-'}`,
     `Budget:    ${f.budget || '-'}`,
     `Language:  ${lang === 'ar' ? 'Arabic' : 'English'}`,
+    '',
+    'Where this enquiry came from:',
+    `From page: ${f.source.service ? `/solutions/${f.source.service}/` : 'Contact page'}`,
+    `Landed on: ${f.source.landing || '-'}`,
+    `Referrer:  ${f.source.referrer || 'Direct or unknown'}`,
+    `Campaign:  ${f.source.utm || '-'}`,
     '',
     'Message:',
     f.message,
