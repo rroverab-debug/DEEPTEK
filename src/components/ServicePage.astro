@@ -106,7 +106,7 @@ const serviceSchema = {
 
   <PageHero label={page.label} title={page.heading} lead={page.answer}>
     <div class="hero-links" data-reveal data-delay="0.45">
-      <a class="btn" href={l('/contact/')}>{t.contact} <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn" href={`${l('/contact/')}?service=${page.slug}`}>{t.contact} <span class="arrow" aria-hidden="true">→</span></a>
       <a class="link-arrow" href={l(`/work/#${page.workAnchor}`)}>{t.examples} <span class="arrow" aria-hidden="true">→</span></a>
     </div>
   </PageHero>
