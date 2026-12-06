@@ -52,7 +52,9 @@ reviews on the site itself.
 
 | Page | Main searches |
 | --- | --- |
-| `/solutions/ai-automation/` | AI automation Dubai, AI automation UAE, business automation UAE, WhatsApp chatbot UAE |
+| `/solutions/ai-automation/` | AI automation Dubai, AI automation UAE, business automation UAE |
+| `/solutions/ai-agents/` | AI chatbot for business UAE, AI agents Dubai, AI receptionist Dubai, website chatbot UAE |
+| `/solutions/whatsapp-automation/` | WhatsApp Business API UAE, WhatsApp chatbot UAE, WhatsApp automation Dubai |
 | `/solutions/websites/` | website for restaurants UAE, website design Dubai small business, bilingual website UAE |
 | `/solutions/digital-marketing/` | digital marketing agency UAE small business, local SEO Dubai, Google Ads management UAE |
 | `/solutions/social-media/` | social media management Dubai, social media agency Ajman, Instagram management UAE |
@@ -61,6 +63,7 @@ reviews on the site itself.
 | `/solutions/creative-media/` | creative media agency UAE, branding and design agency Ajman |
 | `/solutions/branding/` | branding agency UAE, logo design company UAE, branding company Ajman, تصميم شعار |
 | `/solutions/graphic-design/` | graphic design company UAE, company profile design UAE, menu design, brochure design Dubai |
+| `/solutions/ai-video/` | AI video production Dubai, AI product photography UAE, AI video ads, Arabic voice-over and dubbing |
 | `/solutions/restaurant-ordering/` | online ordering system for restaurants UAE, QR menu UAE, restaurant app Dubai |
 | `/solutions/it-support/` | IT support Dubai small business, Microsoft 365 setup UAE, IT company Sharjah |
 | `/solutions/` | IT solutions UAE, IT and digital marketing company GCC |
