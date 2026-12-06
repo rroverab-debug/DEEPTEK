@@ -23,6 +23,21 @@ function lineReveals() {
   // The first screen ([data-intro]) is animated by CSS; see global.css.
   gsap.utils.toArray<HTMLElement>('[data-split]').filter((el) => !el.closest('[data-intro]')).forEach((el) => {
     const immediate = el.dataset.split === 'now';
+    // Right-to-left (Arabic): SplitText breaks the line before the orange
+    // highlighted word even when the heading fits on one line, so Arabic
+    // headings rise in as one block and keep their natural line breaks.
+    if (getComputedStyle(el).direction === 'rtl') {
+      gsap.set(el, { visibility: 'visible' });
+      gsap.from(el, {
+        y: 24,
+        opacity: 0,
+        duration: 0.7,
+        ease: 'power4.out',
+        delay: immediate ? 0.1 : 0,
+        scrollTrigger: immediate ? undefined : { trigger: el, start: 'top 95%', once: true },
+      });
+      return;
+    }
     SplitText.create(el, {
       type: 'lines',
       mask: 'lines',
