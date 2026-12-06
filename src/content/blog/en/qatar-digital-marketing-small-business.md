@@ -62,4 +62,4 @@ Then move your time and budget towards what brings real customers.
 
 ## Need a plan for your business?
 
-DeepTek helps small businesses in Qatar and across the GCC plan and run digital marketing in Arabic and English, with reporting you can actually read. [Get in touch](/contact/) for a free first conversation. See our [digital marketing service](/solutions/digital-marketing/).
+DeepTek helps small businesses in Qatar and across the GCC plan and run digital marketing in Arabic and English, with reporting you can actually read. [Get in touch](/contact/) for a free first conversation. See our [digital marketing](/solutions/digital-marketing/), [social media management](/solutions/social-media/) and [Google and Meta ads](/solutions/paid-ads/) services.

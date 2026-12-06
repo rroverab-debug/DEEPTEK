@@ -20,6 +20,8 @@ export const localize = (path: string, lang: Lang) => (lang === 'ar' ? `/ar${pat
 /** The same page in the other language, e.g. '/ar/work/' <-> '/work/'. */
 export const switchPath = (pathname: string, to: Lang) => {
   const bare = pathname.replace(/^\/ar(?=\/|$)/, '') || '/';
+  // The 404 page has no Arabic twin: send the switch to the Arabic home page.
+  if (/^\/404(\.html)?\/?$/.test(bare)) return localize('/', to);
   return localize(bare, to);
 };
 
