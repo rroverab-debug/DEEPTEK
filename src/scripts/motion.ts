@@ -115,14 +115,15 @@ function progressiveText() {
 
 // Horizontal service rail: pinned and moved sideways on larger screens.
 function rails(mm: gsap.MatchMedia) {
-  mm.add('(min-width: 64rem) and (prefers-reduced-motion: no-preference)', () => {
+  mm.add('(min-width: 64rem) and (min-height: 36rem) and (prefers-reduced-motion: no-preference)', () => {
     gsap.utils.toArray<HTMLElement>('[data-rail]').forEach((rail) => {
       const viewport = rail.querySelector<HTMLElement>('[data-rail-viewport]');
       const track = rail.querySelector<HTMLElement>('[data-rail-track]');
       const bar = rail.querySelector<HTMLElement>('[data-rail-progress]');
       const count = rail.querySelector<HTMLElement>('[data-rail-count]');
       if (!viewport || !track) return;
-      const cards = track.children.length;
+      // Count services only: the last card is the "Talk to us" card.
+      const cards = Math.max(1, track.querySelectorAll('.card:not(.card--end)').length);
       const distance = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
       // Right-to-left pages lay the cards out leftwards, so the track moves the other way.
       const dir = getComputedStyle(rail).direction === 'rtl' ? 1 : -1;
