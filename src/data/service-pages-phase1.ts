@@ -21,7 +21,7 @@ export const enPhase1: ServicePage[] = [
     nav: 'Social media management',
     seoTitle: 'Social Media Management in Dubai, Ajman & the UAE | DeepTek',
     description:
-      'Social media management for small businesses in the UAE and GCC: content plans, posts, Reels and Stories in English and Arabic, account set-up and monthly reports.',
+      'Social media management for small businesses in the UAE and GCC: content plans, posts, Reels and Stories in English and Arabic, set-up and monthly reports.',
     label: 'Social media management',
     heading: 'Social media management for businesses in the UAE.',
     answer:
@@ -86,7 +86,7 @@ export const enPhase1: ServicePage[] = [
     nav: 'Google and Meta ads',
     seoTitle: 'Google Ads & Meta Ads Management in the UAE | DeepTek',
     description:
-      'Google Ads, Instagram and Facebook ads, TikTok, LinkedIn and YouTube campaigns for small businesses in the UAE and GCC, with conversion tracking and plain monthly reports.',
+      'Google Ads, Instagram, Facebook, TikTok, LinkedIn and YouTube campaigns for businesses in the UAE and GCC, with conversion tracking and plain monthly reports.',
     label: 'Google and Meta ads',
     heading: 'Google Ads and Meta ads management in the UAE.',
     answer:
@@ -149,9 +149,9 @@ export const enPhase1: ServicePage[] = [
     posts: ['local-seo-checklist-uae-small-business'],
     serviceType: 'Search engine optimisation',
     nav: 'SEO and Google Maps',
-    seoTitle: 'SEO, Local SEO & Google Maps for Businesses in the UAE | DeepTek',
+    seoTitle: 'SEO, Local SEO & Google Maps in the UAE | DeepTek',
     description:
-      'SEO for small businesses in the UAE and GCC: local SEO, Google Business Profile, technical SEO, content and visibility in AI search answers, in English and Arabic.',
+      'SEO for small businesses in the UAE and GCC: local SEO, Google Business Profile, technical SEO, content and visibility in AI answers, in English and Arabic.',
     label: 'SEO and Google Maps',
     heading: 'SEO and Google Maps visibility in the UAE.',
     answer:
@@ -214,9 +214,9 @@ export const enPhase1: ServicePage[] = [
     posts: [],
     serviceType: 'Creative media, branding and design',
     nav: 'Creative media',
-    seoTitle: 'Creative Media Agency in the UAE: Branding, Design & Video | DeepTek',
+    seoTitle: 'Creative Media: Branding, Design & Video, UAE | DeepTek',
     description:
-      'Branding, logo design, graphic design, social media content, photography, video and AI visuals for businesses in Ajman, Dubai, the UAE and GCC, in English and Arabic.',
+      'Branding, logo and graphic design, social media content, photography, video and AI visuals for businesses in Ajman, Dubai and the GCC, in English and Arabic.',
     label: 'Creative media',
     heading: 'Branding, design and content for businesses in the UAE.',
     answer:
@@ -278,7 +278,7 @@ export const arPhase1: ServicePage[] = [
   {
     ...enPhase1[0],
     nav: 'إدارة وسائل التواصل',
-    seoTitle: 'إدارة حسابات التواصل الاجتماعي في دبي وعجمان والإمارات | DeepTek',
+    seoTitle: 'إدارة التواصل الاجتماعي في دبي وعجمان والإمارات | DeepTek',
     description:
       'إدارة حسابات التواصل الاجتماعي للشركات الصغيرة في الإمارات والخليج: خطط محتوى ومنشورات وريلز وقصص بالعربية والإنجليزية، وتجهيز الحسابات وتقارير شهرية.',
     label: 'إدارة وسائل التواصل',
@@ -400,9 +400,9 @@ export const arPhase1: ServicePage[] = [
   {
     ...enPhase1[2],
     nav: 'تحسين البحث وخرائط Google',
-    seoTitle: 'تحسين محركات البحث (SEO) والبحث المحلي وخرائط Google في الإمارات | DeepTek',
+    seoTitle: 'تحسين محركات البحث وخرائط Google في الإمارات | DeepTek',
     description:
-      'تحسين محركات البحث للشركات الصغيرة في الإمارات والخليج: البحث المحلي و Google Business Profile والتحسين التقني والمحتوى والظهور في إجابات الذكاء الاصطناعي، بالعربية والإنجليزية.',
+      'تحسين محركات البحث للشركات الصغيرة في الإمارات والخليج: البحث المحلي و Google Business Profile والتحسين التقني والمحتوى والظهور في إجابات الذكاء الاصطناعي.',
     label: 'تحسين البحث وخرائط Google',
     heading: 'تحسين البحث والظهور على خرائط Google في الإمارات.',
     answer:
@@ -461,7 +461,7 @@ export const arPhase1: ServicePage[] = [
   {
     ...enPhase1[3],
     nav: 'الإعلام الإبداعي',
-    seoTitle: 'وكالة إعلام إبداعي في الإمارات: الهوية والتصميم والفيديو | DeepTek',
+    seoTitle: 'إعلام إبداعي: الهوية والتصميم والفيديو في الإمارات | DeepTek',
     description:
       'تصميم الهوية التجارية والشعارات والتصميم الجرافيكي ومحتوى التواصل والتصوير والفيديو والمرئيات بالذكاء الاصطناعي للشركات في عجمان ودبي والإمارات والخليج.',
     label: 'الإعلام الإبداعي',

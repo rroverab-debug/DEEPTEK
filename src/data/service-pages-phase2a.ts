@@ -21,9 +21,9 @@ export const enPhase2a: ServicePage[] = [
     posts: ['ai-automation-small-business-where-to-start'],
     serviceType: 'AI agents and chatbots',
     nav: 'AI agents and chatbots',
-    seoTitle: 'AI Agents & Chatbots for Businesses in Dubai & the UAE | DeepTek',
+    seoTitle: 'AI Agents & Chatbots in Dubai & the UAE | DeepTek',
     description:
-      'AI chatbots, AI receptionists and AI agents for websites, WhatsApp and internal teams in the UAE and GCC, trained on your own information, in English and Arabic.',
+      'AI chatbots, receptionists and agents for websites, WhatsApp and internal teams in the UAE and GCC, trained on your own information, in English and Arabic.',
     label: 'AI agents and chatbots',
     heading: 'AI agents and chatbots for businesses in the UAE.',
     answer:
@@ -86,7 +86,7 @@ export const enPhase2a: ServicePage[] = [
     posts: ['whatsapp-automation-restaurants-cafes-uae'],
     serviceType: 'WhatsApp Business automation',
     nav: 'WhatsApp automation',
-    seoTitle: 'WhatsApp Business API & Automation in Dubai & the UAE | DeepTek',
+    seoTitle: 'WhatsApp Business API & Automation, UAE | DeepTek',
     description:
       'WhatsApp Business API set-up, chatbots, bookings, order updates, reminders and team inboxes for businesses in the UAE and GCC, in English and Arabic.',
     label: 'WhatsApp automation',
@@ -151,9 +151,9 @@ export const enPhase2a: ServicePage[] = [
     posts: [],
     serviceType: 'AI video and AI product visuals',
     nav: 'AI video and product visuals',
-    seoTitle: 'AI Video Production & AI Product Photos in Dubai & the UAE | DeepTek',
+    seoTitle: 'AI Video & AI Product Photos in Dubai & the UAE | DeepTek',
     description:
-      'AI-assisted video ads, product visuals, explainer videos, voice-overs and dubbing for businesses in the UAE and GCC, in English and Arabic, with clear rules on rights and consent.',
+      'AI-assisted video ads, product visuals, explainers, voice-overs and dubbing for businesses in the UAE and GCC, with clear rules on rights and consent.',
     label: 'AI video and product visuals',
     heading: 'AI video and AI product visuals for businesses in the UAE.',
     answer:
@@ -215,7 +215,7 @@ export const arPhase2a: ServicePage[] = [
   {
     ...enPhase2a[0],
     nav: 'وكلاء الذكاء الاصطناعي وروبوتات المحادثة',
-    seoTitle: 'وكلاء الذكاء الاصطناعي وروبوتات المحادثة للشركات في دبي والإمارات | DeepTek',
+    seoTitle: 'وكلاء الذكاء الاصطناعي وروبوتات المحادثة | DeepTek',
     description:
       'روبوتات محادثة وموظفو استقبال ووكلاء بالذكاء الاصطناعي للمواقع وواتساب والفرق الداخلية في الإمارات والخليج، مدرّبون على معلوماتك، بالعربية والإنجليزية.',
     label: 'وكلاء الذكاء الاصطناعي وروبوتات المحادثة',
@@ -337,9 +337,9 @@ export const arPhase2a: ServicePage[] = [
   {
     ...enPhase2a[2],
     nav: 'فيديو ومرئيات المنتجات بالذكاء الاصطناعي',
-    seoTitle: 'إنتاج الفيديو وصور المنتجات بالذكاء الاصطناعي في دبي والإمارات | DeepTek',
+    seoTitle: 'فيديو وصور منتجات بالذكاء الاصطناعي في الإمارات | DeepTek',
     description:
-      'إعلانات فيديو وصور منتجات وفيديوهات توضيحية وتعليق صوتي ودبلجة بمساعدة الذكاء الاصطناعي للشركات في الإمارات والخليج، بالعربية والإنجليزية، مع قواعد واضحة للحقوق والموافقات.',
+      'إعلانات فيديو وصور منتجات وفيديوهات توضيحية وتعليق صوتي ودبلجة بمساعدة الذكاء الاصطناعي للشركات في الإمارات والخليج، مع قواعد واضحة للحقوق والموافقات.',
     label: 'فيديو ومرئيات المنتجات بالذكاء الاصطناعي',
     heading: 'الفيديو ومرئيات المنتجات بالذكاء الاصطناعي للشركات في الإمارات.',
     answer:

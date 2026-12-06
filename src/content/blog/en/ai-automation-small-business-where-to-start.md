@@ -1,6 +1,7 @@
 ---
 title: 'AI automation for small businesses in the GCC: where to start'
-description: 'A practical guide for GCC small businesses on where AI automation saves real time, how to choose the first task to automate and how to keep it safe and accurate.'
+seoTitle: 'AI automation for GCC small businesses: where to start'
+description: 'A practical guide for GCC small businesses on where AI automation saves real time, how to pick the first task to automate and how to keep it safe and accurate.'
 date: 2026-10-10
 category: ai
 tags: ['AI automation', 'business automation UAE', 'GCC', 'small business', 'productivity']

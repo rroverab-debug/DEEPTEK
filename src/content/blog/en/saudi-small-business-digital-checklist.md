@@ -1,6 +1,7 @@
 ---
 title: 'Going digital in Saudi Arabia: a checklist for small businesses'
-description: 'A practical checklist for small businesses in Riyadh, Jeddah and across Saudi Arabia: an Arabic-first website, local payments, e-invoicing and data protection basics.'
+seoTitle: 'Going digital in Saudi Arabia: a small business checklist'
+description: 'A practical checklist for small businesses in Riyadh, Jeddah and across Saudi Arabia: an Arabic-first website, local payments, e-invoicing and data protection.'
 date: 2026-10-18
 category: websites
 tags: ['Saudi Arabia', 'website design Riyadh', 'small business KSA', 'e-invoicing', 'digital transformation']

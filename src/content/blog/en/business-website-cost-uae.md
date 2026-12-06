@@ -1,5 +1,6 @@
 ---
 title: 'What does a business website cost in the UAE? What sets the price'
+seoTitle: 'What does a business website cost in the UAE? | DeepTek'
 description: 'Planning a website in Dubai, Abu Dhabi or anywhere in the UAE? Learn what drives the price, what to ask for in a quote and how to avoid paying twice.'
 date: 2026-10-10
 category: websites

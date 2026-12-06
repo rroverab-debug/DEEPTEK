@@ -26,9 +26,9 @@ export const enPhase2b: ServicePage[] = [
     posts: [],
     serviceType: 'Commercial photography',
     nav: 'Photography',
-    seoTitle: 'Product, Food & Commercial Photography in Ajman, Dubai & the UAE | DeepTek',
+    seoTitle: 'Product & Food Photography in Ajman, Dubai & UAE | DeepTek',
     description:
-      'Product, food, e-commerce, corporate, interior and event photography for businesses in Ajman, Dubai and across the UAE, edited and delivered ready for web, social media and print.',
+      'Product, food, e-commerce, corporate, interior and event photography in Ajman, Dubai and across the UAE, edited and ready for web, social media and print.',
     label: 'Photography',
     heading: 'Commercial photography for businesses in the UAE.',
     answer:
@@ -91,9 +91,9 @@ export const enPhase2b: ServicePage[] = [
     posts: [],
     serviceType: 'Video production',
     nav: 'Video production',
-    seoTitle: 'Video Production for Businesses in Ajman, Dubai & the UAE | DeepTek',
+    seoTitle: 'Video Production in Ajman, Dubai & the UAE | DeepTek',
     description:
-      'Reels and short videos, brand films, product and promo videos, corporate videos, interviews, event coverage and editing for businesses in the UAE, in English and Arabic.',
+      'Reels and short videos, brand films, product and promo videos, corporate videos, interviews and event coverage for businesses in the UAE, in English and Arabic.',
     label: 'Video production',
     heading: 'Video production for businesses in the UAE.',
     answer:
@@ -156,9 +156,9 @@ export const enPhase2b: ServicePage[] = [
     posts: [],
     serviceType: 'Mobile app development',
     nav: 'Mobile apps',
-    seoTitle: 'Mobile App Development for Businesses in Dubai & the UAE | DeepTek',
+    seoTitle: 'Mobile App Development in Dubai & the UAE | DeepTek',
     description:
-      'iPhone and Android apps for small and growing businesses in the UAE and GCC: ordering, booking and loyalty apps, customer portals and internal team apps, in English and Arabic.',
+      'iPhone and Android apps for businesses in the UAE and GCC: ordering, booking and loyalty apps, customer portals and internal team apps, in English and Arabic.',
     label: 'Mobile apps',
     heading: 'Mobile app development for businesses in the UAE.',
     answer:
@@ -220,9 +220,9 @@ export const arPhase2b: ServicePage[] = [
   {
     ...enPhase2b[0],
     nav: 'التصوير الفوتوغرافي',
-    seoTitle: 'تصوير المنتجات والطعام والتصوير التجاري في عجمان ودبي والإمارات | DeepTek',
+    seoTitle: 'تصوير المنتجات والطعام في عجمان ودبي والإمارات | DeepTek',
     description:
-      'تصوير المنتجات والطعام والمتاجر الإلكترونية والشركات والديكورات الداخلية والفعاليات للشركات في عجمان ودبي وأنحاء الإمارات، مع معالجة الصور وتسليمها جاهزة للويب والتواصل الاجتماعي والطباعة.',
+      'تصوير المنتجات والطعام والمتاجر الإلكترونية والشركات والديكورات والفعاليات في عجمان ودبي وأنحاء الإمارات، مع تسليم الصور جاهزة للويب والتواصل والطباعة.',
     label: 'التصوير الفوتوغرافي',
     heading: 'التصوير التجاري للشركات في الإمارات.',
     answer:
@@ -283,7 +283,7 @@ export const arPhase2b: ServicePage[] = [
     nav: 'إنتاج الفيديو',
     seoTitle: 'إنتاج الفيديو للشركات في عجمان ودبي والإمارات | DeepTek',
     description:
-      'ريلز وفيديوهات قصيرة وأفلام للعلامة التجارية وفيديوهات ترويجية وللمنتجات وفيديوهات الشركات والمقابلات وتغطية الفعاليات والمونتاج للشركات في الإمارات، بالعربية والإنجليزية.',
+      'ريلز وفيديوهات قصيرة وأفلام للعلامة التجارية وفيديوهات ترويجية وللمنتجات والشركات وتغطية الفعاليات والمونتاج للشركات في الإمارات، بالعربية والإنجليزية.',
     label: 'إنتاج الفيديو',
     heading: 'إنتاج الفيديو للشركات في الإمارات.',
     answer:

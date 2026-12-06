@@ -18,7 +18,7 @@ export const enPhase1b: ServicePage[] = [
     posts: [],
     serviceType: 'Branding and logo design',
     nav: 'Branding and logo design',
-    seoTitle: 'Branding & Logo Design Company in Ajman, Dubai & the UAE | DeepTek',
+    seoTitle: 'Branding & Logo Design in Ajman, Dubai & UAE | DeepTek',
     description:
       'Brand strategy, logo design, visual identity and brand guidelines for startups and small businesses in Ajman, Dubai, the UAE and GCC, in English and Arabic.',
     label: 'Branding and logo design',
@@ -85,7 +85,7 @@ export const enPhase1b: ServicePage[] = [
     nav: 'Graphic design',
     seoTitle: 'Graphic Design Services in Ajman, Dubai & the UAE | DeepTek',
     description:
-      'Graphic design for businesses in the UAE and GCC: social media designs, ads, company profiles, brochures, menus, flyers, packaging, signage and presentations, in English and Arabic.',
+      'Graphic design for businesses in the UAE and GCC: social media designs, ads, company profiles, brochures, menus, packaging and signage, in English and Arabic.',
     label: 'Graphic design',
     heading: 'Graphic design for print and digital in the UAE.',
     answer:
@@ -148,9 +148,9 @@ export const enPhase1b: ServicePage[] = [
     posts: ['whatsapp-automation-restaurants-cafes-uae'],
     serviceType: 'Restaurant ordering and booking systems',
     nav: 'Cafe and restaurant ordering',
-    seoTitle: 'Online Ordering, QR Menus & Apps for Cafes and Restaurants in the UAE | DeepTek',
+    seoTitle: 'Online Ordering & QR Menus for Restaurants, UAE | DeepTek',
     description:
-      'Online ordering systems, QR menus, table booking and ordering apps for cafes, restaurants and cloud kitchens in the UAE and GCC, in Arabic and English, connected to WhatsApp.',
+      'Online ordering, QR menus, table booking and ordering apps for cafes, restaurants and cloud kitchens in the UAE and GCC, in Arabic and English, with WhatsApp.',
     label: 'Cafe and restaurant ordering',
     heading: 'Ordering systems and apps for cafes and restaurants.',
     answer:
@@ -212,7 +212,7 @@ export const arPhase1b: ServicePage[] = [
   {
     ...enPhase1b[0],
     nav: 'الهوية التجارية وتصميم الشعارات',
-    seoTitle: 'شركة تصميم شعارات وهوية تجارية في عجمان ودبي والإمارات | DeepTek',
+    seoTitle: 'تصميم الشعارات والهوية التجارية في عجمان ودبي | DeepTek',
     description:
       'استراتيجية العلامة التجارية وتصميم الشعارات والهوية البصرية ودليل العلامة للشركات الناشئة والصغيرة في عجمان ودبي والإمارات والخليج، بالعربية والإنجليزية.',
     label: 'الهوية التجارية وتصميم الشعارات',
@@ -275,7 +275,7 @@ export const arPhase1b: ServicePage[] = [
     nav: 'التصميم الجرافيكي',
     seoTitle: 'خدمات التصميم الجرافيكي في عجمان ودبي والإمارات | DeepTek',
     description:
-      'تصميم جرافيكي للشركات في الإمارات والخليج: تصاميم التواصل والإعلانات وملفات الشركات والكتيبات وقوائم الطعام والمنشورات والتغليف واللافتات والعروض التقديمية، بالعربية والإنجليزية.',
+      'تصميم جرافيكي للشركات في الإمارات والخليج: تصاميم التواصل والإعلانات وملفات الشركات والكتيبات وقوائم الطعام والتغليف واللافتات، بالعربية والإنجليزية.',
     label: 'التصميم الجرافيكي',
     heading: 'التصميم الجرافيكي للمطبوعات والمنصات الرقمية في الإمارات.',
     answer:
@@ -334,7 +334,7 @@ export const arPhase1b: ServicePage[] = [
   {
     ...enPhase1b[2],
     nav: 'أنظمة الطلبات للمقاهي والمطاعم',
-    seoTitle: 'أنظمة الطلب عبر الإنترنت وقوائم QR وتطبيقات للمقاهي والمطاعم في الإمارات | DeepTek',
+    seoTitle: 'أنظمة الطلب وقوائم QR للمطاعم والمقاهي في الإمارات | DeepTek',
     description:
       'أنظمة طلب عبر الإنترنت وقوائم QR وحجز طاولات وتطبيقات طلب للمقاهي والمطاعم والمطابخ السحابية في الإمارات والخليج، بالعربية والإنجليزية ومرتبطة بواتساب.',
     label: 'أنظمة الطلبات للمقاهي والمطاعم',

@@ -69,9 +69,9 @@ const en: ServicePage[] = [
     posts: ['ai-automation-small-business-where-to-start', 'whatsapp-automation-restaurants-cafes-uae'],
     serviceType: 'AI automation',
     nav: 'AI automation',
-    seoTitle: 'AI Automation in Dubai, UAE & GCC for Small Businesses | DeepTek',
+    seoTitle: 'AI Automation for Businesses in Dubai & the GCC | DeepTek',
     description:
-      'AI automation for small businesses in Dubai, the UAE and the GCC: WhatsApp assistants, lead follow-up, document processing and reporting, with people kept in control.',
+      'AI automation for small businesses in the UAE and GCC: WhatsApp assistants, lead follow-up, document processing and reporting, with people kept in control.',
     label: 'AI automation',
     heading: 'AI automation for businesses in Dubai and the GCC.',
     answer:
@@ -135,9 +135,9 @@ const en: ServicePage[] = [
     posts: ['business-website-cost-uae', 'local-seo-checklist-uae-small-business'],
     serviceType: 'Website design and development',
     nav: 'Websites',
-    seoTitle: 'Website Design for Restaurants & Small Businesses in the UAE | DeepTek',
+    seoTitle: 'Website Design for Restaurants & Businesses, UAE | DeepTek',
     description:
-      'Fast, bilingual Arabic and English websites for restaurants, cafes, retail shops and small businesses in Dubai, the UAE and the GCC, built to bring in enquiries.',
+      'Fast, bilingual Arabic and English websites for restaurants, cafes, retail shops and small businesses in the UAE and GCC, built to bring in enquiries.',
     label: 'Websites',
     heading: 'Websites for restaurants and small businesses in the UAE.',
     answer:
@@ -205,9 +205,9 @@ const en: ServicePage[] = [
     ],
     serviceType: 'Digital marketing',
     nav: 'Digital marketing',
-    seoTitle: 'Digital Marketing, Local SEO & Google Ads in the UAE & GCC | DeepTek',
+    seoTitle: 'Digital Marketing, SEO & Google Ads, UAE & GCC | DeepTek',
     description:
-      'Local SEO, Google Business Profile, Google Ads, Meta Ads and social media content for small businesses in Dubai, the UAE and the GCC, reported in plain language.',
+      'Local SEO, Google Business Profile, Google Ads, Meta Ads and social media content for small businesses in the UAE and GCC, reported in plain language.',
     label: 'Digital marketing',
     heading: 'Digital marketing and local SEO for the UAE and GCC.',
     answer:
@@ -271,9 +271,9 @@ const en: ServicePage[] = [
     posts: ['oman-small-business-it-checklist', 'saudi-small-business-digital-checklist'],
     serviceType: 'IT support and managed services',
     nav: 'IT support and cloud',
-    seoTitle: 'IT Support, Cloud & Cybersecurity for Small Businesses in UAE | DeepTek',
+    seoTitle: 'IT Support, Cloud & Cybersecurity in the UAE | DeepTek',
     description:
-      'IT setup and support for small businesses in the UAE and GCC: Microsoft 365, Google Workspace, cloud hosting, backups and cybersecurity, documented and in your name.',
+      'IT setup and support for small businesses in the UAE and GCC: Microsoft 365, Google Workspace, cloud, backups and cybersecurity, documented and in your name.',
     label: 'IT support and cloud',
     heading: 'IT support and cloud for small businesses in the UAE.',
     answer:
@@ -332,7 +332,7 @@ const ar: ServicePage[] = [
   {
     ...en[0],
     nav: 'الأتمتة بالذكاء الاصطناعي',
-    seoTitle: 'الأتمتة بالذكاء الاصطناعي في دبي والإمارات والخليج للشركات الصغيرة | DeepTek',
+    seoTitle: 'الأتمتة بالذكاء الاصطناعي في الإمارات والخليج | DeepTek',
     description:
       'أتمتة بالذكاء الاصطناعي للشركات الصغيرة في دبي والإمارات والخليج: مساعدات واتساب ومتابعة العملاء ومعالجة المستندات والتقارير، مع بقاء القرار بيد فريقك.',
     label: 'الأتمتة بالذكاء الاصطناعي',
@@ -456,7 +456,7 @@ const ar: ServicePage[] = [
   {
     ...en[2],
     nav: 'التسويق الرقمي',
-    seoTitle: 'التسويق الرقمي وتحسين البحث المحلي وإعلانات Google في الإمارات والخليج | DeepTek',
+    seoTitle: 'التسويق الرقمي وإعلانات Google في الإمارات والخليج | DeepTek',
     description:
       'تحسين البحث المحلي و Google Business Profile وإعلانات Google و Meta ومحتوى التواصل الاجتماعي للشركات الصغيرة في دبي والإمارات والخليج، بتقارير واضحة.',
     label: 'التسويق الرقمي',
@@ -518,9 +518,9 @@ const ar: ServicePage[] = [
   {
     ...en[3],
     nav: 'الدعم التقني والسحابة',
-    seoTitle: 'الدعم التقني والسحابة والأمن السيبراني للشركات الصغيرة في الإمارات | DeepTek',
+    seoTitle: 'الدعم التقني والسحابة والأمن السيبراني في الإمارات | DeepTek',
     description:
-      'تجهيز ودعم تقنية المعلومات للشركات الصغيرة في الإمارات والخليج: Microsoft 365 و Google Workspace والاستضافة السحابية والنسخ الاحتياطي والأمن السيبراني، موثقة وباسمك.',
+      'تجهيز ودعم تقنية المعلومات للشركات الصغيرة في الإمارات والخليج: Microsoft 365 و Google Workspace والسحابة والنسخ الاحتياطي والأمن السيبراني، موثقة وباسمك.',
     label: 'الدعم التقني والسحابة',
     heading: 'الدعم التقني والسحابة للشركات الصغيرة في الإمارات.',
     answer:

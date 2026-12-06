@@ -1,6 +1,7 @@
 ---
 title: 'Local SEO checklist for small businesses in Dubai and the UAE'
-description: 'A practical local SEO checklist for UAE small businesses: Google Business Profile, reviews, bilingual pages, maps and the website basics that help you get found.'
+seoTitle: 'Local SEO checklist for UAE small businesses | DeepTek'
+description: 'A practical local SEO checklist for UAE small businesses: Google Business Profile, reviews, bilingual pages, maps and the website basics that get you found.'
 date: 2026-10-10
 category: marketing
 tags: ['local SEO UAE', 'SEO Dubai', 'Google Business Profile', 'small business marketing']
