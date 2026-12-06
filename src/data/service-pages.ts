@@ -8,6 +8,7 @@
 // The Arabic copy needs a native speaker's review before launch.
 import type { Lang } from '../i18n';
 import { enPhase1, arPhase1 } from './service-pages-phase1';
+import { enPhase1b, arPhase1b } from './service-pages-phase1b';
 
 export type ServiceSlug =
   | 'ai-automation'
@@ -17,7 +18,10 @@ export type ServiceSlug =
   | 'social-media'
   | 'paid-ads'
   | 'seo'
-  | 'creative-media';
+  | 'creative-media'
+  | 'branding'
+  | 'graphic-design'
+  | 'restaurant-ordering';
 
 type Item = { title: string; body: string };
 type Faq = { q: string; a: string };
@@ -572,12 +576,15 @@ const order: ServiceSlug[] = [
   'paid-ads',
   'seo',
   'creative-media',
+  'branding',
+  'graphic-design',
   'websites',
+  'restaurant-ordering',
   'it-support',
 ];
 const sorted = (pages: ServicePage[]) => [...pages].sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));
-const enAll = sorted([...en, ...enPhase1]);
-const arAll = sorted([...ar, ...arPhase1]);
+const enAll = sorted([...en, ...enPhase1, ...enPhase1b]);
+const arAll = sorted([...ar, ...arPhase1, ...arPhase1b]);
 
 export const servicePages = (lang: Lang): ServicePage[] => (lang === 'ar' ? arAll : enAll);
 export const servicePage = (lang: Lang, slug: string) => servicePages(lang).find((p) => p.slug === slug);
