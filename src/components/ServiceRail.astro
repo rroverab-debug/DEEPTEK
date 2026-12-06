@@ -55,10 +55,16 @@ const total = String(services.length).padStart(2, '0');
               <span class="mono">{String(i + 1).padStart(2, '0')}</span>
               <span class="mono pillar">{s.pillar}</span>
             </div>
-            <h3>{s.title}</h3>
+            <h3><a class="title-link" href={localize(`/solutions/${s.slug}/`, lang)}>{s.title}</a></h3>
             <p>{s.summary}</p>
             <ul role="list" class="points">
-              {s.points.map((pt) => <li>{pt}</li>)}
+              {s.points.map((pt) => (
+                <li>
+                  <a href={localize(`/solutions/${pt.slug}/`, lang)}>
+                    {pt.label} <span class="arrow" aria-hidden="true">→</span>
+                  </a>
+                </li>
+              ))}
             </ul>
           </li>
         ))
@@ -201,8 +207,44 @@ const total = String(services.length).padStart(2, '0');
     font-size: var(--fs-sm);
   }
   .points li {
-    padding-block: 0.55rem;
     border-bottom: 1px solid var(--line);
+  }
+  .points a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-block: 0.55rem;
+    color: inherit;
+    text-decoration: none;
+  }
+  .points .arrow {
+    color: var(--muted);
+    transition: transform 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .points a:hover .arrow,
+  .points a:focus-visible .arrow {
+    color: var(--accent);
+    transform: translateX(3px);
+  }
+  :global([dir='rtl']) .points a:hover .arrow,
+  :global([dir='rtl']) .points a:focus-visible .arrow {
+    transform: translateX(-3px);
+  }
+  .title-link {
+    color: inherit;
+    text-decoration: none;
+  }
+  .title-link:hover,
+  .title-link:focus-visible {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.15em;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .points .arrow {
+      transition: none;
+    }
   }
   .card--end {
     background: var(--ink);
@@ -271,7 +313,7 @@ const total = String(services.length).padStart(2, '0');
   :global(:lang(ar)) .rail:global(.is-pinned) .card h3 {
     line-height: 1.3 !important;
   }
-  .rail:global(.is-pinned) .points li {
+  .rail:global(.is-pinned) .points a {
     padding-block: min(0.55rem, 1vh);
   }
   /* Short laptop screens: tighten a little more so the cards still fit. */
@@ -282,7 +324,7 @@ const total = String(services.length).padStart(2, '0');
     .rail:global(.is-pinned) .card {
       gap: 0.5rem;
     }
-    .rail:global(.is-pinned) .points li {
+    .rail:global(.is-pinned) .points a {
       padding-block: 0.3rem;
     }
   }
