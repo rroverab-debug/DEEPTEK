@@ -9,6 +9,7 @@
 import type { Lang } from '../i18n';
 import { enPhase1, arPhase1 } from './service-pages-phase1';
 import { enPhase1b, arPhase1b } from './service-pages-phase1b';
+import { enPhase2a, arPhase2a } from './service-pages-phase2a';
 
 export type ServiceSlug =
   | 'ai-automation'
@@ -21,7 +22,10 @@ export type ServiceSlug =
   | 'creative-media'
   | 'branding'
   | 'graphic-design'
-  | 'restaurant-ordering';
+  | 'restaurant-ordering'
+  | 'ai-agents'
+  | 'whatsapp-automation'
+  | 'ai-video';
 
 type Item = { title: string; body: string };
 type Faq = { q: string; a: string };
@@ -571,6 +575,8 @@ const ar: ServicePage[] = [
 // Creative media, then End-to-end IT solutions.
 const order: ServiceSlug[] = [
   'ai-automation',
+  'ai-agents',
+  'whatsapp-automation',
   'digital-marketing',
   'social-media',
   'paid-ads',
@@ -578,13 +584,14 @@ const order: ServiceSlug[] = [
   'creative-media',
   'branding',
   'graphic-design',
+  'ai-video',
   'websites',
   'restaurant-ordering',
   'it-support',
 ];
 const sorted = (pages: ServicePage[]) => [...pages].sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));
-const enAll = sorted([...en, ...enPhase1, ...enPhase1b]);
-const arAll = sorted([...ar, ...arPhase1, ...arPhase1b]);
+const enAll = sorted([...en, ...enPhase1, ...enPhase1b, ...enPhase2a]);
+const arAll = sorted([...ar, ...arPhase1, ...arPhase1b, ...arPhase2a]);
 
 export const servicePages = (lang: Lang): ServicePage[] => (lang === 'ar' ? arAll : enAll);
 export const servicePage = (lang: Lang, slug: string) => servicePages(lang).find((p) => p.slug === slug);
