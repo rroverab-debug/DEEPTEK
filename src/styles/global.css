@@ -432,8 +432,10 @@ body:lang(ar) {
 }
 
 /* Light pop-up for standalone cards: a small lift, a soft navy shadow and an
-   orange edge. Mouse hover only (touch screens would leave it stuck on), and
-   whenever a link inside the card has keyboard focus. Only transform and
+   orange edge. Mouse hover on fine pointers, a tap on touch screens (the
+   is-touched class from scripts/touch-pop.ts, which clears it when a touch
+   turns into a scroll), and whenever a link inside the card has keyboard
+   focus. Only transform and
    shadow change, so it never re-lays out the page. */
 .pop {
   border: 1px solid transparent;
@@ -451,7 +453,8 @@ body:lang(ar) {
     border-color: color-mix(in srgb, var(--accent) 55%, transparent);
   }
 }
-.pop:focus-within {
+.pop:focus-within,
+.pop.is-touched {
   transform: translateY(-4px);
   box-shadow: 0 18px 36px -18px rgb(0 22 39 / 0.28);
   border-color: color-mix(in srgb, var(--accent) 55%, transparent);
@@ -461,7 +464,8 @@ body:lang(ar) {
     transition: none;
   }
   .pop:hover,
-  .pop:focus-within {
+  .pop:focus-within,
+  .pop.is-touched {
     transform: none;
   }
 }
