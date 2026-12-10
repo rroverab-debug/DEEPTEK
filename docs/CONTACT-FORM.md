@@ -1,5 +1,7 @@
 # Contact form setup (Vercel)
 
+> Moving to Cloudflare Pages? The same Turnstile and Resend steps apply; the variables go in Cloudflare instead of Vercel. See [CLOUDFLARE-PAGES.md](CLOUDFLARE-PAGES.md).
+
 The form posts to `/api/contact`. On Vercel this is the function in `api/contact.ts`; the logic is shared with the Cloudflare version in `lib/contact-handler.ts`. Enquiries go to `info@deeptek.ae` as a plain-text email, with Reply-To set to the visitor.
 
 Protections (unchanged): Turnstile spam check verified on the server, honeypot field, origin check (only the site's own addresses), form encodings only, 32 KB limit, server-side validation, no HTML in the email. The site's Content-Security-Policy needs no change.

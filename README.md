@@ -29,7 +29,7 @@ Marketing website for **DeepTek**, a UAE company offering IT solutions, digital 
 ```
 deeptek-site/
 ├── astro.config.mjs        Site URL, sitemap, strict CSS/JS output for the CSP
-├── wrangler.toml           Cloudflare Pages config (build dir, compatibility date, vars)
+├── wrangler.toml           Cloudflare Pages local config (project name, compatibility date)
 ├── api/contact.ts            Vercel Function: POST /api/contact
 ├── functions/api/contact.ts  Pages Function: POST /api/contact (Cloudflare)
 ├── lib/contact-handler.ts    Shared contact form logic
@@ -143,6 +143,8 @@ If the email settings are missing in production, the form tells visitors to emai
 
 ## Deploying to Cloudflare Pages
 
+Step-by-step owner guide for the move from Vercel (Pages project, variables, domains, DNS, analytics): [docs/CLOUDFLARE-PAGES.md](docs/CLOUDFLARE-PAGES.md). The site stays `noindex` in `public/_headers` until launch.
+
 **Do not deploy until the owner approves.** When ready:
 
 **Option A: Git integration (recommended)**
@@ -169,7 +171,7 @@ While the site is still being finished it can be previewed on Vercel's free Hobb
 1. vercel.com → Add New → Project → import the `deeptek` GitHub repository.
 2. Leave the detected settings (Astro, `npm run build`, output `dist`) and deploy. Every push to `main` redeploys.
 
-Contact form on Vercel: `/api/contact` runs as a Vercel Function (`api/contact.ts`), sharing its logic with the Cloudflare version in `lib/contact-handler.ts`. Setup steps (Turnstile, Resend, environment variables): [docs/CONTACT-FORM.md](docs/CONTACT-FORM.md). If sending fails (here or anywhere), the form offers to send the same message on WhatsApp or by email, already filled in, so no enquiry is lost. Remove `vercel.json` (or ignore it) when moving to Cloudflare Pages.
+Contact form on Vercel: `/api/contact` runs as a Vercel Function (`api/contact.ts`), sharing its logic with the Cloudflare version in `lib/contact-handler.ts`. Setup steps (Turnstile, Resend, environment variables): [docs/CONTACT-FORM.md](docs/CONTACT-FORM.md). If sending fails (here or anywhere), the form offers to send the same message on WhatsApp or by email, already filled in, so no enquiry is lost. After the move to Cloudflare Pages the Vercel project is kept as a backup: `vercel.json` keeps `noindex` on every page and redirects `deeptek.ae` to `www.deeptek.ae` if the bare domain still points there.
 
 ## Visitor analytics
 
@@ -200,7 +202,8 @@ The site lives at `https://www.deeptek.ae` (the main address). `deeptek.ae` redi
 
 - [ ] Send a real test enquiry through the live form (English and Arabic) and check it arrives
 - [ ] WAF rate limit rule on `/api/contact`; "Always Use HTTPS" on; "Email Address Obfuscation" off
-- [ ] Remove `vercel.json` (it adds `noindex`) or stop the Vercel project, so only the real domain is indexed
+- [ ] Move to Cloudflare Pages ([docs/CLOUDFLARE-PAGES.md](docs/CLOUDFLARE-PAGES.md)); keep Vercel as a noindex backup
+- [ ] At launch: `X-Robots-Tag: index, follow` on `/*` in `public/_headers`
 - [ ] Enable Cloudflare Web Analytics
 - [ ] Make the printed QR code for `/connect/` on the final domain
 - [ ] Submit `sitemap-index.xml` in Google Search Console and Bing Webmaster Tools

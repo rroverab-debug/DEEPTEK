@@ -94,6 +94,17 @@
   ],
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "deeptek.ae"
+        }
+      ],
+      "destination": "https://www.deeptek.ae/:path*",
+      "permanent": true
+    },
+    {
       "source": "/home",
       "destination": "/",
       "permanent": true
