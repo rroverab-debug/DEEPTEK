@@ -2,9 +2,9 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// Placeholder production domain. Change to https://deeptek.com (or the final
-// domain) once ownership is verified. Used for canonical URLs and the sitemap.
-const SITE = process.env.SITE_URL ?? 'https://deeptek.ae';
+// Production domain (bought 2026-12). www.deeptek.ae is the main address;
+// deeptek.ae redirects to it. Used for canonical URLs and the sitemap.
+const SITE = process.env.SITE_URL ?? 'https://www.deeptek.ae';
 
 export default defineConfig({
   site: SITE,

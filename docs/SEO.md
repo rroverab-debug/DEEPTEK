@@ -6,10 +6,10 @@ Perplexity, Copilot) are handled on this site, and what to keep doing.
 ## Domain
 
 One setting controls every absolute URL: the `SITE_URL` build variable
-(see `astro.config.mjs`, default `https://deeptek.ae`). Canonicals, hreflang,
+(see `astro.config.mjs`, default `https://www.deeptek.ae`). Canonicals, hreflang,
 Open Graph, JSON-LD, the sitemap, `robots.txt` and `llms.txt` all follow it.
-If the domain is `deeptek.com`, set `SITE_URL=https://deeptek.com` in the host's
-build settings. Nothing else needs to change.
+The default is the live main address, so the host needs no setting. To move
+to another domain, set `SITE_URL` in the host's build settings.
 
 Before launch on a real host: the temporary `vercel.json` sends
 `X-Robots-Tag: noindex, nofollow` on every page. Remove that header if the site

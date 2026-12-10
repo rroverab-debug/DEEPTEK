@@ -12,9 +12,8 @@ export const site = {
   // astro.config.mjs), so switching between deeptek.ae and deeptek.com is one
   // environment variable: canonicals, hreflang, schema, sitemap, robots.txt
   // and llms.txt all follow it.
-  url: String(import.meta.env.SITE ?? 'https://deeptek.ae').replace(/\/$/, ''),
-  // Temporary inbox until info@deeptek.ae is set up with the domain; switch back then.
-  email: 'deeptekuae@gmail.com',
+  url: String(import.meta.env.SITE ?? 'https://www.deeptek.ae').replace(/\/$/, ''),
+  email: 'info@deeptek.ae',
   phone: {
     display: '+971 50 396 1050',
     tel: '+971503961050',
