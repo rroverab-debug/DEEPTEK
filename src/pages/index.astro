@@ -7,6 +7,7 @@ import StickyStory from '../components/StickyStory.astro';
 import ProjectShowcase from '../components/ProjectShowcase.astro';
 import CallToAction from '../components/CallToAction.astro';
 import BlogCard from '../components/BlogCard.astro';
+import WhyHub from '../components/WhyHub.astro';
 import { getPosts } from '../lib/blog';
 import { content, langOf, localize } from '../i18n';
 
@@ -81,9 +82,12 @@ const homeWork = [
   <Hero />
 
   <section class="statement section" aria-labelledby="statement-label">
-    <div class="container grid">
-      <p class="eyebrow" id="statement-label">{t.whyLabel}</p>
-      <p class="big" data-scrub-text>{t.why}</p>
+    <div class="container grid why">
+      <div class="why-text">
+        <p class="eyebrow" id="statement-label">{t.whyLabel}</p>
+        <p class="big" data-scrub-text>{t.why}</p>
+      </div>
+      <WhyHub />
     </div>
   </section>
 
@@ -184,6 +188,22 @@ const homeWork = [
   .grid {
     display: grid;
     gap: 1.25rem;
+  }
+  .why {
+    gap: clamp(2rem, 1rem + 3vw, 3rem);
+  }
+  .why-text {
+    display: grid;
+    gap: 1.25rem;
+    align-content: center;
+  }
+  /* Text left, the one-team visual right (mirrored in Arabic). */
+  @media (min-width: 64rem) {
+    .why {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(2.5rem, 4vw, 5rem);
+    }
   }
   .big {
     font-size: var(--fs-xl);

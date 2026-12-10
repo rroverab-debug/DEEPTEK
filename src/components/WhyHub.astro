@@ -1,0 +1,390 @@
+---
+// "One accountable team" visual for the Home "Why DeepTek" statement.
+// Three service areas (IT, marketing, automation) connect into one team in the
+// middle. Lines draw in and the nodes slide together when the card scrolls into
+// view, then small orange dashes keep flowing toward the centre. Only transform,
+// opacity and stroke-dashoffset animate (no layout work), the loop pauses while
+// the card is off screen, and with reduced motion it is a still diagram.
+import { langOf } from '../i18n';
+
+const lang = langOf(Astro.url);
+
+const t = {
+  en: {
+    label: 'One accountable team',
+    center: 'One team',
+    centerSub: 'managed by DeepTek',
+    nodes: [
+      { title: 'IT & tech', sub: 'Support, cloud, security' },
+      { title: 'Marketing', sub: 'Social, ads, SEO' },
+      { title: 'Automation', sub: 'AI, WhatsApp, workflows' },
+    ],
+    points: ['One plan', 'One point of contact', 'Tools that talk to each other'],
+    summary:
+      'Diagram: IT and tech, marketing and automation all connect into one team managed by DeepTek. One plan, one point of contact, tools that talk to each other.',
+  },
+  ar: {
+    label: 'فريق واحد مسؤول',
+    center: 'فريق واحد',
+    centerSub: 'بإدارة DeepTek',
+    nodes: [
+      { title: 'التقنية', sub: 'الدعم والسحابة والأمن' },
+      { title: 'التسويق', sub: 'التواصل والإعلانات والبحث' },
+      { title: 'الأتمتة', sub: 'ذكاء اصطناعي وواتساب وسير عمل' },
+    ],
+    points: ['خطة واحدة', 'جهة تواصل واحدة', 'أدوات مترابطة'],
+    summary:
+      'رسم توضيحي: التقنية والتسويق والأتمتة تتصل كلها بفريق واحد بإدارة DeepTek. خطة واحدة، وجهة تواصل واحدة، وأدوات مترابطة.',
+  },
+}[lang];
+
+// Line ends in the 100 x 80 drawing box. The node cards sit over these points.
+const ends = [
+  { x: 20, y: 16 },
+  { x: 80, y: 16 },
+  { x: 50, y: 70 },
+];
+const cx = 50;
+const cy = 40;
+---
+
+<figure class="hub theme-night pop" data-hub>
+  <figcaption class="eyebrow">{t.label}</figcaption>
+  <p class="sr-only">{t.summary}</p>
+
+  <div class="stage" aria-hidden="true">
+    <svg class="lines" viewBox="0 0 100 80" preserveAspectRatio="none" focusable="false">
+      {
+        ends.map((e) => (
+          <>
+            <path class="base" d={`M${e.x} ${e.y} L${cx} ${cy}`} pathLength="100" />
+            <path class="flow" d={`M${e.x} ${e.y} L${cx} ${cy}`} pathLength="100" />
+          </>
+        ))
+      }
+    </svg>
+
+    <div class="core">
+      <span class="ring"></span>
+      <span class="ring r2"></span>
+      <span class="core-in">
+        <span class="dot"></span>
+        <strong>{t.center}</strong>
+        <small>{t.centerSub}</small>
+      </span>
+    </div>
+
+    {
+      t.nodes.map((n, i) => (
+        <div class={`node n${i + 1}`}>
+          <span class="num mono">0{i + 1}</span>
+          <strong>{n.title}</strong>
+          <small>{n.sub}</small>
+        </div>
+      ))
+    }
+  </div>
+
+  <ul class="points" aria-hidden="true">
+    {t.points.map((p) => <li>{p}</li>)}
+  </ul>
+</figure>
+
+<script>
+  // Plays the entrance once when the card comes into view, and runs the
+  // flowing dashes only while it is on screen.
+  const hubs = document.querySelectorAll<HTMLElement>('[data-hub]');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          const el = e.target as HTMLElement;
+          if (e.isIntersecting) el.classList.add('is-in');
+          el.classList.toggle('is-live', e.isIntersecting);
+        }
+      },
+      { rootMargin: '0px 0px -12% 0px' },
+    );
+    hubs.forEach((h) => {
+      h.classList.add('is-armed');
+      io.observe(h);
+    });
+  }
+</script>
+
+<style>
+  .hub {
+    margin: 0;
+    border-radius: var(--radius-lg);
+    padding: clamp(1.25rem, 0.8rem + 1.6vw, 2rem);
+    display: grid;
+    gap: clamp(1rem, 0.6rem + 1.2vw, 1.5rem);
+    width: 100%;
+    max-width: 38rem;
+    justify-self: start;
+    background:
+      radial-gradient(60% 55% at 50% 48%, rgb(236 74 18 / 0.16), transparent 70%),
+      var(--night);
+    overflow: hidden;
+  }
+
+  .stage {
+    position: relative;
+    aspect-ratio: 5 / 4;
+    min-height: 17rem;
+  }
+  .lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .lines path {
+    fill: none;
+    vector-effect: non-scaling-stroke;
+    stroke-linecap: round;
+  }
+  .base {
+    stroke: var(--night-line);
+    stroke-width: 2;
+  }
+  .flow {
+    stroke: var(--accent);
+    stroke-width: 2.5;
+    stroke-dasharray: 4 12;
+    stroke-dashoffset: 0;
+  }
+
+  /* Node cards over the line ends: two on top, one below. */
+  .node {
+    position: absolute;
+    z-index: 2;
+    display: grid;
+    gap: 0.15rem;
+    width: min(46%, 13rem);
+    padding: 0.75rem 0.9rem;
+    border-radius: var(--radius);
+    background: var(--night-2);
+    border: 1px solid var(--night-line);
+    color: var(--paper);
+  }
+  .node strong {
+    font-size: clamp(0.95rem, 0.85rem + 0.35vw, 1.1rem);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+  .node small {
+    font-size: var(--fs-xs);
+    color: var(--night-muted);
+    line-height: 1.35;
+  }
+  .num {
+    font-size: var(--fs-xs);
+    color: var(--accent);
+  }
+  .n1 {
+    top: 0;
+    inset-inline-start: 0;
+  }
+  .n2 {
+    top: 0;
+    inset-inline-end: 0;
+  }
+  .n3 {
+    bottom: 0;
+    left: 50%;
+    translate: -50% 0;
+    text-align: center;
+    justify-items: center;
+  }
+
+  /* The team in the middle, at the point where the lines meet (50%, 50% of 80 = 40). */
+  .core {
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    width: clamp(7rem, 5rem + 6vw, 8.75rem);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+  }
+  .core-in {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 0.1rem;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: var(--paper);
+    color: var(--ink);
+    text-align: center;
+    box-shadow: 0 0 0 6px rgb(236 74 18 / 0.18);
+  }
+  .core-in strong {
+    font-size: clamp(1rem, 0.9rem + 0.4vw, 1.2rem);
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .core-in small {
+    font-size: 0.7rem;
+    color: var(--muted);
+    line-height: 1.2;
+    padding-inline: 0.5rem;
+  }
+  .dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--accent);
+    margin-bottom: 0.2rem;
+  }
+  .ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1.5px solid var(--accent);
+    opacity: 0;
+  }
+
+  .points {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .points li {
+    font-size: var(--fs-sm);
+    padding: 0.4rem 0.8rem 0.4rem 0.7rem;
+    border-radius: 999px;
+    border: 1px solid var(--night-line);
+    color: var(--paper);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .points li::before {
+    content: '';
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  /* ---------- Motion (only when the visitor allows it and the script ran) ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    /* Before it is seen: nodes sit a little apart, lines not drawn yet. */
+    .is-armed:not(.is-in) .node,
+    .is-armed:not(.is-in) .core,
+    .is-armed:not(.is-in) .points li {
+      opacity: 0;
+    }
+    .is-armed:not(.is-in) .n1 {
+      transform: translate(-14px, -10px);
+    }
+    .is-armed:not(.is-in) .n2 {
+      transform: translate(14px, -10px);
+    }
+    .is-armed:not(.is-in) .n3 {
+      transform: translateY(14px);
+    }
+    .is-armed:not(.is-in) .core {
+      transform: scale(0.85);
+    }
+    .is-armed:not(.is-in) .base {
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+    }
+    .is-armed:not(.is-in) .flow {
+      opacity: 0;
+    }
+
+    .is-armed .node,
+    .is-armed .core,
+    .is-armed .points li {
+      transition:
+        opacity 0.5s var(--ease),
+        transform 0.6s var(--ease);
+    }
+    .is-armed .base {
+      stroke-dasharray: 100;
+      transition: stroke-dashoffset 0.7s var(--ease) 0.15s;
+    }
+    .is-armed .flow {
+      transition: opacity 0.4s ease 0.7s;
+    }
+    .is-armed .n2 {
+      transition-delay: 0.08s;
+    }
+    .is-armed .n3 {
+      transition-delay: 0.16s;
+    }
+    .is-armed .core {
+      transition-delay: 0.3s;
+    }
+    .is-armed .points li:nth-child(1) {
+      transition-delay: 0.45s;
+    }
+    .is-armed .points li:nth-child(2) {
+      transition-delay: 0.52s;
+    }
+    .is-armed .points li:nth-child(3) {
+      transition-delay: 0.59s;
+    }
+
+    /* Loop: dashes flow into the centre and soft rings pulse out of it. */
+    .is-live .flow {
+      animation: flow 1.6s linear infinite;
+    }
+    .is-live .ring {
+      animation: ring 2.8s var(--ease) infinite;
+    }
+    .is-live .ring.r2 {
+      animation-delay: 1.4s;
+    }
+  }
+
+  @keyframes flow {
+    to {
+      stroke-dashoffset: -16;
+    }
+  }
+  @keyframes ring {
+    0% {
+      transform: scale(1);
+      opacity: 0.55;
+    }
+    100% {
+      transform: scale(1.55);
+      opacity: 0;
+    }
+  }
+
+  /* Small phones: tighter cards so two fit side by side. */
+  @media (max-width: 26rem) {
+    .node {
+      padding: 0.6rem 0.7rem;
+      width: 48%;
+    }
+    .stage {
+      aspect-ratio: 5 / 6;
+    }
+    .core {
+      width: 6.75rem;
+    }
+  }
+  @media (min-width: 64rem) {
+    .hub {
+      justify-self: end;
+    }
+  }
+</style>
