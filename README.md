@@ -5,7 +5,7 @@ Marketing website for **DeepTek**, a UAE company offering IT solutions, digital 
 - **Stack:** Astro (static output), TypeScript, GSAP + ScrollTrigger + SplitText
 - **Hosting:** Cloudflare Pages (free tier) with one Pages Function for the contact form
 - **Data:** no database. Enquiries are emailed directly to the team.
-- **Domain:** `deeptek.ae` is a placeholder until availability and ownership are verified. `deeptek.com` is the alternative (see [Domains](#domains)).
+- **Domain:** `deeptek.ae`, bought December 2026. The main address is `https://www.deeptek.ae`; `deeptek.ae` redirects to it (see [Domains](#domains)).
 
 > Nothing has been purchased or deployed. Deployment and any paid services need the owner's approval first.
 
@@ -67,7 +67,7 @@ With the email settings left empty in `.dev.vars`, submissions are printed to th
 
 ## Editing content
 
-Most text lives in `src/data/site.ts`: company details, navigation, services, solution pillars, process steps, projects, values and FAQs. Contact email (temporarily `deeptekuae@gmail.com`, to become `info@deeptek.ae` once the domain is bought), phone number and the registered company name (`legalName`) are set there too. Add social links once they exist.
+Most text lives in `src/data/site.ts`: company details, navigation, services, solution pillars, process steps, projects, values and FAQs. Contact email (`info@deeptek.ae`), phone number and the registered company name (`legalName`) are set there too. Add social links once they exist.
 
 ## Arabic version
 
@@ -132,10 +132,10 @@ Project artwork is generated, original SVG (`ProjectScene.astro`). Replace it wi
 | `PUBLIC_TURNSTILE_SITE_KEY` | Build variable | `0x4AAAA…` |
 | `TURNSTILE_SECRET_KEY` | **Secret** | `0x4AAAA…` |
 | `EMAIL_API_KEY` | **Secret** | `re_…` |
-| `CONTACT_TO_EMAIL` | Variable | `deeptekuae@gmail.com` for now, later `info@deeptek.ae` |
+| `CONTACT_TO_EMAIL` | Variable | `info@deeptek.ae` |
 | `CONTACT_FROM_EMAIL` | Variable | `DeepTek Website <web@deeptek.ae>` |
 | `ENVIRONMENT` | Variable | `production` (already set in `wrangler.toml`) |
-| `SITE_URL` | Build variable | `https://deeptek.ae` |
+| `SITE_URL` | Build variable | `https://www.deeptek.ae` (also the default) |
 
 If the email settings are missing in production, the form tells visitors to email directly instead of silently losing messages.
 
@@ -179,19 +179,14 @@ Use Cloudflare Web Analytics. It is free, sets no cookies and stores no personal
 
 ## Domains
 
-`deeptek.ae` is used as a placeholder in `astro.config.mjs`, `src/data/site.ts`, `public/robots.txt` and the email addresses.
-
-1. Check availability and ownership. `.ae` domains are registered through accredited registrars under the TDRA/.aeDA rules, which may require a UAE trade licence or trademark. `.com` can be registered anywhere (Cloudflare Registrar sells at cost).
-2. If you use `deeptek.com` instead, set `SITE_URL=https://deeptek.com` (canonical links, sitemap and `site.url` all follow it), then update `site.email` in `src/data/site.ts` and the sitemap line in `public/robots.txt`.
-3. In Cloudflare Pages → Custom domains, add the apex domain and `www`. Redirect `www` to the apex with a Cloudflare Redirect Rule.
-4. If you own both, point the second domain at the first with a 301 redirect so search engines see one site.
+The site lives at `https://www.deeptek.ae` (the main address). `deeptek.ae` redirects to `www`. This is set as the default in `astro.config.mjs` and `src/data/site.ts`, so no `SITE_URL` variable is needed on the host. Canonical links, hreflang, schema, the sitemap, `robots.txt`, `llms.txt` and RSS all follow it. To use another domain later, set the `SITE_URL` build variable on the host.
 
 ## Before launch checklist
 
 **Needs the owner**
 
-- [ ] Buy the domain (`deeptek.ae` or `deeptek.com`) and set `SITE_URL` (see Domains above)
-- [ ] Set up `info@<domain>` and switch `site.email` in `src/data/site.ts` and `CONTACT_TO_EMAIL` from the temporary Gmail address
+- [x] Buy the domain (`deeptek.ae`, main address `www.deeptek.ae`)
+- [x] Set up `info@deeptek.ae` and switch `site.email` (set `CONTACT_TO_EMAIL` to it on the host once the form sends)
 - [ ] Trade licence number, issuing authority and office address in `src/data/site.ts` (empty values stay hidden)
 - [ ] YouTube and TikTok profile links in `site.social` / `site.socialDev` (empty values stay hidden; icons are ready)
 - [ ] Confirm the LinkedIn company page address
