@@ -30,7 +30,9 @@ Marketing website for **DeepTek**, a UAE company offering IT solutions, digital 
 deeptek-site/
 ├── astro.config.mjs        Site URL, sitemap, strict CSS/JS output for the CSP
 ├── wrangler.toml           Cloudflare Pages config (build dir, compatibility date, vars)
-├── functions/api/contact.ts  Pages Function: POST /api/contact
+├── api/contact.ts            Vercel Function: POST /api/contact
+├── functions/api/contact.ts  Pages Function: POST /api/contact (Cloudflare)
+├── lib/contact-handler.ts    Shared contact form logic
 ├── public/
 │   ├── _headers            Security headers (CSP, HSTS…) and caching
 │   ├── _redirects          Friendly redirects
@@ -111,7 +113,7 @@ Project artwork is generated, original SVG (`ProjectScene.astro`). Replace it wi
 - **Static site:** no server, no database, no admin panel to attack.
 - **Strict Content-Security-Policy** in `public/_headers`: scripts only from the site itself and Cloudflare Turnstile, no inline scripts or styles, no framing (`frame-ancestors 'none'`), forms can only post to the site.
 - HSTS, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options`, `COOP`.
-- **Contact form** (`functions/api/contact.ts`):
+- **Contact form** (`lib/contact-handler.ts`, run by `api/contact.ts` on Vercel and `functions/api/contact.ts` on Cloudflare):
   - POST only, form encodings only, 32 KB body limit
   - Origin check rejects cross-site submissions
   - Cloudflare Turnstile verified server-side on every request
@@ -124,7 +126,7 @@ Project artwork is generated, original SVG (`ProjectScene.astro`). Replace it wi
 ## Contact form setup
 
 1. **Turnstile** (free): Cloudflare dashboard → Turnstile → Add site. Add `deeptek.ae` (and `deeptek.com` if used). You get a site key and a secret key.
-2. **Email provider:** the function uses [Resend](https://resend.com) as a placeholder (free tier). Verify the sending domain with the DNS records they provide. To use another provider (Postmark, Brevo, SendGrid, Zoho ZeptoMail), replace the `fetch` call in `sendEmail()`.
+2. **Email provider:** the form sends through [Resend](https://resend.com) (free tier). Verify the sending domain with the DNS records they provide. To use another provider (Postmark, Brevo, SendGrid, Zoho ZeptoMail), replace the `fetch` call in `sendEmail()` in `lib/contact-handler.ts`.
 3. **Environment variables** in Cloudflare Pages → Settings → Variables and Secrets:
 
 | Name | Type | Example |
@@ -167,7 +169,7 @@ While the site is still being finished it can be previewed on Vercel's free Hobb
 1. vercel.com → Add New → Project → import the `deeptek` GitHub repository.
 2. Leave the detected settings (Astro, `npm run build`, output `dist`) and deploy. Every push to `main` redeploys.
 
-Limits on Vercel: the contact form endpoint (`functions/api/contact.ts`) is a Cloudflare Pages Function and does not run there, so sending fails there. When it fails (here or anywhere), the form offers to send the same message on WhatsApp or by email, already filled in, so no enquiry is lost. Remove `vercel.json` (or ignore it) when moving to Cloudflare Pages.
+Contact form on Vercel: `/api/contact` runs as a Vercel Function (`api/contact.ts`), sharing its logic with the Cloudflare version in `lib/contact-handler.ts`. Setup steps (Turnstile, Resend, environment variables): [docs/CONTACT-FORM.md](docs/CONTACT-FORM.md). If sending fails (here or anywhere), the form offers to send the same message on WhatsApp or by email, already filled in, so no enquiry is lost. Remove `vercel.json` (or ignore it) when moving to Cloudflare Pages.
 
 ## Visitor analytics
 
