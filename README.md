@@ -143,7 +143,7 @@ If the email settings are missing in production, the form tells visitors to emai
 
 ## Deploying to Cloudflare Pages
 
-Step-by-step owner guide for the move from Vercel (Pages project, variables, domains, DNS, analytics): [docs/CLOUDFLARE-PAGES.md](docs/CLOUDFLARE-PAGES.md). The site stays `noindex` in `public/_headers` until launch.
+Step-by-step owner guide for the move from Vercel (Pages project, variables, domains, DNS, analytics): [docs/CLOUDFLARE-PAGES.md](docs/CLOUDFLARE-PAGES.md). Launched for search on 2026-12-11: `public/_headers` sends `index, follow`, except `/connect`, the thank-you pages, `/deeptek.vcf` and `*.pages.dev` previews.
 
 **Do not deploy until the owner approves.** When ready:
 
@@ -203,7 +203,7 @@ The site lives at `https://www.deeptek.ae` (the main address). `deeptek.ae` redi
 - [ ] Send a real test enquiry through the live form (English and Arabic) and check it arrives
 - [ ] WAF rate limit rule on `/api/contact`; "Always Use HTTPS" on; "Email Address Obfuscation" off
 - [ ] Move to Cloudflare Pages ([docs/CLOUDFLARE-PAGES.md](docs/CLOUDFLARE-PAGES.md)); keep Vercel as a noindex backup
-- [ ] At launch: `X-Robots-Tag: index, follow` on `/*` in `public/_headers`
+- [x] At launch: `X-Robots-Tag: index, follow` on `/*` in `public/_headers` (2026-12-11)
 - [ ] Enable Cloudflare Web Analytics
 - [ ] Make the printed QR code for `/connect/` on the final domain
 - [ ] Submit `sitemap-index.xml` in Google Search Console and Bing Webmaster Tools
