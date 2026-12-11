@@ -11,10 +11,10 @@ Open Graph, JSON-LD, the sitemap, `robots.txt` and `llms.txt` all follow it.
 The default is the live main address, so the host needs no setting. To move
 to another domain, set `SITE_URL` in the host's build settings.
 
-Before launch on a real host: the temporary `vercel.json` sends
-`X-Robots-Tag: noindex, nofollow` on every page. Remove that header if the site
-stays on Vercel, or it will never be indexed. Cloudflare Pages uses
-`public/_headers`, which already allows indexing.
+Indexing: launched 2026-12-11 on Cloudflare Pages. `public/_headers` sends
+`X-Robots-Tag: index, follow`, with `noindex` kept on `/connect`, the thank-you
+pages, `/deeptek.vcf` and `*.pages.dev` previews. The Vercel backup keeps
+`noindex` on every page in `vercel.json`, so only www.deeptek.ae is indexed.
 
 ## What is in place
 
