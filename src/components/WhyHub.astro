@@ -10,6 +10,7 @@
 // the board tilts toward the mouse and a hovered card lifts and lights its
 // trace. Only transform, opacity and stroke-dashoffset change. With reduced
 // motion (or no JavaScript) it shows the finished With DeepTek state, still.
+// Desktop widths only (64rem and up); hidden on phones.
 import { langOf } from '../i18n';
 
 const lang = langOf(Astro.url);
@@ -109,72 +110,81 @@ const traces = [
 <script>
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const desktop = window.matchMedia('(min-width: 64rem)');
 
-  document.querySelectorAll<HTMLElement>('[data-fit]').forEach((fit) => {
-    const stage = fit.querySelector<HTMLElement>('[data-stage]')!;
-    const buttons = fit.querySelectorAll<HTMLButtonElement>('.switch button');
-    let touched = false;
+  // The visual only shows on desktop widths, so set it up only there (and
+  // later, if a window is widened into desktop size).
+  const init = () =>
+    document.querySelectorAll<HTMLElement>('[data-fit]').forEach((fit) => {
+      const stage = fit.querySelector<HTMLElement>('[data-stage]')!;
+      const buttons = fit.querySelectorAll<HTMLButtonElement>('.switch button');
+      let touched = false;
 
-    const set = (state: 'before' | 'after') => {
-      fit.classList.toggle('is-before', state === 'before');
-      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.state === state)));
-    };
+      const set = (state: 'before' | 'after') => {
+        fit.classList.toggle('is-before', state === 'before');
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.state === state)));
+      };
 
-    buttons.forEach((b) =>
-      b.addEventListener('click', () => {
-        touched = true;
-        set(b.dataset.state as 'before' | 'after');
-      }),
-    );
-
-    // Play Before -> With DeepTek once, when the card is properly in view.
-    if (!reduce.matches && 'IntersectionObserver' in window) {
-      set('before');
-      const io = new IntersectionObserver(
-        (entries) => {
-          if (!entries.some((e) => e.isIntersecting)) return;
-          io.disconnect();
-          window.setTimeout(() => {
-            if (!touched) set('after');
-          }, 650);
-        },
-        { threshold: 0.55 },
+      buttons.forEach((b) =>
+        b.addEventListener('click', () => {
+          touched = true;
+          set(b.dataset.state as 'before' | 'after');
+        }),
       );
-      io.observe(fit);
-    }
 
-    // The board tilts a little toward the mouse (desktop only).
-    if (!reduce.matches && finePointer.matches) {
-      let frame = 0;
-      stage.addEventListener('pointermove', (e) => {
-        if (frame) return;
-        frame = requestAnimationFrame(() => {
-          frame = 0;
-          const r = stage.getBoundingClientRect();
-          stage.style.setProperty('--mx', (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
-          stage.style.setProperty('--my', (((e.clientY - r.top) / r.height) * 2 - 1).toFixed(3));
+      // Play Before -> With DeepTek once, when the card is properly in view.
+      if (!reduce.matches && 'IntersectionObserver' in window) {
+        set('before');
+        const io = new IntersectionObserver(
+          (entries) => {
+            if (!entries.some((e) => e.isIntersecting)) return;
+            io.disconnect();
+            window.setTimeout(() => {
+              if (!touched) set('after');
+            }, 650);
+          },
+          { threshold: 0.55 },
+        );
+        io.observe(fit);
+      }
+
+      // The board tilts a little toward the mouse (desktop only).
+      if (!reduce.matches && finePointer.matches) {
+        let frame = 0;
+        stage.addEventListener('pointermove', (e) => {
+          if (frame) return;
+          frame = requestAnimationFrame(() => {
+            frame = 0;
+            const r = stage.getBoundingClientRect();
+            stage.style.setProperty('--mx', (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
+            stage.style.setProperty('--my', (((e.clientY - r.top) / r.height) * 2 - 1).toFixed(3));
+          });
         });
-      });
-      stage.addEventListener('pointerleave', () => {
-        stage.style.setProperty('--mx', '0');
-        stage.style.setProperty('--my', '0');
-      });
-    }
-  });
+        stage.addEventListener('pointerleave', () => {
+          stage.style.setProperty('--mx', '0');
+          stage.style.setProperty('--my', '0');
+        });
+      }
+    });
+
+  if (desktop.matches) init();
+  else desktop.addEventListener('change', (e) => e.matches && init(), { once: true });
 </script>
 
 <style>
+  /* Desktop only (owner, 2026-12-12): phones and narrow screens keep the
+     plain statement, so nothing here loads or runs there. */
   .fit {
-    margin: 0;
-    width: 100%;
-    max-width: 40rem;
-    justify-self: start;
-    display: grid;
-    gap: clamp(1rem, 0.6rem + 1.2vw, 1.5rem);
+    display: none;
   }
   @media (min-width: 64rem) {
     .fit {
+      margin: 0;
+      width: 100%;
+      max-width: 40rem;
       justify-self: end;
+      display: grid;
+      gap: clamp(1rem, 0.6rem + 1.2vw, 1.5rem);
     }
   }
 
@@ -499,36 +509,5 @@ const traces = [
   }
   .t6 {
     transition-delay: 0.25s, 0s, 0s, 0s;
-  }
-
-  /* Phones: taller board, smaller type, base text under the logo. */
-  @media (max-width: 30rem) {
-    .stage {
-      aspect-ratio: 4 / 5;
-    }
-    .board {
-      transform: rotateX(12deg);
-    }
-    .tile {
-      padding: 0.5rem 0.55rem 0.6rem;
-    }
-    .task {
-      font-size: 0.8rem;
-    }
-    .who {
-      font-size: 0.66rem;
-    }
-    .base {
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-      gap: 0.35rem;
-    }
-    .logos img {
-      width: 5.25rem;
-    }
-    .msg {
-      font-size: 0.78rem;
-    }
   }
 </style>
