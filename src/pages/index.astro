@@ -6,20 +6,21 @@ import ServiceRail from '../components/ServiceRail.astro';
 import StickyStory from '../components/StickyStory.astro';
 import ProjectShowcase from '../components/ProjectShowcase.astro';
 import CallToAction from '../components/CallToAction.astro';
+import Faq from '../components/Faq.astro';
 import BlogCard from '../components/BlogCard.astro';
 import { getPosts } from '../lib/blog';
 import { content, langOf, localize } from '../i18n';
 
 const lang = langOf(Astro.url);
-const { process, projects, values } = content(lang);
+const { process, projects, values, homeFaqs } = content(lang);
 const l = (href: string) => localize(href, lang);
 const latestPosts = (await getPosts(lang)).slice(0, 3);
 
 const t = {
   en: {
-    seoTitle: 'DeepTek | IT, Digital Marketing & AI Automation, UAE & GCC',
+    seoTitle: 'DeepTek | AI Automation & Digital Marketing, UAE & GCC',
     seoDescription:
-      'IT support, websites, SEO, social media and AI automation for businesses in Dubai, Abu Dhabi and across the UAE and GCC. Free consultation with DeepTek.',
+      'DeepTek Innovations: AI automation, digital marketing, websites and IT support for businesses in Dubai, Abu Dhabi and across the UAE and GCC. Free consultation.',
     whyLabel: 'Why DeepTek',
     why: 'Most growing businesses juggle an IT contractor, a marketing agency and a stack of tools that do not talk to each other. We bring technology, marketing and automation together, so every part of your business pulls in the same direction.',
     storyLabel: 'How we work',
@@ -34,6 +35,8 @@ const t = {
     blogAll: 'Read the blog',
     valuesLabel: 'Principles',
     valuesHeading: 'What you can expect from us.',
+    faqLabel: 'About DeepTek',
+    faqHeading: 'Quick answers about what we do.',
     homeWork: [
       { label: 'AI automation', more: 'More automations' },
       { label: 'HR and operations', more: 'More operations tools' },
@@ -41,9 +44,9 @@ const t = {
     ],
   },
   ar: {
-    seoTitle: 'DeepTek | تقنية وتسويق رقمي وأتمتة في الإمارات والخليج',
+    seoTitle: 'DeepTek | أتمتة بالذكاء الاصطناعي وتسويق رقمي في الخليج',
     seoDescription:
-      'دعم تقنية المعلومات وتصميم المواقع وتحسين البحث والتسويق عبر وسائل التواصل والأتمتة بالذكاء الاصطناعي للشركات في الإمارات والخليج. استشارة مجانية.',
+      'DeepTek Innovations: الأتمتة بالذكاء الاصطناعي والتسويق الرقمي وتصميم المواقع ودعم تقنية المعلومات للشركات في الإمارات والخليج. استشارة مجانية.',
     whyLabel: 'لماذا DeepTek',
     why: 'تتعامل معظم الشركات النامية مع مزوّد تقنية، ووكالة تسويق، ومجموعة أدوات لا تتواصل مع بعضها. نحن نجمع التقنية والتسويق والأتمتة معاً، ليعمل كل جزء من أعمالك في الاتجاه نفسه.',
     storyLabel: 'طريقة عملنا',
@@ -58,6 +61,8 @@ const t = {
     blogAll: 'اقرأ المدونة',
     valuesLabel: 'مبادئنا',
     valuesHeading: 'ما يمكنك أن تتوقعه منا.',
+    faqLabel: 'عن DeepTek',
+    faqHeading: 'إجابات سريعة عمّا نقدّمه.',
     homeWork: [
       { label: 'الأتمتة بالذكاء الاصطناعي', more: 'المزيد من الأتمتة' },
       { label: 'الموارد البشرية والعمليات', more: 'المزيد من أدوات العمليات' },
@@ -172,6 +177,8 @@ const homeWork = [
       </section>
     )
   }
+
+  <Faq label={t.faqLabel} heading={t.faqHeading} items={homeFaqs} id="home-faq-title" />
 
   <CallToAction />
 </Base>

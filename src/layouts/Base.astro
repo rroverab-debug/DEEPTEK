@@ -97,11 +97,12 @@ const orgSchema = {
     availableLanguage: ['English', 'Arabic'],
   },
   knowsAbout: [
+    'AI automation', 'AI agents', 'AI chatbots', 'Digital marketing',
     'IT solutions', 'Managed IT support', 'Cloud hosting', 'Microsoft 365', 'Google Workspace', 'Cybersecurity',
-    'Website development', 'Digital marketing', 'SEO', 'Google Ads', 'Social media marketing',
-    'AI automation', 'WhatsApp chatbots', 'Business process automation',
+    'Website development', 'SEO', 'Google Ads', 'Social media marketing',
+    'WhatsApp chatbots', 'Business process automation',
     'Social media management', 'Branding', 'Logo design', 'Graphic design', 'Content creation',
-    'AI agents', 'AI chatbots', 'WhatsApp Business API', 'AI video production', 'Photography',
+    'WhatsApp Business API', 'AI video production', 'Photography',
     'Video production', 'Mobile app development', 'Online ordering systems', 'QR menus', 'Meta Ads',
   ],
   hasOfferCatalog: {
@@ -116,6 +117,12 @@ const orgSchema = {
       })),
     })),
   },
+  // The two social brands run by this company, each with its own profiles.
+  brand: [
+    // The LinkedIn company page belongs to the whole company, not one brand.
+    { '@type': 'Brand', name: 'DeepTek Digital', sameAs: Object.values(site.social).filter((u) => u && !u.includes('linkedin.com/company/')) },
+    { '@type': 'Brand', name: 'DeepTek Dev', sameAs: Object.values(site.socialDev).filter(Boolean) },
+  ],
   sameAs: [...Object.values(site.social), ...Object.values(site.socialDev)].filter(Boolean),
 };
 
