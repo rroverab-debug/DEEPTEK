@@ -181,6 +181,20 @@ Use Cloudflare Web Analytics. It is free, sets no cookies and stores no personal
 2. Cloudflare injects its small beacon script automatically on the next deploy. No code or token is needed in this repository.
 3. The CSP in `public/_headers` already allows `static.cloudflareinsights.com` (script) and `cloudflareinsights.com` (beacon). If you turn analytics off, you can remove both.
 
+### Google Analytics 4 (lead tracking, after consent)
+
+GA4 is used to measure leads. It is off until a Measurement ID is set in `src/data/site.ts` (`ga4: 'G-XXXXXXXXXX'`).
+
+- With an ID, a small cookie notice (`src/components/ConsentBanner.astro`, English and Arabic) appears at the bottom corner opposite the WhatsApp button. Nothing from Google loads until the visitor taps **Accept**. **Decline** (or no choice) loads nothing. The choice is kept in `localStorage` (`dt-consent`). **Cookie settings** in the footer reopens the notice; declining after accepting turns GA off and clears its `_ga` cookies.
+- `src/scripts/analytics.ts` loads `gtag.js` with ads features and Google signals off and sends these events, each with `link_location` and `page_lang`:
+  - `whatsapp_click` (links to our WhatsApp number, including the floating button)
+  - `phone_click` (`tel:` links)
+  - `email_click` (`mailto:` links to our address)
+  - `generate_lead` (contact form sent; sent on the thank-you page, with `lead_service` when the visitor came from a service page)
+- In GA4 → Admin → Events, mark `generate_lead`, `whatsapp_click`, `phone_click` and `email_click` as key events.
+- The CSP allows `*.googletagmanager.com` (script, img), `*.google-analytics.com` (img, connect) and `*.analytics.google.com` (connect). If GA4 is removed, take them out again.
+- The privacy notice (`src/pages/privacy.astro`) describes GA4 in both languages.
+
 ## Domains
 
 The site lives at `https://www.deeptek.ae` (the main address). `deeptek.ae` redirects to `www`. This is set as the default in `astro.config.mjs` and `src/data/site.ts`, so no `SITE_URL` variable is needed on the host. Canonical links, hreflang, schema, the sitemap, `robots.txt`, `llms.txt` and RSS all follow it. To use another domain later, set the `SITE_URL` build variable on the host.

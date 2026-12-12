@@ -432,6 +432,13 @@ const hasSocial = [...Object.values(site.social), ...Object.values(site.socialDe
       });
       const body = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
       if (res.ok && body.ok) {
+        // Lets the thank-you page count this enquiry in Google Analytics
+        // (only if the visitor accepted analytics; see src/scripts/analytics.ts).
+        try {
+          sessionStorage.setItem('dt-lead', JSON.stringify({ service: String(data.get('service') ?? '') }));
+        } catch {
+          /* storage blocked */
+        }
         window.location.assign(text('thanks') || '/contact/thanks/');
         return;
       }

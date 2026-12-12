@@ -67,6 +67,10 @@ export const site = {
     TikTok: '',
     YouTube: '',
   },
+  // Google Analytics 4 Measurement ID (G-XXXXXXXXXX). Empty = no GA4, no
+  // cookie notice. When set, GA4 loads only after the visitor accepts the
+  // cookie notice (src/components/ConsentBanner.astro, src/scripts/analytics.ts).
+  ga4: 'G-Q3HV0X1F6T' as string,
 } as const;
 
 export const nav = [
