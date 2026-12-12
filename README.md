@@ -37,7 +37,7 @@ deeptek-site/
 │   ├── _headers            Security headers (CSP, HSTS…) and caching
 │   ├── _redirects          Friendly redirects
 │   ├── js/flags.js         Tiny pre-paint script for motion preferences
-│   ├── og.png, favicon.svg, robots.txt, site.webmanifest
+│   ├── og.png, favicon.svg/.ico/-96.png, apple-touch-icon.png, icon-192/512.png, robots.txt, site.webmanifest
 └── src/
     ├── data/site.ts        ALL copy, services, projects, contact email — edit here first
     ├── styles/global.css   Design tokens and base styles
