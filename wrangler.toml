@@ -1,11 +1,10 @@
-# Cloudflare Pages project configuration.
+# Cloudflare Pages: local settings for `npm run preview` and `npm run deploy`.
 # https://developers.cloudflare.com/pages/functions/wrangler-configuration/
+#
+# pages_build_output_dir is deliberately NOT set. With it, Cloudflare treats
+# this file as the source of truth and locks the variables in the dashboard.
+# Without it, the Pages project is set up and managed in the dashboard
+# (build command, output folder, variables and secrets), which is simpler.
+# Local values (test keys) go in .dev.vars, see .dev.vars.example.
 name = "deeptek-site"
-pages_build_output_dir = "./dist"
 compatibility_date = "2026-09-01"
-
-[vars]
-ENVIRONMENT = "production"
-# CONTACT_TO_EMAIL and CONTACT_FROM_EMAIL can live here or in the dashboard.
-# Secrets (TURNSTILE_SECRET_KEY, EMAIL_API_KEY) must be set as encrypted
-# variables in the dashboard or with: npx wrangler pages secret put NAME

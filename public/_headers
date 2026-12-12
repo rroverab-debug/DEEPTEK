@@ -9,6 +9,8 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), interest-cohort=()
   Cross-Origin-Opener-Policy: same-origin
+  # LAUNCHED 2026-12-11: www.deeptek.ae is open to search engines. Private
+  # pages and *.pages.dev previews stay noindex (rules below).
   X-Robots-Tag: index, follow
 
 # Fingerprinted build assets never change: cache for a year.
@@ -41,6 +43,23 @@
   ! X-Robots-Tag
   X-Robots-Tag: noindex, nofollow
 
+# Thank-you pages after the contact form: never indexed (they also carry a noindex meta tag).
+/contact/thanks
+  ! X-Robots-Tag
+  X-Robots-Tag: noindex, nofollow
+
+/contact/thanks/*
+  ! X-Robots-Tag
+  X-Robots-Tag: noindex, nofollow
+
+/ar/contact/thanks
+  ! X-Robots-Tag
+  X-Robots-Tag: noindex, nofollow
+
+/ar/contact/thanks/*
+  ! X-Robots-Tag
+  X-Robots-Tag: noindex, nofollow
+
 # Contact card for the /connect "Save contact" button: phones open "Add contact" directly.
 /deeptek.vcf
   ! X-Robots-Tag
@@ -50,7 +69,9 @@
 
 # Keep preview deployments (*.pages.dev) out of search results.
 https://:project.pages.dev/*
-  X-Robots-Tag: noindex
+  ! X-Robots-Tag
+  X-Robots-Tag: noindex, nofollow
 
 https://:version.:project.pages.dev/*
-  X-Robots-Tag: noindex
+  ! X-Robots-Tag
+  X-Robots-Tag: noindex, nofollow
