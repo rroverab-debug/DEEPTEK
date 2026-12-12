@@ -4,7 +4,7 @@
 // isometric layers (IT, websites, marketing) draw in one by one, slide
 // together into one block, and orange automation lines then tie them up.
 // A mono % counter and an orange scan line track the progress, and the mouse
-// gets a small crosshair with coordinates. Style reference only: hairline
+// gets a small orange point. Style reference only: hairline
 // frames, + corner marks, small mono labels.
 //
 // Speed and phones: it is hidden below 64rem (display: none), the script
@@ -22,10 +22,10 @@ const t = {
       ['Websites & apps', 'Website, ordering, bookings'],
       ['IT & security', 'Wi-Fi, laptops, cloud, backups'],
     ],
-    auto: ['AI automation', 'WhatsApp replies, HR & operations'],
+    auto: ['AI automation', 'Chatbots, invoices, reports, workflows'],
     caption: 'Four jobs. One accountable team.',
     summary:
-      'Drawing: marketing, websites and apps, and IT and security are three layers that come together into one block, tied up by AI automation. Four jobs, one accountable team.',
+      'Drawing: marketing, websites and apps, and IT and security are three layers that come together into one block, tied up by AI automation: chatbots, invoices, reports and workflows. Four jobs, one accountable team.',
   },
   ar: {
     label: 'كيف تترابط الأجزاء',
@@ -34,10 +34,10 @@ const t = {
       ['المواقع والتطبيقات', 'الموقع والطلبات والحجوزات'],
       ['التقنية والأمن', 'الشبكة والأجهزة والسحابة والنسخ'],
     ],
-    auto: ['الأتمتة الذكية', 'ردود واتساب والموارد البشرية والعمليات'],
+    auto: ['الأتمتة الذكية', 'روبوتات المحادثة والفواتير والتقارير وسير العمل'],
     caption: 'أربع مهام. فريق واحد مسؤول.',
     summary:
-      'رسم توضيحي: التسويق، والمواقع والتطبيقات، والتقنية والأمن ثلاث طبقات تجتمع في كتلة واحدة تربطها الأتمتة الذكية. أربع مهام، وفريق واحد مسؤول.',
+      'رسم توضيحي: التسويق، والمواقع والتطبيقات، والتقنية والأمن ثلاث طبقات تجتمع في كتلة واحدة تربطها الأتمتة الذكية: روبوتات المحادثة والفواتير والتقارير وسير العمل. أربع مهام، وفريق واحد مسؤول.',
   },
 }[lang];
 
@@ -92,7 +92,7 @@ const markers = [
 
   <div class="draw" aria-hidden="true" data-draw>
     <span class="scan" data-scan></span>
-    <span class="cursor mono" data-cursor><i></i><b data-xy></b></span>
+    <span class="cursor" data-cursor></span>
 
     <svg viewBox="0 20 640 380" focusable="false">
       {
@@ -110,7 +110,7 @@ const markers = [
                   <tspan class="num">0{i + 1}</tspan>
                   <tspan dx="6">{title}</tspan>
                 </text>
-                <text class="sub" x={lx} y={p.ty + 16}>
+                <text class="sub" x={lx} y={p.ty + 19}>
                   {sub}
                 </text>
               </g>
@@ -127,9 +127,9 @@ const markers = [
             <tspan class="num acc">04</tspan>
             <tspan dx="6">{t.auto[0]}</tspan>
           </text>
-          <text class="sub" x={lx} y={autoY + 16}>{t.auto[1]}</text>
+          <text class="sub" x={lx} y={autoY + 19}>{t.auto[1]}</text>
         </g>
-        {markers.map(([x, y]) => <rect class="mk" x={x - 3.5} y={y - 3.5} width="7" height="7" />)}
+        {markers.map(([x, y]) => <rect class="mk" x={x - 5} y={y - 5} width="10" height="10" />)}
       </g>
     </svg>
   </div>
@@ -150,10 +150,9 @@ const markers = [
     document.querySelectorAll<HTMLElement>('[data-bp]').forEach((bp) => {
       const draw = bp.querySelector<HTMLElement>('[data-draw]')!;
 
-      // Crosshair with drawing coordinates under the mouse.
+      // A small orange point follows the mouse over the drawing.
       if (finePointer.matches) {
         const cur = bp.querySelector<HTMLElement>('[data-cursor]')!;
-        const xy = bp.querySelector<HTMLElement>('[data-xy]')!;
         let frame = 0;
         draw.addEventListener('pointermove', (e) => {
           if (frame) return;
@@ -163,7 +162,6 @@ const markers = [
             const x = e.clientX - r.left;
             const y = e.clientY - r.top;
             cur.style.transform = `translate(${x}px, ${y}px)`;
-            xy.textContent = `X:${Math.round((x / r.width) * 640)}  Y:${Math.round((y / r.height) * 380 + 20)}`;
             bp.classList.add('is-pointing');
           });
         });
@@ -180,13 +178,15 @@ const markers = [
       const lines = (el: Element) => el.querySelectorAll('[pathLength]');
 
       bp.classList.add('is-live');
+      pct.textContent = '000%';
       const tl = gsap.timeline({
         defaults: { ease: 'none' },
         scrollTrigger: {
           trigger: bp,
-          start: 'top 85%',
-          end: 'bottom 55%',
-          scrub: 0.5,
+          // Finishes while the whole frame is still on screen.
+          start: 'top 95%',
+          end: 'bottom 88%',
+          scrub: 0.25,
           onUpdate: (self) => {
             const p = self.progress;
             pct.textContent = `${String(Math.round(p * 100)).padStart(3, '0')}%`;
@@ -314,7 +314,7 @@ const markers = [
   .draw {
     position: relative;
     aspect-ratio: 640 / 380;
-    cursor: crosshair;
+    cursor: none;
   }
   .draw svg {
     /* Labels sit right of the drawing in both languages. */
@@ -328,7 +328,7 @@ const markers = [
   .ln {
     fill: none;
     stroke: var(--ink);
-    stroke-width: 1.15;
+    stroke-width: 1.7;
     stroke-linejoin: round;
     stroke-linecap: round;
   }
@@ -340,20 +340,21 @@ const markers = [
     fill: color-mix(in srgb, var(--paper-2) 92%, transparent);
   }
   .dash {
-    stroke: var(--muted);
-    stroke-width: 0.9;
+    stroke: var(--ink-2);
+    stroke-width: 1.2;
     stroke-dasharray: 3 4;
   }
   .lead {
-    stroke: var(--muted);
-    stroke-width: 0.9;
+    stroke: var(--ink-2);
+    stroke-width: 1.2;
   }
   .spine {
     stroke: var(--accent);
-    stroke-width: 1.6;
+    stroke-width: 2.6;
   }
   .lead.acc {
     stroke: var(--accent);
+    stroke-width: 1.8;
   }
   .mk {
     fill: var(--accent);
@@ -364,23 +365,23 @@ const markers = [
   }
   .num {
     font-family: var(--font-mono);
-    font-size: 10px;
-    fill: var(--muted);
+    font-size: 12px;
+    fill: var(--accent-strong);
   }
   .num.acc {
     fill: var(--accent-strong);
   }
   .title {
     font-family: var(--font-sans);
-    font-size: 15px;
-    font-weight: 650;
+    font-size: 18px;
+    font-weight: 700;
     letter-spacing: -0.01em;
     text-transform: uppercase;
   }
   .sub {
     font-family: var(--font-sans);
-    font-size: 11px;
-    fill: var(--muted);
+    font-size: 13px;
+    fill: var(--ink-2);
   }
 
   /* Orange scan line + progress, only while the scroll animation runs. */
@@ -403,32 +404,19 @@ const markers = [
     opacity: 0;
   }
 
-  /* Mouse crosshair with coordinates. */
+  /* Small orange point that follows the mouse. */
   .cursor {
     position: absolute;
-    left: 0;
-    top: 0;
+    left: -6px;
+    top: -6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
     z-index: 3;
     pointer-events: none;
     opacity: 0;
-    font-size: 10px;
-    color: var(--accent-strong);
     transition: opacity 0.2s ease;
-  }
-  .cursor i {
-    position: absolute;
-    left: -4px;
-    top: -4px;
-    width: 8px;
-    height: 8px;
-    background: var(--accent);
-  }
-  .cursor b {
-    position: absolute;
-    left: 10px;
-    top: 8px;
-    font-weight: 400;
-    white-space: nowrap;
   }
   .is-pointing .cursor {
     opacity: 1;
