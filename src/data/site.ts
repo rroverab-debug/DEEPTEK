@@ -28,9 +28,9 @@ export const site = {
   },
   // Office address (owner, 2026-12-05). Shown in the footer, the mobile menu,
   // the contact page and the search markup.
-  address: '26th Floor, Amber Gem Tower, Sheikh Khalifa Street, Ajman, UAE',
+  address: 'Office 445, 26th Floor, Amber Gem Tower, Sheikh Khalifa Street, Ajman, UAE',
   addressParts: {
-    street: '26th Floor, Amber Gem Tower, Sheikh Khalifa Street',
+    street: 'Office 445, 26th Floor, Amber Gem Tower, Sheikh Khalifa Street',
     city: 'Ajman',
     region: 'Ajman',
     country: 'AE',
