@@ -62,7 +62,7 @@ export const site = {
   socialDev: {
     Instagram: 'https://www.instagram.com/deeptek_dev/',
     Facebook: 'https://www.facebook.com/Deeptek.dev',
-    X: 'https://x.com/Deeptekdev',
+    X: 'https://x.com/DeepTek_ae',
     LinkedIn: '',
     TikTok: '',
     YouTube: '',
