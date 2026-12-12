@@ -1,0 +1,455 @@
+---
+// Blueprint visual for the Home "Why DeepTek" statement (desktop only).
+// A minimal line drawing that builds itself while you scroll: three thin
+// isometric layers (IT, websites, marketing) draw in one by one, slide
+// together into one block, and orange automation lines then tie them up.
+// A mono % counter and an orange scan line track the progress, and the mouse
+// gets a small crosshair with coordinates. Style reference only: hairline
+// frames, + corner marks, small mono labels.
+//
+// Speed and phones: it is hidden below 64rem (display: none), the script
+// returns straight away there, and it adds no images or fonts. With reduced
+// motion, or without JavaScript, the finished drawing shows, still.
+import { langOf } from '../i18n';
+
+const lang = langOf(Astro.url);
+
+const t = {
+  en: {
+    label: 'How it fits together',
+    layers: [
+      ['Marketing', 'Instagram, Google & Meta ads'],
+      ['Websites & apps', 'Website, ordering, bookings'],
+      ['IT & security', 'Wi-Fi, laptops, cloud, backups'],
+    ],
+    auto: ['AI automation', 'WhatsApp replies, HR & operations'],
+    caption: 'Four jobs. One accountable team.',
+    summary:
+      'Drawing: marketing, websites and apps, and IT and security are three layers that come together into one block, tied up by AI automation. Four jobs, one accountable team.',
+  },
+  ar: {
+    label: 'كيف تترابط الأجزاء',
+    layers: [
+      ['التسويق', 'إنستغرام وإعلانات جوجل وميتا'],
+      ['المواقع والتطبيقات', 'الموقع والطلبات والحجوزات'],
+      ['التقنية والأمن', 'الشبكة والأجهزة والسحابة والنسخ'],
+    ],
+    auto: ['الأتمتة الذكية', 'ردود واتساب والموارد البشرية والعمليات'],
+    caption: 'أربع مهام. فريق واحد مسؤول.',
+    summary:
+      'رسم توضيحي: التسويق، والمواقع والتطبيقات، والتقنية والأمن ثلاث طبقات تجتمع في كتلة واحدة تربطها الأتمتة الذكية. أربع مهام، وفريق واحد مسؤول.',
+  },
+}[lang];
+
+// Isometric plate geometry in a 640 x 380 drawing (viewBox starts at y 20).
+const cx = 190;
+const w = 150; // half width
+const d = 75; // half depth
+const th = 12; // thickness
+const lx = 400; // where the labels start
+// Finished (assembled) top-vertex y of each plate, top to bottom.
+const ys = [66, 114, 162];
+// How far each plate sits apart before it assembles (used by the script).
+const spread = [-40, 0, 40];
+
+const plate = (y: number) => ({
+  top: `M${cx} ${y} L${cx + w} ${y + d} L${cx} ${y + 2 * d} L${cx - w} ${y + d} Z`,
+  side: `M${cx - w} ${y + d} V${y + d + th} L${cx} ${y + 2 * d + th} L${cx + w} ${y + d + th} V${y + d} M${cx} ${y + 2 * d} V${y + 2 * d + th}`,
+  inner: `M${cx} ${y + d - 40} L${cx + 80} ${y + d} L${cx} ${y + d + 40} L${cx - 80} ${y + d} Z`,
+  lead: `M${cx + w} ${y + d} H${lx - 8}`,
+  ty: y + d + 4,
+});
+
+// Automation lines: the left, front and right edges through all three layers.
+const yTop = ys[0];
+const yBot = ys[2];
+const spine = [
+  `M${cx - w} ${yTop + d} V${yBot + d + th}`,
+  `M${cx} ${yTop + 2 * d} V${yBot + 2 * d + th}`,
+  `M${cx + w} ${yTop + d} V${yBot + d + th}`,
+].join(' ');
+const autoY = yBot + 2 * d + th + 36;
+const autoLead = `M${cx + w} ${yBot + d + th} V${autoY - 4} H${lx - 8}`;
+const markers = [
+  [cx - w, yTop + d],
+  [cx, yTop + 2 * d],
+  [cx + w, yTop + d],
+  [cx - w, yBot + d + th],
+  [cx, yBot + 2 * d + th],
+  [cx + w, yBot + d + th],
+];
+---
+
+<figure class="bp" data-bp>
+  <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span
+    class="corner br"></span>
+
+  <div class="bar mono">
+    <figcaption>[ {t.label} ]</figcaption>
+    <span class="pct" data-pct>100%</span>
+  </div>
+  <p class="sr-only">{t.summary}</p>
+
+  <div class="draw" aria-hidden="true" data-draw>
+    <span class="scan" data-scan></span>
+    <span class="cursor mono" data-cursor><i></i><b data-xy></b></span>
+
+    <svg viewBox="0 20 640 380" focusable="false">
+      {
+        ys.map((y, i) => {
+          const p = plate(y);
+          const [title, sub] = t.layers[i];
+          return (
+            <g class="plate" data-plate data-spread={spread[i]}>
+              <path class="ln face" d={p.top} pathLength="1" />
+              <path class="ln" d={p.side} pathLength="1" />
+              <path class="ln dash" d={p.inner} />
+              <path class="ln lead" d={p.lead} pathLength="1" />
+              <g class="lbl">
+                <text class="title" x={lx} y={p.ty}>
+                  <tspan class="num">0{i + 1}</tspan>
+                  <tspan dx="6">{title}</tspan>
+                </text>
+                <text class="sub" x={lx} y={p.ty + 16}>
+                  {sub}
+                </text>
+              </g>
+            </g>
+          );
+        })
+      }
+
+      <g class="auto" data-auto>
+        <path class="ln spine" d={spine} pathLength="1" />
+        <path class="ln lead acc" d={autoLead} pathLength="1" />
+        <g class="lbl">
+          <text class="title" x={lx} y={autoY}>
+            <tspan class="num acc">04</tspan>
+            <tspan dx="6">{t.auto[0]}</tspan>
+          </text>
+          <text class="sub" x={lx} y={autoY + 16}>{t.auto[1]}</text>
+        </g>
+        {markers.map(([x, y]) => <rect class="mk" x={x - 3.5} y={y - 3.5} width="7" height="7" />)}
+      </g>
+    </svg>
+  </div>
+
+  <p class="cap" data-cap>{t.caption}</p>
+</figure>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  const desktop = window.matchMedia('(min-width: 64rem)');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+  const init = () => {
+    gsap.registerPlugin(ScrollTrigger);
+    document.querySelectorAll<HTMLElement>('[data-bp]').forEach((bp) => {
+      const draw = bp.querySelector<HTMLElement>('[data-draw]')!;
+
+      // Crosshair with drawing coordinates under the mouse.
+      if (finePointer.matches) {
+        const cur = bp.querySelector<HTMLElement>('[data-cursor]')!;
+        const xy = bp.querySelector<HTMLElement>('[data-xy]')!;
+        let frame = 0;
+        draw.addEventListener('pointermove', (e) => {
+          if (frame) return;
+          frame = requestAnimationFrame(() => {
+            frame = 0;
+            const r = draw.getBoundingClientRect();
+            const x = e.clientX - r.left;
+            const y = e.clientY - r.top;
+            cur.style.transform = `translate(${x}px, ${y}px)`;
+            xy.textContent = `X:${Math.round((x / r.width) * 640)}  Y:${Math.round((y / r.height) * 380 + 20)}`;
+            bp.classList.add('is-pointing');
+          });
+        });
+        draw.addEventListener('pointerleave', () => bp.classList.remove('is-pointing'));
+      }
+
+      if (reduce.matches) return; // finished drawing, no scroll animation
+
+      const plates = gsap.utils.toArray<SVGGElement>('[data-plate]', bp);
+      const auto = bp.querySelector<SVGGElement>('[data-auto]')!;
+      const pct = bp.querySelector<HTMLElement>('[data-pct]')!;
+      const scan = bp.querySelector<HTMLElement>('[data-scan]')!;
+      const cap = bp.querySelector<HTMLElement>('[data-cap]')!;
+      const lines = (el: Element) => el.querySelectorAll('[pathLength]');
+
+      bp.classList.add('is-live');
+      const tl = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: {
+          trigger: bp,
+          start: 'top 85%',
+          end: 'bottom 55%',
+          scrub: 0.5,
+          onUpdate: (self) => {
+            const p = self.progress;
+            pct.textContent = `${String(Math.round(p * 100)).padStart(3, '0')}%`;
+            scan.style.transform = `translateY(${(p * draw.offsetHeight).toFixed(1)}px)`;
+            bp.classList.toggle('is-done', p > 0.97);
+          },
+        },
+      });
+
+      // 1. Layers draw in, bottom first, still spread apart.
+      [...plates].reverse().forEach((g, i) => {
+        const spreadY = Number(g.dataset.spread);
+        gsap.set(g, { y: spreadY });
+        tl.fromTo(lines(g), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1, stagger: 0.15 }, i * 0.55);
+        tl.fromTo(g.querySelectorAll('.dash, .lbl'), { opacity: 0 }, { opacity: 1, duration: 0.5 }, i * 0.55 + 0.6);
+      });
+      // 2. They slide together into one block.
+      tl.to(plates, { y: 0, duration: 1, ease: 'power2.inOut' }, '+=0.15');
+      // 3. Automation ties them up, markers and caption land.
+      tl.fromTo(lines(auto), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.9 }, '+=0.05');
+      tl.fromTo(auto.querySelectorAll('.lbl, .mk'), { opacity: 0 }, { opacity: 1, duration: 0.4, stagger: 0.05 }, '-=0.4');
+      tl.fromTo(cap, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5 }, '-=0.2');
+    });
+  };
+
+  if (desktop.matches) init();
+  else desktop.addEventListener('change', (e) => e.matches && init(), { once: true });
+</script>
+
+<style>
+  /* Desktop only (owner, 2026-12-12): phones and narrow screens keep the plain
+     statement; nothing here shows or runs there. */
+  .bp {
+    display: none;
+  }
+  @media (min-width: 64rem) {
+    .bp {
+      position: relative;
+      display: grid;
+      gap: 0.75rem;
+      margin: 0;
+      width: 100%;
+      max-width: 40rem;
+      justify-self: end;
+      padding: 1.25rem 1.5rem 1.5rem;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 100% 2.5rem,
+        linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 2.5rem 100%;
+      background-color: var(--paper);
+      background-blend-mode: normal;
+    }
+  }
+  /* Grid paper, kept very faint. */
+  .bp::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--paper) 72%, transparent);
+    pointer-events: none;
+  }
+  .bp > * {
+    position: relative;
+  }
+
+  /* + marks on the corners. */
+  .corner {
+    position: absolute !important;
+    width: 11px;
+    height: 11px;
+    z-index: 1;
+  }
+  .corner::before,
+  .corner::after {
+    content: '';
+    position: absolute;
+    background: var(--ink);
+  }
+  .corner::before {
+    left: 5px;
+    top: 0;
+    width: 1px;
+    height: 11px;
+  }
+  .corner::after {
+    top: 5px;
+    left: 0;
+    width: 11px;
+    height: 1px;
+  }
+  .tl {
+    top: -6px;
+    left: -6px;
+  }
+  .tr {
+    top: -6px;
+    right: -6px;
+  }
+  .bl {
+    bottom: -6px;
+    left: -6px;
+  }
+  .br {
+    bottom: -6px;
+    right: -6px;
+  }
+
+  .bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: var(--fs-xs);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .bar figcaption {
+    color: var(--ink);
+  }
+  .pct {
+    color: var(--accent-strong);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .draw {
+    position: relative;
+    aspect-ratio: 640 / 380;
+    cursor: crosshair;
+  }
+  .draw svg {
+    /* Labels sit right of the drawing in both languages. */
+    direction: ltr;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .ln {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.15;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  [pathLength] {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+  .face {
+    fill: color-mix(in srgb, var(--paper-2) 92%, transparent);
+  }
+  .dash {
+    stroke: var(--muted);
+    stroke-width: 0.9;
+    stroke-dasharray: 3 4;
+  }
+  .lead {
+    stroke: var(--muted);
+    stroke-width: 0.9;
+  }
+  .spine {
+    stroke: var(--accent);
+    stroke-width: 1.6;
+  }
+  .lead.acc {
+    stroke: var(--accent);
+  }
+  .mk {
+    fill: var(--accent);
+  }
+
+  text {
+    fill: var(--ink);
+  }
+  .num {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    fill: var(--muted);
+  }
+  .num.acc {
+    fill: var(--accent-strong);
+  }
+  .title {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+  .sub {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    fill: var(--muted);
+  }
+
+  /* Orange scan line + progress, only while the scroll animation runs. */
+  .scan {
+    position: absolute;
+    left: -1.5rem;
+    right: -1.5rem;
+    top: 0;
+    height: 1px;
+    background: var(--accent);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .is-live .scan {
+    opacity: 0.85;
+    transition: opacity 0.3s ease;
+  }
+  .is-live.is-done .scan {
+    opacity: 0;
+  }
+
+  /* Mouse crosshair with coordinates. */
+  .cursor {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 3;
+    pointer-events: none;
+    opacity: 0;
+    font-size: 10px;
+    color: var(--accent-strong);
+    transition: opacity 0.2s ease;
+  }
+  .cursor i {
+    position: absolute;
+    left: -4px;
+    top: -4px;
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+  }
+  .cursor b {
+    position: absolute;
+    left: 10px;
+    top: 8px;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  .is-pointing .cursor {
+    opacity: 1;
+  }
+
+  .cap {
+    margin: 0;
+    font-size: clamp(1.25rem, 0.9rem + 0.8vw, 1.75rem);
+    font-weight: 650;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+  :global(:lang(ar)) .title,
+  :global(:lang(ar)) .cap {
+    text-transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cursor {
+      transition: none;
+    }
+  }
+</style>
