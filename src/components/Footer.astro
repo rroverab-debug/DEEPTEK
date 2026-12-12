@@ -2,6 +2,7 @@
 import Logo from './Logo.astro';
 import SocialLinks from './SocialLinks.astro';
 import { content, langOf, localize } from '../i18n';
+import { site as settings } from '../data/site';
 
 const lang = langOf(Astro.url);
 const { nav, site } = content(lang);
@@ -19,8 +20,8 @@ const hubs: Record<string, string> = {
 const services = pillars.map((p) => ({ label: p.title, href: hubs[p.id] ?? `/solutions/#${p.id}` }));
 const l = (href: string) => localize(href, lang);
 const t = {
-  en: { home: 'Home', homeLabel: `${site.name} home`, pages: 'Pages', solutions: 'Solutions', contact: 'Contact', footer: 'Footer', rights: 'All rights reserved.', licence: 'Trade licence', privacy: 'Privacy' },
-  ar: { home: 'الرئيسية', homeLabel: `${site.name}، الصفحة الرئيسية`, pages: 'الصفحات', solutions: 'الحلول', contact: 'تواصل', footer: 'تذييل الموقع', rights: 'جميع الحقوق محفوظة.', licence: 'الرخصة التجارية', privacy: 'الخصوصية' },
+  en: { home: 'Home', homeLabel: `${site.name} home`, pages: 'Pages', solutions: 'Solutions', contact: 'Contact', footer: 'Footer', rights: 'All rights reserved.', licence: 'Trade licence', privacy: 'Privacy', cookies: 'Cookie settings' },
+  ar: { home: 'الرئيسية', homeLabel: `${site.name}، الصفحة الرئيسية`, pages: 'الصفحات', solutions: 'الحلول', contact: 'تواصل', footer: 'تذييل الموقع', rights: 'جميع الحقوق محفوظة.', licence: 'الرخصة التجارية', privacy: 'الخصوصية', cookies: 'إعدادات ملفات تعريف الارتباط' },
 }[lang];
 
 const year = new Date().getFullYear();
@@ -68,7 +69,10 @@ const year = new Date().getFullYear();
           </span>
         )}
       </p>
-      <p><a href={l('/privacy/')}>{t.privacy}</a></p>
+      <p class="legal">
+        <a href={l('/privacy/')}>{t.privacy}</a>
+        {settings.ga4 && <button type="button" class="cookie-link" data-consent-open hidden>{t.cookies}</button>}
+      </p>
     </div>
   </div>
 </footer>
@@ -163,6 +167,29 @@ const year = new Date().getFullYear();
     border-top: 1px solid var(--night-line);
     color: var(--night-muted);
     font-size: var(--fs-xs);
+  }
+  .legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+  }
+  .cookie-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin-block: -0.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+  .cookie-link[hidden] {
+    display: none;
   }
   .base a {
     display: inline-flex;
