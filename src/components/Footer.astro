@@ -52,6 +52,7 @@ const year = new Date().getFullYear();
           <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
           <li><a href={`tel:${site.phone.tel}`} dir="ltr">{site.phone.display}</a></li>
           <li><a href={site.mapUrl} target="_blank" rel="noopener noreferrer" class="addr">{site.address}</a></li>
+          <li>{site.hours.display}</li>
         </ul>
         <SocialLinks class="footer-social" />
       </div>
