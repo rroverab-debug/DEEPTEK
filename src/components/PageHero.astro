@@ -6,14 +6,17 @@ interface Props {
 }
 import { hl } from '../lib/hl';
 const { label, title, lead } = Astro.props;
+// Optional desktop-only drawing beside the heading (see HeroArt.astro).
+const hasArt = Astro.slots.has('art');
 ---
 
 <section class="page-hero" data-intro>
-  <div class="container inner">
+  <div class:list={['container inner', { 'has-art': hasArt }]}>
     <p class="eyebrow" data-reveal>{label}</p>
     <h1 data-split="now" set:html={hl(title)} />
     {lead && <p class="lead" data-reveal data-delay="0.35">{lead}</p>}
     <slot />
+    {hasArt && <slot name="art" />}
   </div>
 </section>
 
@@ -26,6 +29,21 @@ const { label, title, lead } = Astro.props;
   .inner {
     display: grid;
     gap: clamp(1.5rem, 3vw, 2.5rem);
+  }
+  @media (min-width: 64rem) {
+    .has-art {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+      column-gap: clamp(3rem, 6vw, 7rem);
+      align-items: start;
+    }
+    .has-art > :global(*) {
+      grid-column: 1;
+    }
+    .has-art > :global(.art) {
+      grid-column: 2;
+      grid-row: 1 / span 6;
+      align-self: center;
+    }
   }
   h1 {
     font-size: var(--fs-3xl);

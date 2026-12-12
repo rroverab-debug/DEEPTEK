@@ -18,6 +18,9 @@ const lang = langOf(Astro.url);
 const stepWord = lang === 'ar' ? 'الخطوة' : 'Step';
 // One story per page, so a fixed id is enough (labels may be Arabic and do not slug well).
 const id = 'story-title';
+// Desktop-only drawing: one isometric layer per step, stacking up as the
+// visitor scrolls (the existing step observer switches the layers on).
+const layerY = (i: number) => 250 - i * (steps.length > 3 ? 55 : 70);
 ---
 
 <section class:list={['story section', { 'theme-night': night }]} data-story aria-labelledby={id}>
@@ -25,6 +28,26 @@ const id = 'story-title';
     <div class="sticky">
       <p class="eyebrow">{label}</p>
       <h2 id={id} data-split set:html={hl(heading)} />
+      <div class="plate" aria-hidden="true">
+        <svg viewBox="0 0 400 340" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path class="base" d="M200 264L360 344M200 264L40 344M200 264V20" />
+          <path class="ground" d={`M200 ${layerY(0) + 14}L320 ${layerY(0) + 74}L200 ${layerY(0) + 134}L80 ${layerY(0) + 74}Z`} />
+          {
+            steps.map((s, i) => {
+              const y = layerY(i);
+              return (
+                <g class:list={['layer', { on: i === 0, current: i === 0 }]} data-story-layer>
+                  <path class="side" d={`M80 ${y}V${y + 14}L200 ${y + 74}L320 ${y + 14}V${y}`} />
+                  <path class="top" d={`M200 ${y - 60}L320 ${y}L200 ${y + 60}L80 ${y}Z`} />
+                  <path class="tick" d={`M326 ${y + 7}H352`} />
+                  <text class="label" x="358" y={y + 11}>{s.step}</text>
+                  <circle class="pin" cx="200" cy={y} r="5" />
+                </g>
+              );
+            })
+          }
+        </svg>
+      </div>
       <div class="visual" aria-hidden="true">
         <div class="numbers">
           {
@@ -62,8 +85,13 @@ const id = 'story-title';
     const steps = [...story.querySelectorAll<HTMLElement>('[data-story-step]')];
     const nums = [...story.querySelectorAll<HTMLElement>('[data-story-num]')];
     const ticks = [...story.querySelectorAll<HTMLElement>('[data-story-tick]')];
+    const layers = [...story.querySelectorAll<SVGGElement>('[data-story-layer]')];
     const setActive = (index: number) => {
       [steps, nums, ticks].forEach((group) => group.forEach((el, i) => el.classList.toggle('active', i === index)));
+      layers.forEach((el, i) => {
+        el.classList.toggle('on', i <= index);
+        el.classList.toggle('current', i === index);
+      });
     };
     const io = new IntersectionObserver(
       (entries) => {
@@ -102,8 +130,88 @@ const id = 'story-title';
     margin-top: 1.25rem;
   }
 
-  .visual {
+  .visual,
+  .plate {
     display: none;
+  }
+  @media (min-width: 64rem) {
+    .plate {
+      display: block;
+      margin-top: auto;
+      padding-top: 1rem;
+      --plate-bg: var(--paper);
+    }
+    .theme-night .plate {
+      --plate-bg: var(--night);
+    }
+    .plate svg {
+      display: block;
+      width: min(100%, 22rem);
+      height: auto;
+      max-height: 24vh;
+      overflow: visible;
+    }
+    .sticky .visual {
+      margin-top: 0;
+    }
+  }
+  .base {
+    stroke: var(--line);
+    stroke-dasharray: 2 6;
+  }
+  .ground {
+    stroke: var(--line);
+    stroke-dasharray: 4 5;
+  }
+  .layer path {
+    fill: var(--plate-bg);
+    stroke: var(--muted);
+    stroke-width: 1.25;
+  }
+  .layer .tick {
+    stroke: var(--line);
+  }
+  .label {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    fill: var(--muted);
+  }
+  .pin {
+    fill: var(--accent);
+    opacity: 0;
+  }
+  .layer.current .top {
+    stroke: var(--accent);
+    stroke-width: 1.75;
+  }
+  .layer.current .label {
+    fill: var(--accent);
+  }
+  .layer.current .tick {
+    stroke: var(--accent);
+  }
+  .layer.current .pin {
+    opacity: 1;
+  }
+  /* Without JS every layer shows; with JS they stack up one per step. */
+  :global(.js) .layer:not(.on) {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .layer {
+      transition:
+        opacity 0.45s var(--ease),
+        transform 0.55s var(--ease);
+    }
+    .layer path,
+    .label,
+    .pin {
+      transition:
+        stroke 0.3s var(--ease),
+        fill 0.3s var(--ease),
+        opacity 0.3s var(--ease);
+    }
   }
   @media (min-width: 64rem) {
     .visual {

@@ -3,6 +3,7 @@ import Faq from '../../components/Faq.astro';
 import SocialLinks from '../../components/SocialLinks.astro';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
+import HeroArt from '../../components/HeroArt.astro';
 import { pillars as enPillars } from '../../data/site';
 import { servicePages } from '../../data/service-pages';
 import { content, langOf, localize } from '../../i18n';
@@ -149,7 +150,13 @@ const hasSocial = [...Object.values(site.social), ...Object.values(site.socialDe
     label={t.label}
     title={t.heading}
     lead={t.lead}
-  />
+  >
+    <HeroArt
+      slot="art"
+      kind="contact"
+      steps={lang === 'ar' ? ['رسالتك', 'مكالمة قصيرة', 'عرض مكتوب'] : ['Your message', 'A short call', 'Written proposal']}
+    />
+  </PageHero>
 
   <section class="section" aria-labelledby="form-title">
     <div class="container layout">

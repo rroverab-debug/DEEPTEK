@@ -2,6 +2,7 @@
 import { hl } from '../lib/hl';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import HeroArt from '../components/HeroArt.astro';
 import StickyStory from '../components/StickyStory.astro';
 import Faq from '../components/Faq.astro';
 import CallToAction from '../components/CallToAction.astro';
@@ -113,6 +114,7 @@ const listSchema = {
         ))
       }
     </nav>
+    <HeroArt slot="art" kind="solutions" steps={pillars.map((p) => p.title)} />
   </PageHero>
 
   {

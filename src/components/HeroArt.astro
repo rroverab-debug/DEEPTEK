@@ -1,0 +1,336 @@
+---
+// Minimal line drawing for the right side of a page hero, desktop only.
+// It draws itself step by step once on load (CSS only, no script), then
+// three or four short step tags appear in order. Hidden below 64rem, so
+// phones and Chrome "desktop site" mode (980px) keep the plain hero.
+// Decorative: aria-hidden, no headings or copy that search engines need.
+// Reduced motion: the finished drawing shows with no animation.
+type Kind = 'ai' | 'marketing' | 'creative' | 'it' | 'solutions' | 'contact';
+interface Props {
+  kind: Kind;
+  steps: readonly string[];
+}
+const { kind, steps } = Astro.props;
+---
+
+<div class:list={['art', `art-${kind}`]} aria-hidden="true">
+  <div class="sheet">
+    <svg viewBox="0 0 480 360" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Shared frame: faint guides, corner marks and the orange guide line -->
+      <g class="guides">
+        <path d="M160 0V360M320 0V360M0 120H480M0 240H480" />
+      </g>
+      <g class="marks">
+        <path d="M12 4V20M4 12H20M468 4V20M460 12H476M12 340V356M4 348H20M468 340V356M460 348H476" />
+      </g>
+      <path class="d guide" style="--i:0" pathLength="1" d="M0 330H480" />
+      <rect class="p dot" style="--i:1" x="22" y="326" width="8" height="8" />
+
+      {
+        kind === 'ai' && (
+          <g class="ink">
+            <path class="d" style="--i:1" pathLength="1" d="M48 140H138Q146 140 146 148V202Q146 210 138 210H48Q40 210 40 202V148Q40 140 48 140Z" />
+            <path class="d soft" style="--i:2" pathLength="1" d="M58 160H124M58 175H112M58 190H100" />
+            <path class="d" style="--i:3" pathLength="1" d="M240 128L281 151.5V198.5L240 222L199 198.5V151.5Z" />
+            <path class="d soft" style="--i:4" pathLength="1" d="M240 150V200M218 162.5L262 187.5M262 162.5L218 187.5" />
+            <path class="d" style="--i:5" pathLength="1" d="M342 140H432Q440 140 440 148V202Q440 210 432 210H342Q334 210 334 202V148Q334 140 342 140Z" />
+            <path class="d soft" style="--i:6" pathLength="1" d="M360 186A10 10 0 1 1 380 186M394 186A10 10 0 1 1 414 186M370 166A6 6 0 1 1 370.01 166M404 166A6 6 0 1 1 404.01 166" />
+            <path class="d dash" style="--i:4" pathLength="1" d="M146 175H199M281 175H334" />
+            <circle class="p accent-fill" style="--i:6" cx="240" cy="175" r="5" />
+            <circle class="p accent-fill travel" style="--i:7" cx="146" cy="175" r="4" />
+          </g>
+        )
+      }
+
+      {
+        kind === 'marketing' && (
+          <g class="ink">
+            <path class="d" style="--i:1" pathLength="1" d="M70 50V290H430" />
+            <path class="d soft" style="--i:2" pathLength="1" d="M70 230H430M70 170H430M70 110H430" />
+            <path class="d" style="--i:3" pathLength="1" d="M110 290V220H170V290" />
+            <path class="d" style="--i:4" pathLength="1" d="M220 290V160H280V290" />
+            <path class="d" style="--i:5" pathLength="1" d="M330 290V90H390V290" />
+            <path class="d accent" style="--i:6" pathLength="1" d="M140 205L250 145L360 72" />
+            <circle class="p accent-fill" style="--i:7" cx="360" cy="72" r="6" />
+          </g>
+        )
+      }
+
+      {
+        kind === 'creative' && (
+          <g class="ink">
+            <path class="d" style="--i:1" pathLength="1" d="M110 50H370V300H110Z" />
+            <path class="d soft" style="--i:2" pathLength="1" d="M96 50H80M110 36V20M384 50H400M370 36V20M96 300H80M110 314V330M384 300H400M370 314V330" />
+            <path class="d soft" style="--i:3" pathLength="1" d="M110 50L370 300M370 50L110 300" />
+            <path class="d" style="--i:4" pathLength="1" d="M240 95A80 80 0 1 1 239.99 95" />
+            <path class="d" style="--i:5" pathLength="1" d="M190 225H290M240 175V275" />
+            <circle class="p accent-fill" style="--i:6" cx="240" cy="175" r="6" />
+          </g>
+        )
+      }
+
+      {
+        kind === 'it' && (
+          <g class="ink">
+            <path class="d" style="--i:1" pathLength="1" d="M70 40H410Q420 40 420 50V300Q420 310 410 310H70Q60 310 60 300V50Q60 40 70 40Z" />
+            <path class="d soft" style="--i:2" pathLength="1" d="M60 70H420" />
+            <path class="d soft" style="--i:2" pathLength="1" d="M80 55H81M93 55H94M106 55H107" />
+            <path class="d soft" style="--i:3" pathLength="1" d="M82 88H398V106H82Z" />
+            <path class="d" style="--i:4" pathLength="1" d="M82 122H262V196H82Z" />
+            <path class="d soft" style="--i:4" pathLength="1" d="M278 122H398V196H278ZM278 122L398 196M398 122L278 196" />
+            <path class="d" style="--i:5" pathLength="1" d="M82 214H180V290H82ZM191 214H289V290H191ZM300 214H398V290H300Z" />
+            <rect class="p accent-fill" style="--i:6" x="98" y="170" width="54" height="12" rx="6" />
+          </g>
+        )
+      }
+
+      {
+        kind === 'solutions' && (
+          <g class="ink">
+            <path class="d m m1" style="--i:1" pathLength="1" d="M130 70H220V160H130Z" />
+            <path class="d m m2" style="--i:2" pathLength="1" d="M260 70H350V160H260Z" />
+            <path class="d m m3" style="--i:3" pathLength="1" d="M130 200H220V290H130Z" />
+            <path class="d m m4" style="--i:4" pathLength="1" d="M260 200H350V290H260Z" />
+            <path class="d accent join" style="--i:7" pathLength="1" d="M150 90H330V270H150Z" />
+            <circle class="p accent-fill" style="--i:8" cx="240" cy="180" r="6" />
+          </g>
+        )
+      }
+
+      {
+        kind === 'contact' && (
+          <g class="ink">
+            <path class="d" style="--i:1" pathLength="1" d="M44 140H144V210H44ZM44 140L94 180L144 140" />
+            <path class="d" style="--i:3" pathLength="1" d="M228 118H252Q262 118 262 128V222Q262 232 252 232H228Q218 232 218 222V128Q218 118 228 118Z" />
+            <path class="d soft" style="--i:3" pathLength="1" d="M234 220H246" />
+            <path class="d" style="--i:5" pathLength="1" d="M338 118H412V232H338Z" />
+            <path class="d soft" style="--i:5" pathLength="1" d="M352 140H398M352 156H398M352 172H384" />
+            <path class="d accent" style="--i:7" pathLength="1" d="M356 202L366 212L388 190" />
+            <path class="d dash" style="--i:2" pathLength="1" d="M144 175H218" />
+            <path class="d dash" style="--i:4" pathLength="1" d="M262 175H338" />
+            <circle class="p accent-fill" style="--i:2" cx="181" cy="175" r="4" />
+            <circle class="p accent-fill" style="--i:4" cx="300" cy="175" r="4" />
+          </g>
+        )
+      }
+    </svg>
+  </div>
+  <ol class="tags" role="list">
+    {
+      steps.map((s, i) => (
+        <li style={`--t:${i}`}>
+          <span class="n">{String(i + 1).padStart(2, '0')}</span> {s}
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<style>
+  .art {
+    display: none;
+  }
+  @media (min-width: 64rem) {
+    .art {
+      display: grid;
+      gap: 1.25rem;
+      align-content: center;
+      width: 100%;
+    }
+  }
+  .sheet {
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: clamp(1rem, 2vw, 1.75rem);
+    background: color-mix(in srgb, var(--paper) 70%, #fff);
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    color: var(--ink);
+  }
+  :global([dir='rtl']) svg {
+    transform: scaleX(-1);
+  }
+  .guides path {
+    stroke: var(--line);
+    stroke-width: 1;
+    stroke-dasharray: 2 6;
+  }
+  .marks path {
+    stroke: var(--muted);
+    stroke-width: 1;
+    opacity: 0.6;
+  }
+  .guide {
+    stroke: var(--accent);
+    stroke-width: 1;
+    opacity: 0.55;
+  }
+  .dot,
+  .accent-fill {
+    fill: var(--accent);
+  }
+  .ink .d {
+    stroke: currentColor;
+    stroke-width: 1.5;
+  }
+  .ink .soft {
+    stroke: var(--muted);
+    stroke-width: 1;
+  }
+  .ink .accent {
+    stroke: var(--accent);
+    stroke-width: 2;
+  }
+  .ink .dash {
+    stroke: var(--muted);
+    stroke-width: 1;
+  }
+  .d {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+  .dash.d {
+    stroke-dasharray: none;
+  }
+
+  /* Solutions: four separate blocks close up into one team */
+  .m {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .m1 {
+    --to: 20px 20px;
+  }
+  .m2 {
+    --to: -20px 20px;
+  }
+  .m3 {
+    --to: 20px -20px;
+  }
+  .m4 {
+    --to: -20px -20px;
+  }
+  .m {
+    translate: var(--to);
+  }
+  .join {
+    opacity: 0;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  :global([dir='rtl']) .tags {
+    letter-spacing: 0;
+  }
+  .tags .n {
+    color: var(--accent-strong);
+  }
+
+  @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+    .d:not(.dash) {
+      stroke-dashoffset: 1;
+      animation: draw 0.8s var(--ease) forwards;
+      animation-delay: calc(var(--i) * 0.14s + 0.3s);
+    }
+    .dash {
+      opacity: 0;
+      animation: fade 0.5s var(--ease) forwards;
+      animation-delay: calc(var(--i) * 0.14s + 0.3s);
+    }
+    .p {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pop 0.45s var(--ease) forwards;
+      animation-delay: calc(var(--i) * 0.14s + 0.45s);
+    }
+    .travel {
+      animation:
+        pop 0.3s var(--ease) forwards,
+        travel 0.9s var(--ease) forwards;
+      animation-delay: 1.3s, 1.4s;
+    }
+    .m1,
+    .m2,
+    .m3,
+    .m4 {
+      animation:
+        draw 0.8s var(--ease) forwards,
+        close 0.7s var(--ease) forwards;
+      animation-delay: calc(var(--i) * 0.14s + 0.3s), 1.2s;
+      animation-fill-mode: forwards, both;
+    }
+    .join {
+      animation:
+        fade 0.4s var(--ease) forwards,
+        draw 0.8s var(--ease) forwards;
+      animation-delay: 1.75s, 1.75s;
+    }
+    .tags li {
+      opacity: 0;
+      transform: translateY(0.4rem);
+      animation: rise 0.5s var(--ease) forwards;
+      animation-delay: calc(var(--t) * 0.25s + 0.7s);
+    }
+  }
+  @media (min-width: 64rem) and (prefers-reduced-motion: reduce) {
+    .join {
+      opacity: 1;
+    }
+  }
+
+  @keyframes draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes fade {
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes travel {
+    from {
+      translate: 0 0;
+    }
+    to {
+      translate: 188px 0;
+    }
+  }
+  @keyframes close {
+    from {
+      translate: 0 0;
+    }
+    to {
+      translate: var(--to);
+    }
+  }
+  @keyframes rise {
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>
