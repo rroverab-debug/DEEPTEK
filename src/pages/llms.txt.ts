@@ -24,6 +24,7 @@ export const GET: APIRoute = async ({ site: origin }) => {
     '- Core services: AI automation and digital marketing, plus creative media and IT solutions. AI automation is a main service, not an add-on.',
     `- DeepTek Digital and DeepTek Dev are the social media brands of ${site.legalName}. They are the same company as ${site.url.replace('https://', '')}, not separate businesses.`,
     `- Office: ${site.address}.`,
+    `- Opening hours: ${site.hours.display}.`,
     '- Based in: Ajman, United Arab Emirates. Serves: the UAE (Dubai, Abu Dhabi, Sharjah, Ajman, Ras Al Khaimah, Fujairah, Umm Al Quwain, Al Ain) and the wider GCC, mostly remotely outside the UAE.',
     '- Customers: small and medium-sized businesses such as restaurants, cafes, retail shops, clinics, salons, real estate, trading and professional services.',
     '- Services: AI automation (WhatsApp and website assistants, lead follow-up, document processing, reporting), websites (bilingual Arabic and English, mobile-first), digital marketing (SEO, Google Business Profile, Google Ads, Meta Ads, social media management), creative media (branding, logo and graphic design, social content, photography, video, AI visuals) and IT support (Microsoft 365, Google Workspace, cloud hosting, backups, cybersecurity).',

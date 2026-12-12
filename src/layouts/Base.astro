@@ -88,6 +88,14 @@ const orgSchema = {
     addressCountry: site.addressParts.country,
   },
   hasMap: site.mapUrl,
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: site.hours.days.map((d) => `https://schema.org/${d}`),
+      opens: site.hours.opens,
+      closes: site.hours.closes,
+    },
+  ],
   contactPoint: {
     '@type': 'ContactPoint',
     contactType: 'sales',
