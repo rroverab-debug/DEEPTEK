@@ -6,6 +6,7 @@
 // Uses the site's existing classes and colour tokens only.
 import Base from '../layouts/Base.astro';
 import PageHero from './PageHero.astro';
+import HeroArt from './HeroArt.astro';
 import Faq from './Faq.astro';
 import CallToAction from './CallToAction.astro';
 import BlogCard from './BlogCard.astro';
@@ -64,6 +65,22 @@ const t = {
   },
 }[lang];
 
+// Short tags under the desktop hero drawing, one set per division.
+const artSteps = {
+  en: {
+    ai: ['Message comes in', 'AI sorts it', 'Your team acts'],
+    marketing: ['Seen', 'Clicked', 'Enquired'],
+    creative: ['Brief', 'Sketch', 'Final design'],
+    it: ['Plan', 'Build', 'Launch'],
+  },
+  ar: {
+    ai: ['تصل الرسالة', 'الذكاء الاصطناعي يفرزها', 'فريقك يتصرف'],
+    marketing: ['مشاهدة', 'نقرة', 'استفسار'],
+    creative: ['الفكرة', 'المسودة', 'التصميم النهائي'],
+    it: ['التخطيط', 'البناء', 'الإطلاق'],
+  },
+}[lang][page.pillar];
+
 const url = new URL(l(`/solutions/${page.slug}/`), site.url).href;
 const orgId = new URL('/#organization', site.url).href;
 const gcc = ['United Arab Emirates', 'Saudi Arabia', 'Qatar', 'Kuwait', 'Bahrain', 'Oman'];
@@ -109,6 +126,7 @@ const serviceSchema = {
       <a class="btn" href={`${l('/contact/')}?service=${page.slug}`}>{t.contact} <span class="arrow" aria-hidden="true">→</span></a>
       <a class="link-arrow" href={l(`/work/#${page.workAnchor}`)}>{t.examples} <span class="arrow" aria-hidden="true">→</span></a>
     </div>
+    <HeroArt slot="art" kind={page.pillar} steps={artSteps} />
   </PageHero>
 
   <section class="section" aria-labelledby="what-title">
