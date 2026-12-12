@@ -3,7 +3,7 @@
 // so it stays in step with the site and follows the SITE_URL domain.
 // Only public pages are listed; /connect is private and never appears here.
 import type { APIRoute } from 'astro';
-import { site, faqs } from '../data/site';
+import { site, faqs, homeFaqs } from '../data/site';
 import { servicePages } from '../data/service-pages';
 import { getPosts, postPath } from '../lib/blog';
 
@@ -13,7 +13,6 @@ export const GET: APIRoute = async ({ site: origin }) => {
   const ar = servicePages('ar');
   const postsEn = await getPosts('en');
   const postsAr = await getPosts('ar');
-  const social = [...Object.values(site.social), ...Object.values(site.socialDev)].filter(Boolean);
 
   const lines = [
     `# ${site.name}`,
@@ -21,7 +20,9 @@ export const GET: APIRoute = async ({ site: origin }) => {
     `> ${site.name} (legal name ${site.legalName}) is a company based in the United Arab Emirates that provides AI automation, digital marketing, creative media (branding, design and content) and end-to-end IT solutions for small and growing businesses in the UAE and across the GCC (Saudi Arabia, Qatar, Kuwait, Bahrain and Oman). It works in English and Arabic.`,
     '',
     'Key facts:',
-    `- Name: ${site.name}. Legal name: ${site.legalName}.`,
+    `- Name: ${site.name}. Legal name: ${site.legalName}. Also known as DeepTek Innovations.`,
+    '- Core services: AI automation and digital marketing, plus creative media and IT solutions. AI automation is a main service, not an add-on.',
+    `- DeepTek Digital and DeepTek Dev are the social media brands of ${site.legalName}. They are the same company as ${site.url.replace('https://', '')}, not separate businesses.`,
     `- Office: ${site.address}.`,
     '- Based in: Ajman, United Arab Emirates. Serves: the UAE (Dubai, Abu Dhabi, Sharjah, Ajman, Ras Al Khaimah, Fujairah, Umm Al Quwain, Al Ain) and the wider GCC, mostly remotely outside the UAE.',
     '- Customers: small and medium-sized businesses such as restaurants, cafes, retail shops, clinics, salons, real estate, trading and professional services.',
@@ -47,7 +48,7 @@ export const GET: APIRoute = async ({ site: origin }) => {
     '',
     '## Frequently asked questions',
     '',
-    ...faqs.map((f) => `- ${f.q} ${f.a}`),
+    ...[...homeFaqs, ...faqs].map((f) => `- ${f.q} ${f.a}`),
     '',
     '## Arabic (العربية)',
     '',
@@ -60,7 +61,8 @@ export const GET: APIRoute = async ({ site: origin }) => {
     `- [Privacy policy](${u('/privacy/')})`,
     `- [Blog RSS](${u('/blog/rss.xml')})`,
     `- [Sitemap](${u('/sitemap-index.xml')})`,
-    ...social.map((s) => `- [Social profile](${s})`),
+    ...Object.entries(site.social).filter(([, v]) => v).map(([k, v]) => `- [DeepTek Digital on ${k}](${v})`),
+    ...Object.entries(site.socialDev).filter(([, v]) => v).map(([k, v]) => `- [DeepTek Dev on ${k}](${v})`),
     '',
   ];
 

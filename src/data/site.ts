@@ -7,7 +7,7 @@ export const site = {
   legalName: 'DeepTek Innovations FZC LLC',
   tagline: 'AI automation, digital marketing, creative media and IT solutions for businesses across the GCC.',
   description:
-    'DeepTek helps businesses across the UAE and GCC build reliable technology, grow with measurable digital marketing and save time with practical AI automation.',
+    'DeepTek (DeepTek Innovations FZC LLC) is a UAE company for AI automation, digital marketing, creative media and IT for businesses across the UAE and GCC.',
   // Production origin. Comes from the SITE_URL build setting (see
   // astro.config.mjs), so switching between deeptek.ae and deeptek.com is one
   // environment variable: canonicals, hreflang, schema, sitemap, robots.txt
@@ -496,5 +496,28 @@ export const faqs = [
   {
     q: 'Do you offer support after launch?',
     a: 'Yes. You can choose ongoing IT support, marketing management or automation improvements on a monthly plan, or ask for help only when you need it.',
+  },
+] as const;
+
+// Short "who we are" questions on the home page (with FAQPage markup), so
+// search and AI answers see that DeepTek, DeepTek Innovations, DeepTek Digital
+// and DeepTek Dev are one company, and that AI automation is a core service.
+// Keep every answer to real services only: no client names or results.
+export const homeFaqs = [
+  {
+    q: 'Does DeepTek do AI automation?',
+    a: 'Yes. AI automation is one of DeepTek’s core services, alongside digital marketing. We build WhatsApp and website assistants, AI agents, lead follow-up, document processing and automatic reports for businesses in the UAE and across the GCC.',
+  },
+  {
+    q: 'Does DeepTek do digital marketing?',
+    a: 'Yes. We handle SEO, Google Business Profile, Google Ads, Meta Ads and social media management, and we connect marketing with automation so every enquiry gets a fast reply.',
+  },
+  {
+    q: 'Are DeepTek Digital and DeepTek Dev part of DeepTek?',
+    a: 'Yes. DeepTek Digital and DeepTek Dev are the social media brands of DeepTek Innovations FZC LLC, the company behind www.deeptek.ae. It is one company offering AI automation, digital marketing, creative media and IT solutions.',
+  },
+  {
+    q: 'Where is DeepTek based?',
+    a: 'DeepTek Innovations FZC LLC is based in Ajman, United Arab Emirates, at Amber Gem Tower on Sheikh Khalifa Street. We work with businesses in all seven emirates and, mostly remotely, in Saudi Arabia, Qatar, Kuwait, Bahrain and Oman.',
   },
 ] as const;
