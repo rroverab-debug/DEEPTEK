@@ -1,513 +1,455 @@
 ---
-// "Before / With DeepTek" visual for the Home "Why DeepTek" statement.
-// Six everyday business tasks sit as raised cards on a tilted board.
-// Before: each task belongs to a different supplier, and the cards float
-// scattered at different heights with dashed edges and nothing joined up.
-// With DeepTek: they drop into one tidy grid, each card shows the DeepTek
-// service that handles it, and orange circuit traces (like the lines in the
-// logo's D) connect every column to one DeepTek base. It plays once when the
-// card scrolls into view; visitors can flip it with the two buttons; on desktop
-// the board tilts toward the mouse and a hovered card lifts and lights its
-// trace. Only transform, opacity and stroke-dashoffset change. With reduced
-// motion (or no JavaScript) it shows the finished With DeepTek state, still.
-// Desktop widths only (64rem and up); hidden on phones.
+// Blueprint visual for the Home "Why DeepTek" statement (desktop only).
+// A minimal line drawing that builds itself while you scroll: three thin
+// isometric layers (IT, websites, marketing) draw in one by one, slide
+// together into one block, and orange automation lines then tie them up.
+// A mono % counter and an orange scan line track the progress, and the mouse
+// gets a small crosshair with coordinates. Style reference only: hairline
+// frames, + corner marks, small mono labels.
+//
+// Speed and phones: it is hidden below 64rem (display: none), the script
+// returns straight away there, and it adds no images or fonts. With reduced
+// motion, or without JavaScript, the finished drawing shows, still.
 import { langOf } from '../i18n';
 
 const lang = langOf(Astro.url);
 
 const t = {
   en: {
-    label: 'Your everyday tasks',
-    before: 'Before',
-    after: 'With DeepTek',
-    switchLabel: 'Show the setup',
-    // [task, who does it before, DeepTek service after]
-    tiles: [
-      ['Fix Wi-Fi & laptops', 'IT contractor', 'IT & security'],
-      ['Post on Instagram', 'Marketing agency', 'Social media'],
-      ['Run Google & Meta ads', 'Ads freelancer', 'Ads & SEO'],
-      ['Update the website', 'Web designer', 'Websites'],
-      ['Answer WhatsApp leads', 'You, by hand', 'AI automation'],
-      ['Track staff & payroll', 'Spreadsheets', 'HR & operations'],
+    label: 'How it fits together',
+    layers: [
+      ['Marketing', 'Instagram, Google & Meta ads'],
+      ['Websites & apps', 'Website, ordering, bookings'],
+      ['IT & security', 'Wi-Fi, laptops, cloud, backups'],
     ],
-    barBefore: 'Six tasks, six suppliers. Nobody owns the result.',
-    barAfter: 'One plan, one contact, one accountable team.',
+    auto: ['AI automation', 'WhatsApp replies, HR & operations'],
+    caption: 'Four jobs. One accountable team.',
     summary:
-      'Six everyday tasks: fixing Wi-Fi and laptops, posting on Instagram, running Google and Meta ads, updating the website, answering WhatsApp leads and tracking staff and payroll. Before, each is handled by a different supplier or by hand. With DeepTek, they are connected under one plan, with one contact and one accountable team.',
+      'Drawing: marketing, websites and apps, and IT and security are three layers that come together into one block, tied up by AI automation. Four jobs, one accountable team.',
   },
   ar: {
-    label: 'مهامك اليومية',
-    before: 'قبل',
-    after: 'مع DeepTek',
-    switchLabel: 'اعرض الإعداد',
-    tiles: [
-      ['إصلاح الشبكة والأجهزة', 'مزوّد تقنية', 'التقنية والأمن'],
-      ['النشر على إنستغرام', 'وكالة تسويق', 'التواصل الاجتماعي'],
-      ['إعلانات جوجل وميتا', 'مستقل إعلانات', 'الإعلانات والبحث'],
-      ['تحديث الموقع', 'مصمم مواقع', 'المواقع'],
-      ['الرد على عملاء واتساب', 'أنت، يدوياً', 'الأتمتة الذكية'],
-      ['متابعة الموظفين والرواتب', 'جداول بيانات', 'الموارد البشرية'],
+    label: 'كيف تترابط الأجزاء',
+    layers: [
+      ['التسويق', 'إنستغرام وإعلانات جوجل وميتا'],
+      ['المواقع والتطبيقات', 'الموقع والطلبات والحجوزات'],
+      ['التقنية والأمن', 'الشبكة والأجهزة والسحابة والنسخ'],
     ],
-    barBefore: 'ست مهام، ستة مزوّدين، ولا أحد مسؤول عن النتيجة.',
-    barAfter: 'خطة واحدة، وجهة تواصل واحدة، وفريق واحد مسؤول.',
+    auto: ['الأتمتة الذكية', 'ردود واتساب والموارد البشرية والعمليات'],
+    caption: 'أربع مهام. فريق واحد مسؤول.',
     summary:
-      'ست مهام يومية: إصلاح الشبكة والأجهزة، والنشر على إنستغرام، وإعلانات جوجل وميتا، وتحديث الموقع، والرد على عملاء واتساب، ومتابعة الموظفين والرواتب. قبل، يتولى كل مهمة مزوّد مختلف أو تُنجز يدوياً. مع DeepTek، تترابط كلها في خطة واحدة مع جهة تواصل واحدة وفريق واحد مسؤول.',
+      'رسم توضيحي: التسويق، والمواقع والتطبيقات، والتقنية والأمن ثلاث طبقات تجتمع في كتلة واحدة تربطها الأتمتة الذكية. أربع مهام، وفريق واحد مسؤول.',
   },
 }[lang];
 
-// Circuit traces in a 100 x 100 box over the board (stretched to fit).
-// Columns sit at 15.5 / 50 / 84.5; rows end at 26 and 57; the base starts at 78.
-// In Arabic the grid mirrors, and so do the traces.
-const traces = [
-  { c: 1, d: 'M15.5 26 V31 M15.5 57 V67 H38 V78' },
-  { c: 2, d: 'M50 26 V31 M50 57 V78' },
-  { c: 3, d: 'M84.5 26 V31 M84.5 57 V67 H62 V78' },
+// Isometric plate geometry in a 640 x 380 drawing (viewBox starts at y 20).
+const cx = 190;
+const w = 150; // half width
+const d = 75; // half depth
+const th = 12; // thickness
+const lx = 400; // where the labels start
+// Finished (assembled) top-vertex y of each plate, top to bottom.
+const ys = [66, 114, 162];
+// How far each plate sits apart before it assembles (used by the script).
+const spread = [-40, 0, 40];
+
+const plate = (y: number) => ({
+  top: `M${cx} ${y} L${cx + w} ${y + d} L${cx} ${y + 2 * d} L${cx - w} ${y + d} Z`,
+  side: `M${cx - w} ${y + d} V${y + d + th} L${cx} ${y + 2 * d + th} L${cx + w} ${y + d + th} V${y + d} M${cx} ${y + 2 * d} V${y + 2 * d + th}`,
+  inner: `M${cx} ${y + d - 40} L${cx + 80} ${y + d} L${cx} ${y + d + 40} L${cx - 80} ${y + d} Z`,
+  lead: `M${cx + w} ${y + d} H${lx - 8}`,
+  ty: y + d + 4,
+});
+
+// Automation lines: the left, front and right edges through all three layers.
+const yTop = ys[0];
+const yBot = ys[2];
+const spine = [
+  `M${cx - w} ${yTop + d} V${yBot + d + th}`,
+  `M${cx} ${yTop + 2 * d} V${yBot + 2 * d + th}`,
+  `M${cx + w} ${yTop + d} V${yBot + d + th}`,
+].join(' ');
+const autoY = yBot + 2 * d + th + 36;
+const autoLead = `M${cx + w} ${yBot + d + th} V${autoY - 4} H${lx - 8}`;
+const markers = [
+  [cx - w, yTop + d],
+  [cx, yTop + 2 * d],
+  [cx + w, yTop + d],
+  [cx - w, yBot + d + th],
+  [cx, yBot + 2 * d + th],
+  [cx + w, yBot + d + th],
 ];
 ---
 
-<figure class="fit" data-fit>
-  <div class="top">
-    <figcaption class="eyebrow">{t.label}</figcaption>
-    <div class="switch" role="group" aria-label={t.switchLabel}>
-      <button type="button" data-state="before" aria-pressed="false">{t.before}</button>
-      <button type="button" data-state="after" aria-pressed="true">{t.after}</button>
-    </div>
+<figure class="bp" data-bp>
+  <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span
+    class="corner br"></span>
+
+  <div class="bar mono">
+    <figcaption>[ {t.label} ]</figcaption>
+    <span class="pct" data-pct>100%</span>
   </div>
   <p class="sr-only">{t.summary}</p>
 
-  <div class="stage" aria-hidden="true" data-stage>
-    <div class="board">
-      <svg class="traces" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
-        {traces.map((tr) => <path class={`c${tr.c}`} d={tr.d} />)}
-      </svg>
+  <div class="draw" aria-hidden="true" data-draw>
+    <span class="scan" data-scan></span>
+    <span class="cursor mono" data-cursor><i></i><b data-xy></b></span>
 
+    <svg viewBox="0 20 640 380" focusable="false">
       {
-        t.tiles.map(([task, who, svc], i) => (
-          <div class={`tile t${i + 1} c${(i % 3) + 1}`}>
-            <span class="who">
-              <span class="b">{who}</span>
-              <span class="a">{svc}</span>
-            </span>
-            <strong class="task">{task}</strong>
-          </div>
-        ))
+        ys.map((y, i) => {
+          const p = plate(y);
+          const [title, sub] = t.layers[i];
+          return (
+            <g class="plate" data-plate data-spread={spread[i]}>
+              <path class="ln face" d={p.top} pathLength="1" />
+              <path class="ln" d={p.side} pathLength="1" />
+              <path class="ln dash" d={p.inner} />
+              <path class="ln lead" d={p.lead} pathLength="1" />
+              <g class="lbl">
+                <text class="title" x={lx} y={p.ty}>
+                  <tspan class="num">0{i + 1}</tspan>
+                  <tspan dx="6">{title}</tspan>
+                </text>
+                <text class="sub" x={lx} y={p.ty + 16}>
+                  {sub}
+                </text>
+              </g>
+            </g>
+          );
+        })
       }
 
-      <div class="base">
-        <span class="logos">
-          <img class="b" src="/deeptek-logo.svg" alt="" width="132" height="32" loading="lazy" decoding="async" />
-          <img class="a" src="/deeptek-logo-light.svg" alt="" width="132" height="32" loading="lazy" decoding="async" />
-        </span>
-        <span class="msg">
-          <span class="b">{t.barBefore}</span>
-          <span class="a">{t.barAfter}</span>
-        </span>
-      </div>
-    </div>
+      <g class="auto" data-auto>
+        <path class="ln spine" d={spine} pathLength="1" />
+        <path class="ln lead acc" d={autoLead} pathLength="1" />
+        <g class="lbl">
+          <text class="title" x={lx} y={autoY}>
+            <tspan class="num acc">04</tspan>
+            <tspan dx="6">{t.auto[0]}</tspan>
+          </text>
+          <text class="sub" x={lx} y={autoY + 16}>{t.auto[1]}</text>
+        </g>
+        {markers.map(([x, y]) => <rect class="mk" x={x - 3.5} y={y - 3.5} width="7" height="7" />)}
+      </g>
+    </svg>
   </div>
+
+  <p class="cap" data-cap>{t.caption}</p>
 </figure>
 
 <script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  const desktop = window.matchMedia('(min-width: 64rem)');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-  const desktop = window.matchMedia('(min-width: 64rem)');
 
-  // The visual only shows on desktop widths, so set it up only there (and
-  // later, if a window is widened into desktop size).
-  const init = () =>
-    document.querySelectorAll<HTMLElement>('[data-fit]').forEach((fit) => {
-      const stage = fit.querySelector<HTMLElement>('[data-stage]')!;
-      const buttons = fit.querySelectorAll<HTMLButtonElement>('.switch button');
-      let touched = false;
+  const init = () => {
+    gsap.registerPlugin(ScrollTrigger);
+    document.querySelectorAll<HTMLElement>('[data-bp]').forEach((bp) => {
+      const draw = bp.querySelector<HTMLElement>('[data-draw]')!;
 
-      const set = (state: 'before' | 'after') => {
-        fit.classList.toggle('is-before', state === 'before');
-        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.state === state)));
-      };
-
-      buttons.forEach((b) =>
-        b.addEventListener('click', () => {
-          touched = true;
-          set(b.dataset.state as 'before' | 'after');
-        }),
-      );
-
-      // Play Before -> With DeepTek once, when the card is properly in view.
-      if (!reduce.matches && 'IntersectionObserver' in window) {
-        set('before');
-        const io = new IntersectionObserver(
-          (entries) => {
-            if (!entries.some((e) => e.isIntersecting)) return;
-            io.disconnect();
-            window.setTimeout(() => {
-              if (!touched) set('after');
-            }, 650);
-          },
-          { threshold: 0.55 },
-        );
-        io.observe(fit);
-      }
-
-      // The board tilts a little toward the mouse (desktop only).
-      if (!reduce.matches && finePointer.matches) {
+      // Crosshair with drawing coordinates under the mouse.
+      if (finePointer.matches) {
+        const cur = bp.querySelector<HTMLElement>('[data-cursor]')!;
+        const xy = bp.querySelector<HTMLElement>('[data-xy]')!;
         let frame = 0;
-        stage.addEventListener('pointermove', (e) => {
+        draw.addEventListener('pointermove', (e) => {
           if (frame) return;
           frame = requestAnimationFrame(() => {
             frame = 0;
-            const r = stage.getBoundingClientRect();
-            stage.style.setProperty('--mx', (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
-            stage.style.setProperty('--my', (((e.clientY - r.top) / r.height) * 2 - 1).toFixed(3));
+            const r = draw.getBoundingClientRect();
+            const x = e.clientX - r.left;
+            const y = e.clientY - r.top;
+            cur.style.transform = `translate(${x}px, ${y}px)`;
+            xy.textContent = `X:${Math.round((x / r.width) * 640)}  Y:${Math.round((y / r.height) * 380 + 20)}`;
+            bp.classList.add('is-pointing');
           });
         });
-        stage.addEventListener('pointerleave', () => {
-          stage.style.setProperty('--mx', '0');
-          stage.style.setProperty('--my', '0');
-        });
+        draw.addEventListener('pointerleave', () => bp.classList.remove('is-pointing'));
       }
+
+      if (reduce.matches) return; // finished drawing, no scroll animation
+
+      const plates = gsap.utils.toArray<SVGGElement>('[data-plate]', bp);
+      const auto = bp.querySelector<SVGGElement>('[data-auto]')!;
+      const pct = bp.querySelector<HTMLElement>('[data-pct]')!;
+      const scan = bp.querySelector<HTMLElement>('[data-scan]')!;
+      const cap = bp.querySelector<HTMLElement>('[data-cap]')!;
+      const lines = (el: Element) => el.querySelectorAll('[pathLength]');
+
+      bp.classList.add('is-live');
+      const tl = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: {
+          trigger: bp,
+          start: 'top 85%',
+          end: 'bottom 55%',
+          scrub: 0.5,
+          onUpdate: (self) => {
+            const p = self.progress;
+            pct.textContent = `${String(Math.round(p * 100)).padStart(3, '0')}%`;
+            scan.style.transform = `translateY(${(p * draw.offsetHeight).toFixed(1)}px)`;
+            bp.classList.toggle('is-done', p > 0.97);
+          },
+        },
+      });
+
+      // 1. Layers draw in, bottom first, still spread apart.
+      [...plates].reverse().forEach((g, i) => {
+        const spreadY = Number(g.dataset.spread);
+        gsap.set(g, { y: spreadY });
+        tl.fromTo(lines(g), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1, stagger: 0.15 }, i * 0.55);
+        tl.fromTo(g.querySelectorAll('.dash, .lbl'), { opacity: 0 }, { opacity: 1, duration: 0.5 }, i * 0.55 + 0.6);
+      });
+      // 2. They slide together into one block.
+      tl.to(plates, { y: 0, duration: 1, ease: 'power2.inOut' }, '+=0.15');
+      // 3. Automation ties them up, markers and caption land.
+      tl.fromTo(lines(auto), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.9 }, '+=0.05');
+      tl.fromTo(auto.querySelectorAll('.lbl, .mk'), { opacity: 0 }, { opacity: 1, duration: 0.4, stagger: 0.05 }, '-=0.4');
+      tl.fromTo(cap, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5 }, '-=0.2');
     });
+  };
 
   if (desktop.matches) init();
   else desktop.addEventListener('change', (e) => e.matches && init(), { once: true });
 </script>
 
 <style>
-  /* Desktop only (owner, 2026-12-12): phones and narrow screens keep the
-     plain statement, so nothing here loads or runs there. */
-  .fit {
+  /* Desktop only (owner, 2026-12-12): phones and narrow screens keep the plain
+     statement; nothing here shows or runs there. */
+  .bp {
     display: none;
   }
   @media (min-width: 64rem) {
-    .fit {
+    .bp {
+      position: relative;
+      display: grid;
+      gap: 0.75rem;
       margin: 0;
       width: 100%;
       max-width: 40rem;
       justify-self: end;
-      display: grid;
-      gap: clamp(1rem, 0.6rem + 1.2vw, 1.5rem);
+      padding: 1.25rem 1.5rem 1.5rem;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 100% 2.5rem,
+        linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 2.5rem 100%;
+      background-color: var(--paper);
+      background-blend-mode: normal;
     }
   }
+  /* Grid paper, kept very faint. */
+  .bp::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--paper) 72%, transparent);
+    pointer-events: none;
+  }
+  .bp > * {
+    position: relative;
+  }
 
-  .top {
+  /* + marks on the corners. */
+  .corner {
+    position: absolute !important;
+    width: 11px;
+    height: 11px;
+    z-index: 1;
+  }
+  .corner::before,
+  .corner::after {
+    content: '';
+    position: absolute;
+    background: var(--ink);
+  }
+  .corner::before {
+    left: 5px;
+    top: 0;
+    width: 1px;
+    height: 11px;
+  }
+  .corner::after {
+    top: 5px;
+    left: 0;
+    width: 11px;
+    height: 1px;
+  }
+  .tl {
+    top: -6px;
+    left: -6px;
+  }
+  .tr {
+    top: -6px;
+    right: -6px;
+  }
+  .bl {
+    bottom: -6px;
+    left: -6px;
+  }
+  .br {
+    bottom: -6px;
+    right: -6px;
+  }
+
+  .bar {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
     justify-content: space-between;
-    gap: 0.75rem 1rem;
-  }
-
-  /* Before / With DeepTek switch */
-  .switch {
-    display: inline-flex;
-    padding: 0.2rem;
-    border-radius: 999px;
-    border: 1px solid var(--line);
-    background: var(--paper-2);
-  }
-  .switch button {
-    font: inherit;
-    font-size: var(--fs-sm);
-    min-height: 2.25rem;
-    padding: 0.35rem 0.9rem;
-    border: 0;
-    border-radius: 999px;
-    background: transparent;
+    align-items: baseline;
+    font-size: var(--fs-xs);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
     color: var(--muted);
-    cursor: pointer;
-    transition:
-      background-color 0.25s var(--ease),
-      color 0.25s var(--ease);
   }
-  .switch button:hover {
+  .bar figcaption {
     color: var(--ink);
   }
-  .switch button[aria-pressed='true'] {
-    background: var(--ink);
-    color: var(--paper);
+  .pct {
+    color: var(--accent-strong);
+    font-variant-numeric: tabular-nums;
   }
 
-  /* ---------- 3D board: everything is placed in % so the traces line up ---------- */
-  .stage {
-    --dir: 1;
-    --mx: 0;
-    --my: 0;
+  .draw {
     position: relative;
-    aspect-ratio: 3 / 2;
-    min-height: 20rem;
-    perspective: 1100px;
-    perspective-origin: 50% 20%;
+    aspect-ratio: 640 / 380;
+    cursor: crosshair;
   }
-  :global([dir='rtl']) .stage {
-    --dir: -1;
-  }
-  .board {
-    position: absolute;
-    inset: 0;
-    transform-style: preserve-3d;
-    transform: rotateX(calc(16deg + var(--my) * -4deg)) rotateY(calc(var(--mx) * 7deg));
-    transform-origin: 50% 100%;
-    transition: transform 0.6s var(--ease);
-  }
-
-  .traces {
-    position: absolute;
-    inset: 0;
+  .draw svg {
+    /* Labels sit right of the drawing in both languages. */
+    direction: ltr;
+    display: block;
     width: 100%;
     height: 100%;
     overflow: visible;
   }
-  /* Columns mirror in Arabic, so the traces do too. */
-  :global([dir='rtl']) .traces {
-    transform: scaleX(-1);
-  }
-  .traces path {
+
+  .ln {
     fill: none;
-    stroke: var(--accent);
-    stroke-width: 2.5;
-    vector-effect: non-scaling-stroke;
+    stroke: var(--ink);
+    stroke-width: 1.15;
     stroke-linejoin: round;
     stroke-linecap: round;
-    /* Long dash + offset draws the line in. (Chrome measures dashes in screen
-       pixels with non-scaling strokes, so use a length longer than any trace.) */
-    stroke-dasharray: 2000;
+  }
+  [pathLength] {
+    stroke-dasharray: 1;
     stroke-dashoffset: 0;
-    transition:
-      stroke-dashoffset 0.8s var(--ease) 0.4s,
-      stroke-width 0.25s ease;
+  }
+  .face {
+    fill: color-mix(in srgb, var(--paper-2) 92%, transparent);
+  }
+  .dash {
+    stroke: var(--muted);
+    stroke-width: 0.9;
+    stroke-dasharray: 3 4;
+  }
+  .lead {
+    stroke: var(--muted);
+    stroke-width: 0.9;
+  }
+  .spine {
+    stroke: var(--accent);
+    stroke-width: 1.6;
+  }
+  .lead.acc {
+    stroke: var(--accent);
+  }
+  .mk {
+    fill: var(--accent);
   }
 
-  /* Raised cards: a solid lower edge plus a soft cast shadow give the depth. */
-  .tile {
-    --bx: 0%;
-    --by: 0%;
-    --bz: 0px;
-    --br: 0deg;
+  text {
+    fill: var(--ink);
+  }
+  .num {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    fill: var(--muted);
+  }
+  .num.acc {
+    fill: var(--accent-strong);
+  }
+  .title {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+  .sub {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    fill: var(--muted);
+  }
+
+  /* Orange scan line + progress, only while the scroll animation runs. */
+  .scan {
     position: absolute;
-    z-index: 1;
-    width: 31%;
-    height: 26%;
-    display: grid;
-    align-content: space-between;
-    gap: 0.3rem;
-    padding: 0.65rem 0.8rem 0.75rem;
-    border-radius: var(--radius);
-    background: var(--paper-2);
-    border: 1px solid var(--line);
-    color: var(--ink);
-    box-shadow:
-      0 1px 0 #fff inset,
-      0 5px 0 -1px #e4e1da,
-      0 6px 0 -1px #d6d2ca,
-      0 22px 28px -14px rgb(0 22 39 / 0.3);
-    transform: translateZ(0);
-    transition:
-      transform 0.8s var(--ease),
-      box-shadow 0.4s ease,
-      border-color 0.3s ease,
-      background-color 0.3s ease;
-  }
-  .c1 {
-    inset-inline-start: 0;
-  }
-  .c2 {
-    inset-inline-start: 34.5%;
-  }
-  .c3 {
-    inset-inline-start: 69%;
-  }
-  .t1,
-  .t2,
-  .t3 {
+    left: -1.5rem;
+    right: -1.5rem;
     top: 0;
+    height: 1px;
+    background: var(--accent);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 2;
   }
-  .t4,
-  .t5,
-  .t6 {
-    top: 31%;
+  .is-live .scan {
+    opacity: 0.85;
+    transition: opacity 0.3s ease;
+  }
+  .is-live.is-done .scan {
+    opacity: 0;
   }
 
-  .who,
-  .msg,
-  .logos {
-    display: grid;
-  }
-  .who > *,
-  .msg > *,
-  .logos > * {
-    grid-area: 1 / 1;
-    transition: opacity 0.35s ease;
-  }
-  .who {
-    font-size: var(--fs-xs);
-    font-weight: 500;
+  /* Mouse crosshair with coordinates. */
+  .cursor {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 3;
+    pointer-events: none;
+    opacity: 0;
+    font-size: 10px;
     color: var(--accent-strong);
+    transition: opacity 0.2s ease;
   }
-  .who > span {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-  }
-  .who > span::before {
-    content: '';
-    flex: none;
-    width: 0.45rem;
-    height: 0.45rem;
-    border-radius: 50%;
+  .cursor i {
+    position: absolute;
+    left: -4px;
+    top: -4px;
+    width: 8px;
+    height: 8px;
     background: var(--accent);
   }
-  .who .b {
-    color: var(--muted);
-  }
-  .who .b::before {
-    background: transparent;
-    border: 1.5px solid var(--muted);
-  }
-  .task {
-    font-size: clamp(0.82rem, 0.7rem + 0.4vw, 1.05rem);
-    font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: -0.015em;
-  }
-  .b {
-    opacity: 0;
-  }
-
-  /* Hover (desktop): the card lifts toward you and its column's trace lights up. */
-  @media (hover: hover) and (pointer: fine) {
-    .fit:not(.is-before) .tile:hover {
-      transform: translateZ(22px);
-      border-color: var(--accent);
-      transition-delay: 0s;
-      box-shadow:
-        0 1px 0 #fff inset,
-        0 5px 0 -1px #e4e1da,
-        0 6px 0 -1px #d6d2ca,
-        0 34px 34px -16px rgb(0 22 39 / 0.38);
-    }
-    .fit:not(.is-before) .board:has(.c1:hover) path.c1,
-    .fit:not(.is-before) .board:has(.c2:hover) path.c2,
-    .fit:not(.is-before) .board:has(.c3:hover) path.c3 {
-      stroke-width: 4.5;
-    }
-  }
-
-  /* The DeepTek base everything connects to. */
-  .base {
+  .cursor b {
     position: absolute;
-    inset-inline: 0;
-    bottom: 0;
-    height: 22%;
-    display: flex;
-    align-items: center;
-    gap: clamp(0.75rem, 2vw, 1.25rem);
-    padding-inline: clamp(0.9rem, 2vw, 1.25rem);
-    border-radius: var(--radius);
-    border: 1px solid var(--night);
-    background: var(--night);
-    color: var(--paper);
-    box-shadow:
-      0 7px 0 -1px #0b2236,
-      0 26px 30px -14px rgb(0 22 39 / 0.45);
-    transition:
-      background-color 0.4s ease 0.55s,
-      border-color 0.4s ease 0.55s,
-      box-shadow 0.4s ease 0.55s,
-      color 0.4s ease 0.55s;
+    left: 10px;
+    top: 8px;
+    font-weight: 400;
+    white-space: nowrap;
   }
-  .logos img {
-    width: clamp(5.5rem, 4.5rem + 2.5vw, 8.25rem);
-    height: auto;
-  }
-  .logos {
-    flex: none;
-  }
-  .msg {
-    font-size: clamp(0.8rem, 0.72rem + 0.3vw, 0.95rem);
-    line-height: 1.3;
-  }
-
-  /* ---------- Before: cards float scattered at different heights ---------- */
-  .is-before .traces path {
-    stroke-dashoffset: 2000;
-    transition-delay: 0s;
-  }
-  /* Offsets mirror in Arabic so cards stay inside the board. */
-  .is-before .tile {
-    transform: translate(calc(var(--bx) * var(--dir)), var(--by)) translateZ(var(--bz))
-      rotate(calc(var(--br) * var(--dir)));
-    border-style: dashed;
-    border-color: #c9c5bd;
-    box-shadow:
-      0 1px 0 #fff inset,
-      0 30px 30px -16px rgb(0 22 39 / 0.22);
-  }
-  .is-before .t1 {
-    --bx: 6%;
-    --by: 31%;
-    --bz: 40px;
-    --br: -6deg;
-  }
-  .is-before .t2 {
-    --bx: 11%;
-    --by: 0%;
-    --bz: 70px;
-    --br: 4deg;
-  }
-  .is-before .t3 {
-    --bx: -3%;
-    --by: 100%;
-    --bz: 25px;
-    --br: -5deg;
-  }
-  .is-before .t4 {
-    --bx: 19%;
-    --by: 65%;
-    --bz: 55px;
-    --br: 5deg;
-  }
-  .is-before .t5 {
-    --bx: 4%;
-    --by: 12%;
-    --bz: 90px;
-    --br: -9deg;
-  }
-  .is-before .t6 {
-    --bx: -16%;
-    --by: 92%;
-    --bz: 35px;
-    --br: 7deg;
-  }
-  .is-before :is(.who, .msg, .logos) .a {
-    opacity: 0;
-  }
-  .is-before :is(.who, .msg, .logos) .b {
+  .is-pointing .cursor {
     opacity: 1;
   }
-  .is-before .base {
-    background: transparent;
-    border: 1px dashed #c9c5bd;
-    color: var(--muted);
-    box-shadow: none;
-    transition-delay: 0s;
+
+  .cap {
+    margin: 0;
+    font-size: clamp(1.25rem, 0.9rem + 0.8vw, 1.75rem);
+    font-weight: 650;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    text-transform: uppercase;
   }
-  .is-before .logos .b {
-    opacity: 0.4;
+  :global(:lang(ar)) .title,
+  :global(:lang(ar)) .cap {
+    text-transform: none;
   }
 
-  /* Stagger the drop so it reads as pieces falling into place. */
-  .t2 {
-    transition-delay: 0.05s, 0s, 0s, 0s;
-  }
-  .t3 {
-    transition-delay: 0.1s, 0s, 0s, 0s;
-  }
-  .t4 {
-    transition-delay: 0.15s, 0s, 0s, 0s;
-  }
-  .t5 {
-    transition-delay: 0.2s, 0s, 0s, 0s;
-  }
-  .t6 {
-    transition-delay: 0.25s, 0s, 0s, 0s;
+  @media (prefers-reduced-motion: reduce) {
+    .cursor {
+      transition: none;
+    }
   }
 </style>
