@@ -256,20 +256,27 @@ const markers = [
       max-width: 40rem;
       justify-self: end;
       padding: 1.25rem 1.5rem 1.5rem;
-      border: 1px solid var(--line);
-      background:
-        linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 100% 2.5rem,
-        linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 2.5rem 100%;
       background-color: var(--paper);
-      background-blend-mode: normal;
     }
   }
-  /* Grid paper, kept very faint. */
+  /* Grid paper, kept very faint, with no outer border: the grid fades out
+     towards every edge so only the + corner marks frame the drawing. */
   .bp::before {
     content: '';
     position: absolute;
     inset: 0;
-    background: color-mix(in srgb, var(--paper) 72%, transparent);
+    --g: color-mix(in srgb, var(--line) 28%, transparent);
+    background:
+      linear-gradient(var(--g) 1px, transparent 1px) 0 0 / 100% 2.5rem,
+      linear-gradient(90deg, var(--g) 1px, transparent 1px) 0 0 / 2.5rem 100%;
+    -webkit-mask:
+      linear-gradient(90deg, transparent, #000 3rem, #000 calc(100% - 3rem), transparent),
+      linear-gradient(transparent, #000 3rem, #000 calc(100% - 3rem), transparent);
+    -webkit-mask-composite: source-in;
+    mask:
+      linear-gradient(90deg, transparent, #000 3rem, #000 calc(100% - 3rem), transparent),
+      linear-gradient(transparent, #000 3rem, #000 calc(100% - 3rem), transparent);
+    mask-composite: intersect;
     pointer-events: none;
   }
   .bp > * {
