@@ -256,11 +256,12 @@ const markers = [
       max-width: 40rem;
       justify-self: end;
       padding: 1.25rem 1.5rem 1.5rem;
+      border: 1px solid color-mix(in srgb, var(--line) 28%, transparent);
       background-color: var(--paper);
     }
   }
-  /* Grid paper, kept very faint, with no outer border: the grid fades out
-     towards every edge so only the + corner marks frame the drawing. */
+  /* Grid paper, kept very faint. The outer border uses the same faint
+     colour as the grid lines (owner, 2026-12-13). */
   .bp::before {
     content: '';
     position: absolute;
@@ -269,14 +270,6 @@ const markers = [
     background:
       linear-gradient(var(--g) 1px, transparent 1px) 0 0 / 100% 2.5rem,
       linear-gradient(90deg, var(--g) 1px, transparent 1px) 0 0 / 2.5rem 100%;
-    -webkit-mask:
-      linear-gradient(90deg, transparent, #000 3rem, #000 calc(100% - 3rem), transparent),
-      linear-gradient(transparent, #000 3rem, #000 calc(100% - 3rem), transparent);
-    -webkit-mask-composite: source-in;
-    mask:
-      linear-gradient(90deg, transparent, #000 3rem, #000 calc(100% - 3rem), transparent),
-      linear-gradient(transparent, #000 3rem, #000 calc(100% - 3rem), transparent);
-    mask-composite: intersect;
     pointer-events: none;
   }
   .bp > * {
