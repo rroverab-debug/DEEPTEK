@@ -1,11 +1,13 @@
 ---
 // Minimal line drawing for the right side of a page hero, desktop only.
 // It draws itself step by step once on load (CSS only, no script), then
-// three or four short step tags appear in order. Hidden below 64rem, so
+// the three step tags below it light up in turn, in a slow loop. The tags
+// sit in fixed columns, one per step, so long labels wrap inside their own
+// column at any desktop width instead of spilling out. Hidden below 64rem, so
 // phones and Chrome "desktop site" mode (980px) keep the plain hero.
 // Decorative: aria-hidden, no headings or copy that search engines need.
 // Reduced motion: the finished drawing shows with no animation.
-type Kind = 'ai' | 'marketing' | 'creative' | 'it' | 'solutions' | 'contact';
+type Kind = 'ai' | 'marketing' | 'creative' | 'it' | 'contact';
 interface Props {
   kind: Kind;
   steps: readonly string[];
@@ -13,7 +15,7 @@ interface Props {
 const { kind, steps } = Astro.props;
 ---
 
-<div class:list={['art', `art-${kind}`]} aria-hidden="true">
+<div class:list={['art', `art-${kind}`]} aria-hidden="true" data-wa-avoid>
   <div class="sheet">
     <svg viewBox="0 0 480 360" fill="none" stroke-linecap="round" stroke-linejoin="round">
       <!-- Shared frame: faint guides, corner marks and the orange guide line -->
@@ -30,14 +32,15 @@ const { kind, steps } = Astro.props;
         kind === 'ai' && (
           <g class="ink">
             <path class="d" style="--i:1" pathLength="1" d="M48 140H138Q146 140 146 148V202Q146 210 138 210H48Q40 210 40 202V148Q40 140 48 140Z" />
-            <path class="d soft" style="--i:2" pathLength="1" d="M58 160H124M58 175H112M58 190H100" />
+            <path class="d soft beat b0" style="--i:2" pathLength="1" d="M58 160H124M58 175H112M58 190H100" />
             <path class="d" style="--i:3" pathLength="1" d="M240 128L281 151.5V198.5L240 222L199 198.5V151.5Z" />
-            <path class="d soft" style="--i:4" pathLength="1" d="M240 150V200M218 162.5L262 187.5M262 162.5L218 187.5" />
+            <path class="d soft beat b1" style="--i:4" pathLength="1" d="M240 150V200M218 162.5L262 187.5M262 162.5L218 187.5" />
             <path class="d" style="--i:5" pathLength="1" d="M342 140H432Q440 140 440 148V202Q440 210 432 210H342Q334 210 334 202V148Q334 140 342 140Z" />
-            <path class="d soft" style="--i:6" pathLength="1" d="M360 186A10 10 0 1 1 380 186M394 186A10 10 0 1 1 414 186M370 166A6 6 0 1 1 370.01 166M404 166A6 6 0 1 1 404.01 166" />
+            <path class="d soft beat b2" style="--i:6" pathLength="1" d="M360 186A10 10 0 1 1 380 186M394 186A10 10 0 1 1 414 186M370 166A6 6 0 1 1 370.01 166M404 166A6 6 0 1 1 404.01 166" />
             <path class="d dash" style="--i:4" pathLength="1" d="M146 175H199M281 175H334" />
-            <circle class="p accent-fill" style="--i:6" cx="240" cy="175" r="5" />
-            <circle class="p accent-fill travel" style="--i:7" cx="146" cy="175" r="4" />
+            <circle class="p accent-fill beat b1" style="--i:6" cx="240" cy="175" r="5" />
+            <circle class="p accent-fill hop beat b0" style="--i:7;--dx:53px" cx="146" cy="175" r="4" />
+            <circle class="p accent-fill hop beat b1" style="--i:7;--dx:53px" cx="281" cy="175" r="4" />
           </g>
         )
       }
@@ -47,11 +50,11 @@ const { kind, steps } = Astro.props;
           <g class="ink">
             <path class="d" style="--i:1" pathLength="1" d="M70 50V290H430" />
             <path class="d soft" style="--i:2" pathLength="1" d="M70 230H430M70 170H430M70 110H430" />
-            <path class="d" style="--i:3" pathLength="1" d="M110 290V220H170V290" />
-            <path class="d" style="--i:4" pathLength="1" d="M220 290V160H280V290" />
-            <path class="d" style="--i:5" pathLength="1" d="M330 290V90H390V290" />
-            <path class="d accent" style="--i:6" pathLength="1" d="M140 205L250 145L360 72" />
-            <circle class="p accent-fill" style="--i:7" cx="360" cy="72" r="6" />
+            <path class="d beat b0" style="--i:3" pathLength="1" d="M110 290V220H170V290" />
+            <path class="d beat b1" style="--i:4" pathLength="1" d="M220 290V160H280V290" />
+            <path class="d beat b2" style="--i:5" pathLength="1" d="M330 290V90H390V290" />
+            <path class="d accent beat b2" style="--i:6" pathLength="1" d="M140 205L250 145L360 72" />
+            <circle class="p accent-fill beat b2" style="--i:7" cx="360" cy="72" r="6" />
           </g>
         )
       }
@@ -60,11 +63,11 @@ const { kind, steps } = Astro.props;
         kind === 'creative' && (
           <g class="ink">
             <path class="d" style="--i:1" pathLength="1" d="M110 50H370V300H110Z" />
-            <path class="d soft" style="--i:2" pathLength="1" d="M96 50H80M110 36V20M384 50H400M370 36V20M96 300H80M110 314V330M384 300H400M370 314V330" />
-            <path class="d soft" style="--i:3" pathLength="1" d="M110 50L370 300M370 50L110 300" />
-            <path class="d" style="--i:4" pathLength="1" d="M240 95A80 80 0 1 1 239.99 95" />
-            <path class="d" style="--i:5" pathLength="1" d="M190 225H290M240 175V275" />
-            <circle class="p accent-fill" style="--i:6" cx="240" cy="175" r="6" />
+            <path class="d soft beat b0" style="--i:2" pathLength="1" d="M96 50H80M110 36V20M384 50H400M370 36V20M96 300H80M110 314V330M384 300H400M370 314V330" />
+            <path class="d soft beat b1" style="--i:3" pathLength="1" d="M110 50L370 300M370 50L110 300" />
+            <path class="d beat b1" style="--i:4" pathLength="1" d="M240 95A80 80 0 1 1 239.99 95" />
+            <path class="d beat b2" style="--i:5" pathLength="1" d="M190 225H290M240 175V275" />
+            <circle class="p accent-fill beat b2" style="--i:6" cx="240" cy="175" r="6" />
           </g>
         )
       }
@@ -75,51 +78,44 @@ const { kind, steps } = Astro.props;
             <path class="d" style="--i:1" pathLength="1" d="M70 40H410Q420 40 420 50V300Q420 310 410 310H70Q60 310 60 300V50Q60 40 70 40Z" />
             <path class="d soft" style="--i:2" pathLength="1" d="M60 70H420" />
             <path class="d soft" style="--i:2" pathLength="1" d="M80 55H81M93 55H94M106 55H107" />
-            <path class="d soft" style="--i:3" pathLength="1" d="M82 88H398V106H82Z" />
-            <path class="d" style="--i:4" pathLength="1" d="M82 122H262V196H82Z" />
+            <path class="d soft beat b0" style="--i:3" pathLength="1" d="M82 88H398V106H82Z" />
+            <path class="d beat b1" style="--i:4" pathLength="1" d="M82 122H262V196H82Z" />
             <path class="d soft" style="--i:4" pathLength="1" d="M278 122H398V196H278ZM278 122L398 196M398 122L278 196" />
-            <path class="d" style="--i:5" pathLength="1" d="M82 214H180V290H82ZM191 214H289V290H191ZM300 214H398V290H300Z" />
-            <rect class="p accent-fill" style="--i:6" x="98" y="170" width="54" height="12" rx="6" />
+            <path class="d beat b1" style="--i:5" pathLength="1" d="M82 214H180V290H82ZM191 214H289V290H191ZM300 214H398V290H300Z" />
+            <rect class="p accent-fill beat b2" style="--i:6" x="98" y="170" width="54" height="12" rx="6" />
           </g>
         )
       }
 
-      {
-        kind === 'solutions' && (
-          <g class="ink">
-            <path class="d m m1" style="--i:1" pathLength="1" d="M130 70H220V160H130Z" />
-            <path class="d m m2" style="--i:2" pathLength="1" d="M260 70H350V160H260Z" />
-            <path class="d m m3" style="--i:3" pathLength="1" d="M130 200H220V290H130Z" />
-            <path class="d m m4" style="--i:4" pathLength="1" d="M260 200H350V290H260Z" />
-            <path class="d accent join" style="--i:7" pathLength="1" d="M150 90H330V270H150Z" />
-            <circle class="p accent-fill" style="--i:8" cx="240" cy="180" r="6" />
-          </g>
-        )
-      }
 
       {
         kind === 'contact' && (
           <g class="ink">
-            <path class="d" style="--i:1" pathLength="1" d="M44 140H144V210H44ZM44 140L94 180L144 140" />
-            <path class="d" style="--i:3" pathLength="1" d="M228 118H252Q262 118 262 128V222Q262 232 252 232H228Q218 232 218 222V128Q218 118 228 118Z" />
-            <path class="d soft" style="--i:3" pathLength="1" d="M234 220H246" />
-            <path class="d" style="--i:5" pathLength="1" d="M338 118H412V232H338Z" />
-            <path class="d soft" style="--i:5" pathLength="1" d="M352 140H398M352 156H398M352 172H384" />
-            <path class="d accent" style="--i:7" pathLength="1" d="M356 202L366 212L388 190" />
-            <path class="d dash" style="--i:2" pathLength="1" d="M144 175H218" />
-            <path class="d dash" style="--i:4" pathLength="1" d="M262 175H338" />
-            <circle class="p accent-fill" style="--i:2" cx="181" cy="175" r="4" />
-            <circle class="p accent-fill" style="--i:4" cx="300" cy="175" r="4" />
+            <path class="d" style="--i:1" pathLength="1" d="M28 128H148V212H28ZM28 128L88 174L148 128" />
+            <circle class="p accent-fill beat b0" style="--i:2" cx="148" cy="128" r="6" />
+            <path class="d" style="--i:3" pathLength="1" d="M218 98H262Q274 98 274 110V230Q274 242 262 242H218Q206 242 206 230V110Q206 98 218 98Z" />
+            <path class="d soft" style="--i:3" pathLength="1" d="M232 112H248M234 228H246" />
+            <path class="d soft" style="--i:4" pathLength="1" d="M222 132H258V154H222Z" />
+            <path class="d soft" style="--i:4" pathLength="1" d="M222 168H252M222 180H244" />
+            <path class="d accent ring beat b1" style="--i:4" pathLength="1" d="M224 84Q240 74 256 84M214 72Q240 54 266 72" />
+            <path class="d" style="--i:5" pathLength="1" d="M332 96H452V248H332Z" />
+            <path class="d soft lines beat b2" style="--i:6" pathLength="1" d="M348 122H436M348 140H436M348 158H412" />
+            <path class="d accent check beat b2" style="--i:7" pathLength="1" d="M366 206L380 220L408 192" />
+            <path class="d dash" style="--i:2" pathLength="1" d="M148 170H206" />
+            <path class="d dash" style="--i:4" pathLength="1" d="M274 170H332" />
+            <circle class="p accent-fill hop beat b0" style="--i:2;--dx:54px" cx="150" cy="170" r="4" />
+            <circle class="p accent-fill hop beat b1" style="--i:4;--dx:54px" cx="276" cy="170" r="4" />
           </g>
         )
       }
     </svg>
   </div>
-  <ol class="tags" role="list">
+  <ol class="tags" role="list" style={`--n:${steps.length}`}>
     {
       steps.map((s, i) => (
         <li style={`--t:${i}`}>
-          <span class="n">{String(i + 1).padStart(2, '0')}</span> {s}
+          <span class="n">{String(i + 1).padStart(2, '0')}</span>
+          <span class="label">{s}</span>
         </li>
       ))
     }
@@ -197,42 +193,44 @@ const { kind, steps } = Astro.props;
     stroke-dasharray: none;
   }
 
-  /* Solutions: four separate blocks close up into one team */
-  .m {
-    transform-box: fill-box;
-    transform-origin: center;
-  }
-  .m1 {
-    --to: 20px 20px;
-  }
-  .m2 {
-    --to: -20px 20px;
-  }
-  .m3 {
-    --to: 20px -20px;
-  }
-  .m4 {
-    --to: -20px -20px;
-  }
-  .m {
-    translate: var(--to);
-  }
-  .join {
-    opacity: 0;
-  }
 
+  /* One fixed column per step: labels wrap inside their own column, so the
+     row never spills past the drawing or under the WhatsApp button. */
   .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+    column-gap: clamp(0.75rem, 1.2vw, 1.25rem);
     font-family: var(--font-mono);
     font-size: var(--fs-xs);
+    line-height: 1.4;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: var(--muted);
   }
   :global([dir='rtl']) .tags {
     letter-spacing: 0;
+  }
+  .tags li {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 0.35rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line);
+    overflow-wrap: anywhere;
+  }
+  .tags li::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    inset-inline: 0;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  :global([dir='rtl']) .tags li::before {
+    transform-origin: right;
   }
   .tags .n {
     color: var(--accent-strong);
@@ -256,38 +254,62 @@ const { kind, steps } = Astro.props;
       animation: pop 0.45s var(--ease) forwards;
       animation-delay: calc(var(--i) * 0.14s + 0.45s);
     }
-    .travel {
-      animation:
-        pop 0.3s var(--ease) forwards,
-        travel 0.9s var(--ease) forwards;
-      animation-delay: 1.3s, 1.4s;
-    }
-    .m1,
-    .m2,
-    .m3,
-    .m4 {
-      animation:
-        draw 0.8s var(--ease) forwards,
-        close 0.7s var(--ease) forwards;
-      animation-delay: calc(var(--i) * 0.14s + 0.3s), 1.2s;
-      animation-fill-mode: forwards, both;
-    }
-    .join {
-      animation:
-        fade 0.4s var(--ease) forwards,
-        draw 0.8s var(--ease) forwards;
-      animation-delay: 1.75s, 1.75s;
-    }
     .tags li {
       opacity: 0;
       transform: translateY(0.4rem);
       animation: rise 0.5s var(--ease) forwards;
       animation-delay: calc(var(--t) * 0.25s + 0.7s);
     }
+
+    /* After the drawing: a slow loop, one step at a time (2s each). */
+    .tags li::before {
+      animation: step-bar calc(var(--n, 3) * 2s) ease-out infinite;
+      animation-delay: calc(var(--t) * 2s + 2.2s);
+    }
+    .tags li .label {
+      animation: step-text calc(var(--n, 3) * 2s) ease infinite;
+      animation-delay: calc(var(--t) * 2s + 2.2s);
+    }
+    /* Each drawing acts out its three steps in the same loop as the tags:
+       a part is redrawn, a dot pings or a dot travels to the next part. */
+    .beat {
+      --b: 0;
+      --loop: calc(var(--b) * 2s + 2.2s);
+    }
+    .b1 {
+      --b: 1;
+    }
+    .b2 {
+      --b: 2;
+    }
+    .d.beat {
+      animation:
+        draw 0.8s var(--ease) forwards,
+        rewrite 6s var(--ease) infinite;
+      animation-delay: calc(var(--i) * 0.14s + 0.3s), var(--loop);
+    }
+    .p.beat {
+      animation:
+        pop 0.45s var(--ease) forwards,
+        ping 6s ease-in-out infinite;
+      animation-delay: calc(var(--i) * 0.14s + 0.45s), var(--loop);
+    }
+    .p.hop {
+      animation:
+        pop 0.3s var(--ease) forwards,
+        hop 6s var(--ease) infinite;
+      animation-delay: calc(var(--i) * 0.14s + 0.45s), var(--loop);
+    }
+    .d.ring {
+      animation:
+        draw 0.8s var(--ease) forwards,
+        ring 6s ease-in-out infinite;
+      animation-delay: calc(var(--i) * 0.14s + 0.3s), var(--loop);
+    }
   }
   @media (min-width: 64rem) and (prefers-reduced-motion: reduce) {
-    .join {
-      opacity: 1;
+    .tags li:first-child::before {
+      transform: none;
     }
   }
 
@@ -311,20 +333,87 @@ const { kind, steps } = Astro.props;
       transform: scale(1);
     }
   }
-  @keyframes travel {
-    from {
-      translate: 0 0;
+  @keyframes step-bar {
+    0% {
+      transform: scaleX(0);
+      opacity: 1;
     }
-    to {
-      translate: 188px 0;
+    18%,
+    30% {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+    34%,
+    100% {
+      transform: scaleX(1);
+      opacity: 0;
     }
   }
-  @keyframes close {
-    from {
-      translate: 0 0;
+  @keyframes step-text {
+    0%,
+    34%,
+    100% {
+      color: inherit;
     }
-    to {
-      translate: var(--to);
+    4%,
+    30% {
+      color: var(--ink);
+    }
+  }
+  @keyframes ping {
+    0%,
+    30%,
+    100% {
+      transform: scale(1);
+    }
+    8% {
+      transform: scale(1.6);
+    }
+    16% {
+      transform: scale(1);
+    }
+  }
+  @keyframes hop {
+    0% {
+      translate: 0 0;
+      opacity: 0;
+    }
+    4% {
+      opacity: 1;
+    }
+    24% {
+      translate: var(--dx, 54px) 0;
+      opacity: 1;
+    }
+    30%,
+    100% {
+      translate: var(--dx, 54px) 0;
+      opacity: 0;
+    }
+  }
+  @keyframes ring {
+    0%,
+    30%,
+    100% {
+      opacity: 0.25;
+    }
+    5%,
+    10%,
+    20% {
+      opacity: 1;
+    }
+    7.5%,
+    15% {
+      opacity: 0.4;
+    }
+  }
+  @keyframes rewrite {
+    0% {
+      stroke-dashoffset: 1;
+    }
+    20%,
+    100% {
+      stroke-dashoffset: 0;
     }
   }
   @keyframes rise {

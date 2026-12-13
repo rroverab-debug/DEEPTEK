@@ -1,0 +1,247 @@
+---
+// Solutions hero card, desktop only (>= 64rem), in the same style as the
+// dark live-feed card on the Home hero. The four disciplines join one
+// orange line ("one accountable team"), then a soft highlight moves down the
+// rows in a loop. CSS only, no script; hidden on phones and in Chrome
+// "desktop site" mode (980px). Decorative copy only: aria-hidden, the real
+// headings and links live in the page.
+// Reduced motion: the finished card shows with no animation.
+import { content, langOf } from '../i18n';
+
+const lang = langOf(Astro.url);
+const { pillars } = content(lang);
+const t = {
+  en: { bar: 'One accountable team', brand: 'DeepTek', tags: ['AI', 'MKT', 'CRE', 'IT'], foot: 'Point of contact for all four' },
+  ar: { bar: 'فريق واحد مسؤول', brand: 'DeepTek', tags: ['AI', 'MKT', 'CRE', 'IT'], foot: 'جهة تواصل واحدة للتخصصات الأربعة' },
+}[lang];
+---
+
+<div class="art panel" aria-hidden="true" data-wa-avoid>
+  <div class="win theme-night">
+    <div class="bar">
+      <span>{t.bar}</span>
+      <span class="mono">{t.brand}</span>
+    </div>
+    <ol role="list" class="rows">
+      {
+        pillars.map((p, i) => (
+          <li style={`--i:${i}`}>
+            <span class="node" />
+            <span class="k mono">{t.tags[i]}</span>
+            <span class="txt">
+              <b>{p.title}</b>
+              <span class="sub">{p.outcomes[0]}</span>
+            </span>
+            <span class="n mono">{p.index}</span>
+          </li>
+        ))
+      }
+    </ol>
+    <div class="foot">
+      <span class="mono">{t.foot}</span>
+      <b>1</b>
+    </div>
+  </div>
+</div>
+
+<style>
+  .art {
+    display: none;
+  }
+  @media (min-width: 64rem) {
+    .art {
+      display: block;
+      width: 100%;
+      max-width: 30rem;
+      justify-self: end;
+    }
+  }
+  .win {
+    position: relative;
+    display: grid;
+    padding: clamp(1rem, 1.6vw, 1.4rem);
+    border: 1px solid var(--night-line);
+    border-radius: var(--radius);
+    font-size: var(--fs-sm);
+    box-shadow: 0 1.5rem 3rem -1.5rem color-mix(in srgb, var(--night) 55%, transparent);
+  }
+  .bar,
+  .foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+  }
+  .bar {
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--night-line);
+    font-weight: 500;
+  }
+  .bar .mono,
+  .foot .mono,
+  .sub,
+  .n {
+    color: var(--night-muted);
+  }
+  .rows {
+    position: relative;
+  }
+  /* The orange line that joins the four disciplines into one team. */
+  .rows::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0.3rem;
+    top: 1.6rem;
+    bottom: 1.6rem;
+    width: 1px;
+    background: var(--accent);
+    transform-origin: top;
+  }
+  .rows li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 0.6rem 2.6rem minmax(0, 1fr) auto;
+    gap: 0.75rem;
+    align-items: center;
+    padding-block: 0.8rem;
+    border-bottom: 1px solid var(--night-line);
+  }
+  .rows li::after {
+    /* Soft highlight that walks down the rows in a loop. */
+    content: '';
+    position: absolute;
+    inset: 0.25rem -0.6rem;
+    z-index: -1;
+    border-radius: 0.6rem;
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    opacity: 0;
+  }
+  .node {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    border: 1px solid var(--accent);
+    background: var(--night);
+  }
+  .k {
+    justify-self: start;
+    padding: 0.1rem 0.4rem;
+    color: var(--accent);
+    border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    border-radius: 0.25rem;
+    font-size: 0.65rem;
+  }
+  .txt {
+    display: grid;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+  .txt b {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+  .sub {
+    font-size: var(--fs-xs);
+    line-height: 1.35;
+  }
+  .n {
+    font-size: var(--fs-xs);
+  }
+  .foot {
+    padding-top: 0.85rem;
+  }
+  .foot b {
+    color: var(--accent);
+    font-size: 2rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+  .win {
+    isolation: isolate;
+  }
+
+  @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+    .win {
+      opacity: 0;
+      transform: translateY(1rem);
+      animation: rise 0.7s var(--ease) 0.2s forwards;
+    }
+    .rows li {
+      opacity: 0;
+      transform: translateX(-0.75rem);
+      animation: slide 0.55s var(--ease) forwards;
+      animation-delay: calc(var(--i) * 0.15s + 0.55s);
+    }
+    :global([dir='rtl']) .rows li {
+      transform: translateX(0.75rem);
+    }
+    .rows::before {
+      transform: scaleY(0);
+      animation: grow 0.9s var(--ease) 1.25s forwards;
+    }
+    .node {
+      animation: fill 0.3s var(--ease) forwards;
+      animation-delay: calc(var(--i) * 0.2s + 1.3s);
+    }
+    .rows li::after {
+      animation: glow 8s ease-in-out infinite;
+      animation-delay: calc(var(--i) * 2s + 2.6s);
+    }
+    .foot b {
+      display: inline-block;
+      opacity: 0;
+      transform: scale(0.5);
+      animation: pop 0.5s var(--ease) 2.2s forwards;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .node {
+      background: var(--accent);
+    }
+  }
+
+  @keyframes rise {
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes slide {
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes grow {
+    to {
+      transform: scaleY(1);
+    }
+  }
+  @keyframes fill {
+    to {
+      background: var(--accent);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent);
+    }
+  }
+  @keyframes pop {
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes glow {
+    0%,
+    100% {
+      opacity: 0;
+    }
+    6%,
+    20% {
+      opacity: 1;
+    }
+    26% {
+      opacity: 0;
+    }
+  }
+</style>
