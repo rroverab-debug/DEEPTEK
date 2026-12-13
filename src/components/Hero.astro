@@ -7,13 +7,13 @@ const { pillars } = content(lang);
 const l = (href: string) => localize(href, lang);
 const t = {
   en: {
-    feedLabel: 'Example of what a client’s business gets from DeepTek each day: enquiries routed and answered, backups verified, emails and reports sent, invoices filed',
+    feedLabel: 'Example of what a client’s business gets from DeepTek each day: enquiries routed and answered, backups verified, emails and reports sent, invoices filed, ad spend tracked and leads followed up to a sale',
     eyebrow: 'AI automation · Digital marketing · Creative media · IT · UAE & GCC',
     title: 'Technology that moves your business forward.',
     lead: 'DeepTek is an AI automation and digital marketing company for businesses across the UAE and GCC. We automate the work that slows your team down, grow your brand online and keep your IT reliable, all under one accountable team.',
     primary: 'Book a free consultation',
     secondary: 'Explore solutions',
-    feed: ['Your business today', 'Built by DeepTek'],
+    feed: ['Your business today', 'Example by DeepTek'],
     // Illustrative updates. The card shows one batch per loop, in turn.
     batches: [
       {
@@ -24,6 +24,15 @@ const t = {
           ['AI', 'Invoice #2041 read and filed', '09:41'],
         ],
         total: ['Hours your team saved this week', 18],
+      },
+      {
+        rows: [
+          ['MKT', 'Ad spend today: AED 420 of 500', '10:05'],
+          ['MKT', '23 new leads from Google Ads', '10:40'],
+          ['MKT', '9 leads qualified, calls booked', '13:15'],
+          ['MKT', '3 leads closed as new clients', '16:20'],
+        ],
+        total: ['Leads closed this month', 14],
       },
       {
         rows: [
@@ -46,13 +55,13 @@ const t = {
     ],
   },
   ar: {
-    feedLabel: 'مثال على ما تحصل عليه أعمال العميل من DeepTek كل يوم: توجيه الاستفسارات والرد عليها، والتحقق من النسخ الاحتياطي، وإرسال الرسائل والتقارير، وحفظ الفواتير',
+    feedLabel: 'مثال على ما تحصل عليه أعمال العميل من DeepTek كل يوم: توجيه الاستفسارات والرد عليها، والتحقق من النسخ الاحتياطي، وإرسال الرسائل والتقارير، وحفظ الفواتير، ومتابعة إنفاق الإعلانات والعملاء المحتملين حتى البيع',
     eyebrow: 'الأتمتة بالذكاء الاصطناعي · التسويق الرقمي · الإعلام الإبداعي · تقنية المعلومات · الإمارات والخليج',
     title: 'تقنية تدفع أعمالك إلى الأمام.',
     lead: 'DeepTek شركة للأتمتة بالذكاء الاصطناعي والتسويق الرقمي للشركات في الإمارات ودول الخليج. نؤتمت الأعمال التي تبطئ فريقك، وننمّي علامتك التجارية على الإنترنت، ونحافظ على تقنية معلومات موثوقة، كل ذلك مع فريق واحد مسؤول.',
     primary: 'احجز استشارة مجانية',
     secondary: 'استكشف الحلول',
-    feed: ['أعمالك اليوم', 'من تنفيذ DeepTek'],
+    feed: ['أعمالك اليوم', 'مثال من DeepTek'],
     batches: [
       {
         rows: [
@@ -62,6 +71,15 @@ const t = {
           ['AI', 'قُرئت الفاتورة رقم 2041 وحُفظت', '09:41'],
         ],
         total: ['ساعات وفّرها فريقك هذا الأسبوع', 18],
+      },
+      {
+        rows: [
+          ['MKT', 'إنفاق الإعلانات: 420 من 500 درهم', '10:05'],
+          ['MKT', '23 عميلاً محتملاً من إعلانات Google', '10:40'],
+          ['MKT', 'تأهيل 9 عملاء وحجز مكالمات معهم', '13:15'],
+          ['MKT', 'تحويل 3 عملاء محتملين إلى عملاء جدد', '16:20'],
+        ],
+        total: ['صفقات أُغلقت هذا الشهر', 14],
       },
       {
         rows: [
