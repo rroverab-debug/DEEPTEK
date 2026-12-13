@@ -25,7 +25,7 @@ const t = {
     <ol role="list" class="rows">
       {
         pillars.map((p, i) => (
-          <li style={`--i:${i}`}>
+          <li>
             <span class="node" />
             <span class="k mono">{t.tags[i]}</span>
             <span class="txt">
@@ -97,7 +97,18 @@ const t = {
     background: var(--accent);
     transform-origin: top;
   }
+  /* Row order by :nth-child (inline styles are blocked by the site CSP). */
+  .rows li:nth-child(2) {
+    --i: 1;
+  }
+  .rows li:nth-child(3) {
+    --i: 2;
+  }
+  .rows li:nth-child(4) {
+    --i: 3;
+  }
   .rows li {
+    --i: 0;
     position: relative;
     display: grid;
     grid-template-columns: 0.6rem 2.6rem minmax(0, 1fr) auto;
