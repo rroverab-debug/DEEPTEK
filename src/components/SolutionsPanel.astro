@@ -26,7 +26,7 @@ const t = {
       ['Brand identity', 'Video & motion'],
       ['Cloud & security', 'Helpdesk support'],
     ],
-    foot: 'Point of contact for all four',
+    foot: ['Free first consultation', 'Reply within 1 working day'],
   },
   ar: {
     bar: 'فريق واحد مسؤول',
@@ -39,7 +39,7 @@ const t = {
       ['الهوية التجارية', 'الفيديو والموشن'],
       ['السحابة والأمان', 'الدعم الفني'],
     ],
-    foot: 'جهة تواصل واحدة للتخصصات الأربعة',
+    foot: ['استشارة أولى مجانية', 'رد خلال يوم عمل واحد'],
   },
 }[lang];
 ---
@@ -77,8 +77,8 @@ const t = {
       }
     </ol>
     <div class="foot">
-      <span class="mono">{t.foot}</span>
-      <b>1</b>
+      <span class="free"><i></i>{t.foot[0]}</span>
+      <span class="mono">{t.foot[1]}</span>
     </div>
   </div>
 </div>
@@ -271,12 +271,22 @@ const t = {
   .foot {
     padding-top: 0.85rem;
   }
-  .foot b {
-    color: var(--accent);
-    font-size: 2rem;
+  .foot {
+    align-items: center;
+    flex-wrap: wrap;
+    row-gap: 0.35rem;
+  }
+  .free {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
     font-weight: 500;
-    line-height: 1;
-    letter-spacing: -0.04em;
+  }
+  .free i {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--accent);
   }
 
   @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
@@ -294,8 +304,7 @@ const t = {
     :global([dir='rtl']) .rows li {
       transform: translateX(0.75rem);
     }
-    .foot b {
-      display: inline-block;
+    .free i {
       opacity: 0;
       transform: scale(0.5);
       animation: pop 0.5s var(--ease) 1.6s forwards;
