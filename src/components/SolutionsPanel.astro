@@ -1,0 +1,681 @@
+---
+// Solutions hero card, desktop only (>= 64rem), in the same style as the
+// dark live-feed card on the Home hero. The four disciplines hang on one
+// orange line ("one accountable team"). After the intro the card goes
+// through them one by one, 3s each: the active row lights up, its node
+// grows and it opens to show two service chips and one outcome. Hovering
+// the card pauses it (a "Paused" badge shows). CSS only, no script.
+// No inline styles (the site CSP blocks them); order comes from
+// :nth-child and each row has its own keyframes on one shared clock.
+// Hidden on phones and in Chrome "desktop site" mode (980px). Decorative:
+// aria-hidden, the real headings and links live in the page.
+// Reduced motion: the first row shows open, no animation.
+import { content, langOf } from '../i18n';
+
+const lang = langOf(Astro.url);
+const { pillars } = content(lang);
+const t = {
+  en: {
+    bar: 'One accountable team',
+    brand: 'DeepTek',
+    paused: 'Paused',
+    tags: ['AI', 'MKT', 'CRE', 'IT'],
+    chips: [
+      ['Workflow agents', 'CRM & inbox triage'],
+      ['Paid search & social', 'Conversion funnels'],
+      ['Brand identity', 'Video & motion'],
+      ['Cloud & security', 'Helpdesk support'],
+    ],
+    foot: ['Free first consultation', 'Reply within 1 working day'],
+  },
+  ar: {
+    bar: 'فريق واحد مسؤول',
+    brand: 'DeepTek',
+    paused: 'متوقف',
+    tags: ['AI', 'MKT', 'CRE', 'IT'],
+    chips: [
+      ['وكلاء سير العمل', 'فرز البريد وCRM'],
+      ['إعلانات البحث والتواصل', 'مسارات التحويل'],
+      ['الهوية التجارية', 'الفيديو والموشن'],
+      ['السحابة والأمان', 'الدعم الفني'],
+    ],
+    foot: ['استشارة أولى مجانية', 'رد خلال يوم عمل واحد'],
+  },
+}[lang];
+---
+
+<div class="art panel" aria-hidden="true" data-wa-avoid>
+  <div class="win theme-night">
+    <div class="bar">
+      <span>{t.bar}</span>
+      <span class="meta">
+        <span class="paused mono">{t.paused}</span>
+        <span class="mono">{t.brand}</span>
+      </span>
+    </div>
+    <ol role="list" class="rows">
+      {
+        pillars.map((p, i) => (
+          <li>
+            <span class="node" />
+            <span class="k mono">{t.tags[i]}</span>
+            <span class="txt">
+              <b>{p.title}</b>
+              <span class="sub">{p.outcomes[0]}</span>
+            </span>
+            <span class="n mono">{p.index}</span>
+            <span class="more">
+              <span class="more-in">
+                {t.chips[i].map((c) => (
+                  <span class="chip mono">{c}</span>
+                ))}
+                <span class="out mono">{p.outcomes[1]}</span>
+              </span>
+            </span>
+          </li>
+        ))
+      }
+    </ol>
+    <div class="foot">
+      <span class="free"><i></i>{t.foot[0]}</span>
+      <span class="mono">{t.foot[1]}</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .art {
+    display: none;
+  }
+  @media (min-width: 64rem) {
+    .art {
+      display: block;
+      width: 100%;
+      max-width: 30rem;
+      justify-self: end;
+    }
+  }
+  .win {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    padding: clamp(1rem, 1.6vw, 1.4rem);
+    border: 1px solid var(--night-line);
+    border-radius: var(--radius);
+    font-size: var(--fs-sm);
+    box-shadow: 0 1.5rem 3rem -1.5rem color-mix(in srgb, var(--night) 55%, transparent);
+  }
+  .bar,
+  .foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+  }
+  .bar {
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--night-line);
+    font-weight: 500;
+  }
+  .meta {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+  .paused {
+    padding: 0.05rem 0.45rem;
+    border: 1px solid var(--night-line);
+    border-radius: 99px;
+    font-size: 0.65rem;
+    opacity: 0;
+    transition: opacity 0.2s var(--ease);
+  }
+  .paused::before {
+    content: '';
+    display: inline-block;
+    width: 0.35rem;
+    height: 0.35rem;
+    margin-inline-end: 0.35rem;
+    border-radius: 50%;
+    background: var(--accent);
+    vertical-align: 0.1em;
+  }
+  .bar .mono,
+  .foot .mono,
+  .sub,
+  .n {
+    color: var(--night-muted);
+  }
+  .rows {
+    position: relative;
+  }
+  /* The line that joins the four disciplines: faint all the way, orange
+     down to the row in focus. */
+  .rows::before,
+  .rows::after {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0.3rem;
+    top: 1.6rem;
+    bottom: 1.6rem;
+    width: 1px;
+    transform-origin: top;
+  }
+  .rows::before {
+    background: var(--night-line);
+  }
+  .rows::after {
+    background: var(--accent);
+  }
+  .rows li {
+    --i: 0;
+    position: relative;
+    display: grid;
+    grid-template-columns: 0.6rem 2.6rem minmax(0, 1fr) auto;
+    column-gap: 0.75rem;
+    align-items: center;
+    padding-block: 0.8rem;
+    border-bottom: 1px solid var(--night-line);
+  }
+  .rows li:nth-child(2) {
+    --i: 1;
+  }
+  .rows li:nth-child(3) {
+    --i: 2;
+  }
+  .rows li:nth-child(4) {
+    --i: 3;
+  }
+  /* Soft panel behind the row in focus. */
+  .rows li::after {
+    content: '';
+    position: absolute;
+    inset: 0.25rem -0.6rem;
+    z-index: -1;
+    border-radius: 0.6rem;
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+    opacity: 0;
+  }
+  .node {
+    position: relative;
+    z-index: 1;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+  }
+  .k {
+    justify-self: start;
+    padding: 0.1rem 0.4rem;
+    color: var(--accent);
+    border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    border-radius: 0.25rem;
+    font-size: 0.65rem;
+  }
+  .txt {
+    display: grid;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+  .txt b {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+  .sub {
+    font-size: var(--fs-xs);
+    line-height: 1.35;
+  }
+  .n {
+    font-size: var(--fs-xs);
+  }
+  /* The part that opens: two service chips and one outcome. */
+  .more {
+    grid-column: 3 / -1;
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+  .rows li:first-child .more {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+  .more-in {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.5rem;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .rows li:first-child .more-in,
+  .more-in {
+    padding-top: 0;
+  }
+  .chip {
+    margin-top: 0.6rem;
+    padding: 0.2rem 0.5rem;
+    border: 1px solid var(--night-line);
+    border-radius: 0.3rem;
+    background: color-mix(in srgb, var(--night-2) 80%, transparent);
+    font-size: 0.65rem;
+    color: var(--paper);
+  }
+  .out {
+    margin-top: 0.6rem;
+    margin-inline-start: auto;
+    font-size: 0.65rem;
+    color: var(--accent);
+  }
+  .foot {
+    padding-top: 0.85rem;
+  }
+  .foot {
+    align-items: center;
+    flex-wrap: wrap;
+    row-gap: 0.35rem;
+  }
+  .free {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+  }
+  .free i {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+    .win {
+      opacity: 0;
+      transform: translateY(1rem);
+      animation: rise 0.7s var(--ease) 0.2s forwards;
+    }
+    .rows li {
+      opacity: 0;
+      transform: translateX(-0.75rem);
+      animation: slide 0.55s var(--ease) forwards;
+      animation-delay: calc(var(--i) * 0.15s + 0.55s);
+    }
+    :global([dir='rtl']) .rows li {
+      transform: translateX(0.75rem);
+    }
+    .free i {
+      opacity: 0;
+      transform: scale(0.5);
+      animation: pop 0.5s var(--ease) 1.6s forwards;
+    }
+    .rows::after {
+      animation: line 12s var(--ease) 2.2s infinite both;
+    }
+    .rows li:nth-child(1) .more {
+      animation: open-0 12s var(--ease) 2.2s infinite both;
+    }
+    .rows li:nth-child(1)::after {
+      animation: lit-0 12s var(--ease) 2.2s infinite both;
+    }
+    .rows li:nth-child(1) .node {
+      animation: node-0 12s var(--ease) 2.2s infinite both;
+    }
+    .rows li:nth-child(2) .more {
+      animation: open-1 12s var(--ease) 2.2s infinite both;
+    }
+    .rows li:nth-child(2)::after {
+      animation: lit-1 12s var(--ease) 2.2s infinite both;
+    }
+    .rows li:nth-child(2) .node {
+      animation: node-1 12s var(--ease) 2.2s infinite both;
+    }
+    .rows li:nth-child(3) .more {
+      animation: open-2 12s var(--ease) 2.2s infinite both;
+    }
+    .rows li:nth-child(3)::after {
+      animation: lit-2 12s var(--ease) 2.2s infinite both;
+    }
+    .rows li:nth-child(3) .node {
+      animation: node-2 12s var(--ease) 2.2s infinite both;
+    }
+    .rows li:nth-child(4) .more {
+      animation: open-3 12s var(--ease) 2.2s infinite both;
+    }
+    .rows li:nth-child(4)::after {
+      animation: lit-3 12s var(--ease) 2.2s infinite both;
+    }
+    .rows li:nth-child(4) .node {
+      animation: node-3 12s var(--ease) 2.2s infinite both;
+    }
+    /* Hover pauses the walk-through. */
+    .win:hover .more,
+    .win:hover .node,
+    .win:hover .rows::after,
+    .win:hover .rows li::after {
+      animation-play-state: paused;
+    }
+    .win:hover .paused {
+      opacity: 1;
+    }
+  }
+
+  @keyframes rise {
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes slide {
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes pop {
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes open-0 {
+    0% {
+      grid-template-rows: 0fr;
+      opacity: 0;
+    }
+    3% {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    23% {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    26% {
+      grid-template-rows: 0fr;
+      opacity: 0;
+    }
+    100% {
+      grid-template-rows: 0fr;
+      opacity: 0;
+    }
+  }
+  @keyframes lit-0 {
+    0% {
+      opacity: 0;
+    }
+    3% {
+      opacity: 1;
+    }
+    23% {
+      opacity: 1;
+    }
+    26% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes node-0 {
+    0% {
+      transform: scale(1);
+      box-shadow: 0 0 0 0 rgb(236 74 18 / 0);
+    }
+    3% {
+      transform: scale(1.7);
+      box-shadow: 0 0 0 4px rgb(236 74 18 / 0.25);
+    }
+    23% {
+      transform: scale(1.7);
+      box-shadow: 0 0 0 4px rgb(236 74 18 / 0.25);
+    }
+    26% {
+      transform: scale(1);
+      box-shadow: 0 0 0 0 rgb(236 74 18 / 0);
+    }
+    100% {
+      transform: scale(1);
+      box-shadow: 0 0 0 0 rgb(236 74 18 / 0);
+    }
+  }
+  @keyframes open-1 {
+    0% {
+      grid-template-rows: 0fr;
+      opacity: 0;
+    }
+    25% {
+      grid-template-rows: 0fr;
+      opacity: 0;
+    }
+    28% {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    48% {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    51% {
+      grid-template-rows: 0fr;
+      opacity: 0;
+    }
+    100% {
+      grid-template-rows: 0fr;
+      opacity: 0;
+    }
+  }
+  @keyframes lit-1 {
+    0% {
+      opacity: 0;
+    }
+    25% {
+      opacity: 0;
+    }
+    28% {
+      opacity: 1;
+    }
+    48% {
+      opacity: 1;
+    }
+    51% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes node-1 {
+    0% {
+      transform: scale(1);
+      box-shadow: 0 0 0 0 rgb(236 74 18 / 0);
+    }
+    25% {
+      transform: scale(1);
+      box-shadow: 0 0 0 0 rgb(236 74 18 / 0);
+    }
+    28% {
+      transform: scale(1.7);
+      box-shadow: 0 0 0 4px rgb(236 74 18 / 0.25);
+    }
+    48% {
+      transform: scale(1.7);
+      box-shadow: 0 0 0 4px rgb(236 74 18 / 0.25);
+    }
+    51% {
+      transform: scale(1);
+      box-shadow: 0 0 0 0 rgb(236 74 18 / 0);
+    }
+    100% {
+      transform: scale(1);
+      box-shadow: 0 0 0 0 rgb(236 74 18 / 0);
+    }
+  }
+  @keyframes open-2 {
+    0% {
+      grid-template-rows: 0fr;
+      opacity: 0;
+    }
+    50% {
+      grid-template-rows: 0fr;
+      opacity: 0;
+    }
+    53% {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    73% {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    76% {
+      grid-template-rows: 0fr;
+      opacity: 0;
+    }
+    100% {
+      grid-template-rows: 0fr;
+      opacity: 0;
+    }
+  }
+  @keyframes lit-2 {
+    0% {
+      opacity: 0;
+    }
+    50% {
+      opacity: 0;
+    }
+    53% {
+      opacity: 1;
+    }
+    73% {
+      opacity: 1;
+    }
+    76% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes node-2 {
+    0% {
+      transform: scale(1);
+      box-shadow: 0 0 0 0 rgb(236 74 18 / 0);
+    }
+    50% {
+      transform: scale(1);
+      box-shadow: 0 0 0 0 rgb(236 74 18 / 0);
+    }
+    53% {
+      transform: scale(1.7);
+      box-shadow: 0 0 0 4px rgb(236 74 18 / 0.25);
+    }
+    73% {
+      transform: scale(1.7);
+      box-shadow: 0 0 0 4px rgb(236 74 18 / 0.25);
+    }
+    76% {
+      transform: scale(1);
+      box-shadow: 0 0 0 0 rgb(236 74 18 / 0);
+    }
+    100% {
+      transform: scale(1);
+      box-shadow: 0 0 0 0 rgb(236 74 18 / 0);
+    }
+  }
+  @keyframes open-3 {
+    0% {
+      grid-template-rows: 0fr;
+      opacity: 0;
+    }
+    75% {
+      grid-template-rows: 0fr;
+      opacity: 0;
+    }
+    78% {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    98% {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    100% {
+      grid-template-rows: 0fr;
+      opacity: 0;
+    }
+  }
+  @keyframes lit-3 {
+    0% {
+      opacity: 0;
+    }
+    75% {
+      opacity: 0;
+    }
+    78% {
+      opacity: 1;
+    }
+    98% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes node-3 {
+    0% {
+      transform: scale(1);
+      box-shadow: 0 0 0 0 rgb(236 74 18 / 0);
+    }
+    75% {
+      transform: scale(1);
+      box-shadow: 0 0 0 0 rgb(236 74 18 / 0);
+    }
+    78% {
+      transform: scale(1.7);
+      box-shadow: 0 0 0 4px rgb(236 74 18 / 0.25);
+    }
+    98% {
+      transform: scale(1.7);
+      box-shadow: 0 0 0 4px rgb(236 74 18 / 0.25);
+    }
+    100% {
+      transform: scale(1);
+      box-shadow: 0 0 0 0 rgb(236 74 18 / 0);
+    }
+  }
+  @keyframes line {
+    0% {
+      transform: scaleY(0);
+    }
+    3% {
+      transform: scaleY(0.04);
+    }
+    25% {
+      transform: scaleY(0.04);
+    }
+    28% {
+      transform: scaleY(0.36);
+    }
+    50% {
+      transform: scaleY(0.36);
+    }
+    53% {
+      transform: scaleY(0.68);
+    }
+    75% {
+      transform: scaleY(0.68);
+    }
+    78% {
+      transform: scaleY(1);
+    }
+    98% {
+      transform: scaleY(1);
+      opacity: 1;
+    }
+    100% {
+      transform: scaleY(1);
+      opacity: 0;
+    }
+  }
+</style>

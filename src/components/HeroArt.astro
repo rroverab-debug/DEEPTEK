@@ -1,11 +1,25 @@
 ---
-// Minimal line drawing for the right side of a page hero, desktop only.
-// It draws itself step by step once on load (CSS only, no script), then
-// three or four short step tags appear in order. Hidden below 64rem, so
-// phones and Chrome "desktop site" mode (980px) keep the plain hero.
-// Decorative: aria-hidden, no headings or copy that search engines need.
-// Reduced motion: the finished drawing shows with no animation.
-type Kind = 'ai' | 'marketing' | 'creative' | 'it' | 'solutions' | 'contact';
+// Line drawing for the right side of a page hero, desktop only (>= 64rem).
+// It inks itself in once on load, then acts out its three steps in a 9s
+// loop (3s per step) in time with the step labels below it and the orange
+// dot that walks the bottom line. CSS only, no script.
+//
+// The site's Content-Security-Policy (style-src 'self') blocks inline
+// style attributes, so nothing here may use style="..." (custom properties
+// set that way are silently dropped). Order and timing come from classes
+// and :nth-child instead. Every element's resting style is its finished
+// state; animations only hide or move things for a moment, so if one
+// cannot run the drawing still reads as complete.
+//
+// Hidden below 64rem: phones and Chrome "desktop site" mode (980px) keep
+// the plain hero. Decorative: aria-hidden, no copy search engines need.
+// Creative pages use three small photo-style stages (public/art/design-*,
+// about 6-9 KB each, made from the owner's reference) instead of lines:
+// pencil sketch, shaded render, final cup with box and card. They load
+// only at 64rem and up (<picture> media source; phones get a 1px GIF).
+// Not lazy: the clipped first stage would otherwise load late.
+// Reduced motion: the finished drawing, no animation.
+type Kind = 'ai' | 'marketing' | 'creative' | 'it' | 'contact';
 interface Props {
   kind: Kind;
   steps: readonly string[];
@@ -13,31 +27,34 @@ interface Props {
 const { kind, steps } = Astro.props;
 ---
 
-<div class:list={['art', `art-${kind}`]} aria-hidden="true">
+<div class:list={['art', `art-${kind}`]} aria-hidden="true" data-wa-avoid>
   <div class="sheet">
     <svg viewBox="0 0 480 360" fill="none" stroke-linecap="round" stroke-linejoin="round">
-      <!-- Shared frame: faint guides, corner marks and the orange guide line -->
       <g class="guides">
         <path d="M160 0V360M320 0V360M0 120H480M0 240H480" />
       </g>
       <g class="marks">
         <path d="M12 4V20M4 12H20M468 4V20M460 12H476M12 340V356M4 348H20M468 340V356M460 348H476" />
       </g>
-      <path class="d guide" style="--i:0" pathLength="1" d="M0 330H480" />
-      <rect class="p dot" style="--i:1" x="22" y="326" width="8" height="8" />
+      <g class="track">
+        <path class="d guide i0" pathLength="1" d="M0 330H480" />
+        <path class="progress" d="M22 330H452" />
+        <rect class="p dot i1" x="22" y="326" width="8" height="8" />
+      </g>
 
       {
         kind === 'ai' && (
           <g class="ink">
-            <path class="d" style="--i:1" pathLength="1" d="M48 140H138Q146 140 146 148V202Q146 210 138 210H48Q40 210 40 202V148Q40 140 48 140Z" />
-            <path class="d soft" style="--i:2" pathLength="1" d="M58 160H124M58 175H112M58 190H100" />
-            <path class="d" style="--i:3" pathLength="1" d="M240 128L281 151.5V198.5L240 222L199 198.5V151.5Z" />
-            <path class="d soft" style="--i:4" pathLength="1" d="M240 150V200M218 162.5L262 187.5M262 162.5L218 187.5" />
-            <path class="d" style="--i:5" pathLength="1" d="M342 140H432Q440 140 440 148V202Q440 210 432 210H342Q334 210 334 202V148Q334 140 342 140Z" />
-            <path class="d soft" style="--i:6" pathLength="1" d="M360 186A10 10 0 1 1 380 186M394 186A10 10 0 1 1 414 186M370 166A6 6 0 1 1 370.01 166M404 166A6 6 0 1 1 404.01 166" />
-            <path class="d dash" style="--i:4" pathLength="1" d="M146 175H199M281 175H334" />
-            <circle class="p accent-fill" style="--i:6" cx="240" cy="175" r="5" />
-            <circle class="p accent-fill travel" style="--i:7" cx="146" cy="175" r="4" />
+            <path class="d i1" pathLength="1" d="M48 140H138Q146 140 146 148V202Q146 210 138 210H48Q40 210 40 202V148Q40 140 48 140Z" />
+            <path class="d soft beat b0 i2" pathLength="1" d="M58 160H124M58 175H112M58 190H100" />
+            <path class="d i3" pathLength="1" d="M240 128L281 151.5V198.5L240 222L199 198.5V151.5Z" />
+            <path class="d soft beat b1 i4" pathLength="1" d="M240 150V200M218 162.5L262 187.5M262 162.5L218 187.5" />
+            <path class="d i5" pathLength="1" d="M342 140H432Q440 140 440 148V202Q440 210 432 210H342Q334 210 334 202V148Q334 140 342 140Z" />
+            <path class="d soft beat b2 i6" pathLength="1" d="M360 186A10 10 0 1 1 380 186M394 186A10 10 0 1 1 414 186M370 166A6 6 0 1 1 370.01 166M404 166A6 6 0 1 1 404.01 166" />
+            <path class="d dash i4" pathLength="1" d="M146 175H199M281 175H334" />
+            <circle class="p accent-fill beat b1 i6" cx="240" cy="175" r="5" />
+            <circle class="p accent-fill hand h0 i5" cx="172.5" cy="175" r="4" />
+            <circle class="p accent-fill hand h1 i6" cx="307.5" cy="175" r="4" />
           </g>
         )
       }
@@ -45,54 +62,29 @@ const { kind, steps } = Astro.props;
       {
         kind === 'marketing' && (
           <g class="ink">
-            <path class="d" style="--i:1" pathLength="1" d="M70 50V290H430" />
-            <path class="d soft" style="--i:2" pathLength="1" d="M70 230H430M70 170H430M70 110H430" />
-            <path class="d" style="--i:3" pathLength="1" d="M110 290V220H170V290" />
-            <path class="d" style="--i:4" pathLength="1" d="M220 290V160H280V290" />
-            <path class="d" style="--i:5" pathLength="1" d="M330 290V90H390V290" />
-            <path class="d accent" style="--i:6" pathLength="1" d="M140 205L250 145L360 72" />
-            <circle class="p accent-fill" style="--i:7" cx="360" cy="72" r="6" />
+            <path class="d i1" pathLength="1" d="M70 50V290H430" />
+            <path class="d soft i2" pathLength="1" d="M70 230H430M70 170H430M70 110H430" />
+            <path class="d beat b0 i3" pathLength="1" d="M110 290V220H170V290" />
+            <path class="d beat b1 i4" pathLength="1" d="M220 290V160H280V290" />
+            <path class="d beat b2 i5" pathLength="1" d="M330 290V90H390V290" />
+            <path class="d accent beat b2 i6" pathLength="1" d="M140 205L250 145L360 72" />
+            <circle class="p accent-fill beat b2 i7" cx="360" cy="72" r="6" />
           </g>
         )
       }
 
-      {
-        kind === 'creative' && (
-          <g class="ink">
-            <path class="d" style="--i:1" pathLength="1" d="M110 50H370V300H110Z" />
-            <path class="d soft" style="--i:2" pathLength="1" d="M96 50H80M110 36V20M384 50H400M370 36V20M96 300H80M110 314V330M384 300H400M370 314V330" />
-            <path class="d soft" style="--i:3" pathLength="1" d="M110 50L370 300M370 50L110 300" />
-            <path class="d" style="--i:4" pathLength="1" d="M240 95A80 80 0 1 1 239.99 95" />
-            <path class="d" style="--i:5" pathLength="1" d="M190 225H290M240 175V275" />
-            <circle class="p accent-fill" style="--i:6" cx="240" cy="175" r="6" />
-          </g>
-        )
-      }
 
       {
         kind === 'it' && (
           <g class="ink">
-            <path class="d" style="--i:1" pathLength="1" d="M70 40H410Q420 40 420 50V300Q420 310 410 310H70Q60 310 60 300V50Q60 40 70 40Z" />
-            <path class="d soft" style="--i:2" pathLength="1" d="M60 70H420" />
-            <path class="d soft" style="--i:2" pathLength="1" d="M80 55H81M93 55H94M106 55H107" />
-            <path class="d soft" style="--i:3" pathLength="1" d="M82 88H398V106H82Z" />
-            <path class="d" style="--i:4" pathLength="1" d="M82 122H262V196H82Z" />
-            <path class="d soft" style="--i:4" pathLength="1" d="M278 122H398V196H278ZM278 122L398 196M398 122L278 196" />
-            <path class="d" style="--i:5" pathLength="1" d="M82 214H180V290H82ZM191 214H289V290H191ZM300 214H398V290H300Z" />
-            <rect class="p accent-fill" style="--i:6" x="98" y="170" width="54" height="12" rx="6" />
-          </g>
-        )
-      }
-
-      {
-        kind === 'solutions' && (
-          <g class="ink">
-            <path class="d m m1" style="--i:1" pathLength="1" d="M130 70H220V160H130Z" />
-            <path class="d m m2" style="--i:2" pathLength="1" d="M260 70H350V160H260Z" />
-            <path class="d m m3" style="--i:3" pathLength="1" d="M130 200H220V290H130Z" />
-            <path class="d m m4" style="--i:4" pathLength="1" d="M260 200H350V290H260Z" />
-            <path class="d accent join" style="--i:7" pathLength="1" d="M150 90H330V270H150Z" />
-            <circle class="p accent-fill" style="--i:8" cx="240" cy="180" r="6" />
+            <path class="d i1" pathLength="1" d="M70 40H410Q420 40 420 50V300Q420 310 410 310H70Q60 310 60 300V50Q60 40 70 40Z" />
+            <path class="d soft i2" pathLength="1" d="M60 70H420" />
+            <path class="d soft i2" pathLength="1" d="M80 55H81M93 55H94M106 55H107" />
+            <path class="d soft beat b0 i3" pathLength="1" d="M82 88H398V106H82Z" />
+            <path class="d beat b1 i4" pathLength="1" d="M82 122H262V196H82Z" />
+            <path class="d soft i4" pathLength="1" d="M278 122H398V196H278ZM278 122L398 196M398 122L278 196" />
+            <path class="d beat b1 i5" pathLength="1" d="M82 214H180V290H82ZM191 214H289V290H191ZM300 214H398V290H300Z" />
+            <rect class="p accent-fill beat b2 i6" x="98" y="170" width="54" height="12" rx="6" />
           </g>
         )
       }
@@ -100,26 +92,68 @@ const { kind, steps } = Astro.props;
       {
         kind === 'contact' && (
           <g class="ink">
-            <path class="d" style="--i:1" pathLength="1" d="M44 140H144V210H44ZM44 140L94 180L144 140" />
-            <path class="d" style="--i:3" pathLength="1" d="M228 118H252Q262 118 262 128V222Q262 232 252 232H228Q218 232 218 222V128Q218 118 228 118Z" />
-            <path class="d soft" style="--i:3" pathLength="1" d="M234 220H246" />
-            <path class="d" style="--i:5" pathLength="1" d="M338 118H412V232H338Z" />
-            <path class="d soft" style="--i:5" pathLength="1" d="M352 140H398M352 156H398M352 172H384" />
-            <path class="d accent" style="--i:7" pathLength="1" d="M356 202L366 212L388 190" />
-            <path class="d dash" style="--i:2" pathLength="1" d="M144 175H218" />
-            <path class="d dash" style="--i:4" pathLength="1" d="M262 175H338" />
-            <circle class="p accent-fill" style="--i:2" cx="181" cy="175" r="4" />
-            <circle class="p accent-fill" style="--i:4" cx="300" cy="175" r="4" />
+            {/* 01 Your message: the flap opens and the letter rises out */}
+            <path class="flap-open" d="M28 128L88 84L148 128Z" />
+            <g class="letter">
+              <path class="sheet-fill" d="M40 136H136V204H40Z" />
+              <path class="soft-line" d="M40 136H136V204H40Z" />
+              <path class="soft-line" d="M52 150H124M52 162H112M52 174H100" />
+            </g>
+            <path class="sheet-fill" d="M28 128H148V212H28Z" />
+            <path class="d i1" pathLength="1" d="M28 128H148V212H28Z" />
+            <path class="flap-shut" d="M28 128L88 172L148 128" />
+            <circle class="p accent-fill beat b0 i2" cx="148" cy="128" r="6" />
+            {/* 02 A short call: the phone tilts and rings */}
+            <g class="phone">
+              <path class="phone-fill" d="M218 98H262Q274 98 274 110V230Q274 242 262 242H218Q206 242 206 230V110Q206 98 218 98Z" />
+              <path class="d i3" pathLength="1" d="M218 98H262Q274 98 274 110V230Q274 242 262 242H218Q206 242 206 230V110Q206 98 218 98Z" />
+              <path class="d soft i3" pathLength="1" d="M232 112H248M234 228H246" />
+              <path class="d soft i4" pathLength="1" d="M222 132H258V154H222Z" />
+              <path class="d soft i4" pathLength="1" d="M222 168H252M222 180H244" />
+              <circle class="p accent-fill beat b1 i5" cx="240" cy="208" r="8" />
+            </g>
+            <path class="ring" d="M224 84Q240 74 256 84M214 72Q240 54 266 72" />
+            {/* 03 Written proposal: lines type in, then signature, seal, tick */}
+            <path class="sheet-fill" d="M332 96H452V248H332Z" />
+            <path class="d i6" pathLength="1" d="M332 96H452V248H332Z" />
+            <path class="type t1" pathLength="1" d="M346 118H438" />
+            <path class="type t2" pathLength="1" d="M346 134H438" />
+            <path class="type t3" pathLength="1" d="M346 150H438" />
+            <path class="type t4" pathLength="1" d="M346 166H404" />
+            <path class="sign" pathLength="1" d="M346 226Q352 204 358 222Q362 236 368 218Q373 206 378 222Q382 232 390 214" />
+            <g class="seal">
+              <circle class="accent-fill" cx="422" cy="220" r="15" />
+              <circle class="seal-ring" cx="422" cy="220" r="11" />
+            </g>
+            <path class="tick" pathLength="1" d="M415 220L420 225L429 215" />
+            <path class="d dash i2" pathLength="1" d="M148 170H206" />
+            <path class="d dash i4" pathLength="1" d="M274 170H332" />
+            <circle class="p accent-fill hand h0 i3" cx="177" cy="170" r="4" />
+            <circle class="p accent-fill hand h1 i5" cx="303" cy="170" r="4" />
           </g>
         )
       }
     </svg>
+    {
+      kind === 'creative' && (
+        <div class="shots">
+          <div class="studio" />
+          {['brief', 'sketch', 'final'].map((n, i) => (
+            <picture class={`shot shot-${i + 1}`}>
+              <source media="(min-width: 64rem)" srcset={`/art/design-${n}.webp`} type="image/webp" />
+              <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="550" height="510" decoding="async" />
+            </picture>
+          ))}
+        </div>
+      )
+    }
   </div>
   <ol class="tags" role="list">
     {
       steps.map((s, i) => (
-        <li style={`--t:${i}`}>
-          <span class="n">{String(i + 1).padStart(2, '0')}</span> {s}
+        <li>
+          <span class="n">{String(i + 1).padStart(2, '0')}</span>
+          <span class="label">{s}</span>
         </li>
       ))
     }
@@ -154,6 +188,42 @@ const { kind, steps } = Astro.props;
   :global([dir='rtl']) svg {
     transform: scaleX(-1);
   }
+  /* The product's logo would read backwards if mirrored in Arabic; only
+     the walking dot changes direction there. */
+  :global([dir='rtl']) .art-creative svg {
+    transform: none;
+  }
+  :global([dir='rtl']) .art-creative .track {
+    transform: scaleX(-1);
+    transform-origin: 240px 0;
+  }
+
+  /* Order of the intro, set by class (inline styles are blocked by CSP). */
+  .i0 {
+    --i: 0;
+  }
+  .i1 {
+    --i: 1;
+  }
+  .i2 {
+    --i: 2;
+  }
+  .i3 {
+    --i: 3;
+  }
+  .i4 {
+    --i: 4;
+  }
+  .i5 {
+    --i: 5;
+  }
+  .i6 {
+    --i: 6;
+  }
+  .i7 {
+    --i: 7;
+  }
+
   .guides path {
     stroke: var(--line);
     stroke-width: 1;
@@ -168,6 +238,12 @@ const { kind, steps } = Astro.props;
     stroke: var(--accent);
     stroke-width: 1;
     opacity: 0.55;
+  }
+  .progress {
+    stroke: var(--accent);
+    stroke-width: 2;
+    transform-box: fill-box;
+    transform-origin: left;
   }
   .dot,
   .accent-fill {
@@ -189,44 +265,132 @@ const { kind, steps } = Astro.props;
     stroke: var(--muted);
     stroke-width: 1;
   }
-  .d {
+  .d,
+  .type,
+  .sign,
+  .tick {
     stroke-dasharray: 1;
     stroke-dashoffset: 0;
   }
   .dash.d {
     stroke-dasharray: none;
   }
-
-  /* Solutions: four separate blocks close up into one team */
-  .m {
+  .p,
+  .seal,
+  .letter,
+  .phone,
+  .flap-open {
     transform-box: fill-box;
     transform-origin: center;
   }
-  .m1 {
-    --to: 20px 20px;
+
+  /* Creative: photo-style stages laid over the drawing area (above the
+     walking line). Multiply blends their white into the sheet colour. */
+  .sheet:has(.shots) {
+    isolation: isolate;
   }
-  .m2 {
-    --to: -20px 20px;
+  .shots {
+    position: absolute;
+    inset: 0;
+    padding: inherit;
+    pointer-events: none;
   }
-  .m3 {
-    --to: 20px -20px;
+  /* Final design sits on a soft studio surface: warm light from the brand
+     orange, a hint of navy at the edges and a fine paper grain, faded out
+     at the edges so there is no hard box. Shown with the final stage. */
+  .studio {
+    position: absolute;
+    left: 2%;
+    right: 2%;
+    top: -2%;
+    bottom: 8%;
+    background:
+      radial-gradient(60% 22% at 50% 88%, rgb(0 22 39 / 0.16), transparent 70%),
+      radial-gradient(70% 60% at 50% 100%, rgb(236 74 18 / 0.26), transparent 70%),
+      radial-gradient(60% 55% at 30% 20%, rgb(255 255 255 / 0.95), transparent 70%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.28 0 0 0 0 0.2 0 0 0 0.14 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+      linear-gradient(180deg, #f6f0e8, #f8e3d6);
+    /* Feathered on every side: the ellipse reaches zero before the box
+       edge, so no outline of the surface ever shows. */
+    -webkit-mask-image: radial-gradient(closest-side at 50% 55%, #000 30%, rgb(0 0 0 / 0.6) 60%, transparent 98%);
+    mask-image: radial-gradient(closest-side at 50% 55%, #000 30%, rgb(0 0 0 / 0.6) 60%, transparent 98%);
   }
-  .m4 {
-    --to: -20px -20px;
-  }
-  .m {
-    translate: var(--to);
-  }
-  .join {
+  .shot {
+    display: block;
+    mix-blend-mode: multiply;
+    position: absolute;
+    left: 18%;
+    width: 64%;
+    top: 6%;
+    aspect-ratio: 550 / 510;
     opacity: 0;
   }
+  .shot-3 {
+    opacity: 1;
+  }
+  .shot img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
 
+  /* Contact parts */
+  .sheet-fill {
+    fill: color-mix(in srgb, var(--paper) 70%, #fff);
+  }
+  .phone-fill {
+    fill: color-mix(in srgb, var(--paper) 70%, #fff);
+  }
+  .soft-line {
+    stroke: var(--muted);
+    stroke-width: 1;
+  }
+  .flap-shut {
+    stroke: currentColor;
+    stroke-width: 1.5;
+  }
+  .flap-open {
+    fill: color-mix(in srgb, var(--paper) 40%, #fff);
+    stroke: currentColor;
+    stroke-width: 1.5;
+    transform-origin: 50% 100%;
+    transform: scaleY(0);
+  }
+  .phone {
+    transform-origin: 50% 100%;
+  }
+  .ring {
+    stroke: var(--accent);
+    stroke-width: 2;
+    opacity: 0;
+  }
+  .type {
+    stroke: var(--muted);
+    stroke-width: 1.5;
+  }
+  .sign {
+    stroke: var(--ink);
+    stroke-width: 1.5;
+  }
+  .seal-ring {
+    stroke: #fff;
+    stroke-width: 1;
+    opacity: 0.7;
+  }
+  .tick {
+    stroke: #fff;
+    stroke-width: 2.25;
+  }
+
+  /* One fixed column per step: labels wrap inside their own column, so the
+     row never spills past the drawing or under the WhatsApp button. */
   .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(0.75rem, 1.2vw, 1.25rem);
     font-family: var(--font-mono);
     font-size: var(--fs-xs);
+    line-height: 1.4;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: var(--muted);
@@ -234,60 +398,167 @@ const { kind, steps } = Astro.props;
   :global([dir='rtl']) .tags {
     letter-spacing: 0;
   }
+  .tags li {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 0.35rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line);
+    overflow-wrap: anywhere;
+  }
+  .tags li::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    inset-inline: 0;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  :global([dir='rtl']) .tags li::before {
+    transform-origin: right;
+  }
   .tags .n {
     color: var(--accent-strong);
   }
 
   @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
-    .d:not(.dash) {
+    /* Intro: the drawing inks itself in once. */
+    .d:not(.dash):not(.beat) {
       stroke-dashoffset: 1;
       animation: draw 0.8s var(--ease) forwards;
-      animation-delay: calc(var(--i) * 0.14s + 0.3s);
+      animation-delay: calc(var(--i, 0) * 0.14s + 0.3s);
     }
     .dash {
       opacity: 0;
       animation: fade 0.5s var(--ease) forwards;
-      animation-delay: calc(var(--i) * 0.14s + 0.3s);
-    }
-    .p {
-      opacity: 0;
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: pop 0.45s var(--ease) forwards;
-      animation-delay: calc(var(--i) * 0.14s + 0.45s);
-    }
-    .travel {
-      animation:
-        pop 0.3s var(--ease) forwards,
-        travel 0.9s var(--ease) forwards;
-      animation-delay: 1.3s, 1.4s;
-    }
-    .m1,
-    .m2,
-    .m3,
-    .m4 {
-      animation:
-        draw 0.8s var(--ease) forwards,
-        close 0.7s var(--ease) forwards;
-      animation-delay: calc(var(--i) * 0.14s + 0.3s), 1.2s;
-      animation-fill-mode: forwards, both;
-    }
-    .join {
-      animation:
-        fade 0.4s var(--ease) forwards,
-        draw 0.8s var(--ease) forwards;
-      animation-delay: 1.75s, 1.75s;
+      animation-delay: calc(var(--i, 0) * 0.14s + 0.3s);
     }
     .tags li {
       opacity: 0;
       transform: translateY(0.4rem);
-      animation: rise 0.5s var(--ease) forwards;
-      animation-delay: calc(var(--t) * 0.25s + 0.7s);
+      animation: rise 0.5s var(--ease) 0.7s forwards;
+    }
+    .tags li:nth-child(2) {
+      animation-delay: 0.95s;
+    }
+    .tags li:nth-child(3) {
+      animation-delay: 1.2s;
+    }
+
+    /* Then (from 1s, as the intro finishes) one 9s loop, 3s per step, all on one clock: each step has its
+       own keyframes and every loop starts at the same moment. */
+    .dot {
+      animation: walk 9s var(--ease) 1s infinite;
+    }
+    .progress {
+      animation: fill-line 9s var(--ease) 1s infinite both;
+    }
+    .tags li:nth-child(1)::before {
+      animation: bar-0 9s linear 1s infinite;
+    }
+    .tags li:nth-child(1) .label {
+      animation: text-0 9s ease 1s infinite;
+    }
+    .d.beat.b0 {
+      animation: redraw-0 9s var(--ease) 1s infinite;
+    }
+    .p.beat.b0 {
+      animation: ping-0 9s ease-in-out 1s infinite;
+    }
+    .tags li:nth-child(2)::before {
+      animation: bar-1 9s linear 1s infinite;
+    }
+    .tags li:nth-child(2) .label {
+      animation: text-1 9s ease 1s infinite;
+    }
+    .d.beat.b1 {
+      animation: redraw-1 9s var(--ease) 1s infinite;
+    }
+    .p.beat.b1 {
+      animation: ping-1 9s ease-in-out 1s infinite;
+    }
+    .tags li:nth-child(3)::before {
+      animation: bar-2 9s linear 1s infinite;
+    }
+    .tags li:nth-child(3) .label {
+      animation: text-2 9s ease 1s infinite;
+    }
+    .d.beat.b2 {
+      animation: redraw-2 9s var(--ease) 1s infinite;
+    }
+    .p.beat.b2 {
+      animation: ping-2 9s ease-in-out 1s infinite;
+    }
+    .hand.h0 {
+      animation: hand-0 9s ease-in-out 1s infinite;
+    }
+    .hand.h1 {
+      animation: hand-1 9s ease-in-out 1s infinite;
+    }
+
+    /* Creative: pencil sketch draws in, then the shaded render, then the
+       final product with box and card. */
+    .shot-1 {
+      animation: shot-1 9s var(--ease) 1s infinite both;
+    }
+    .shot-2 {
+      animation: shot-2 9s var(--ease) 1s infinite both;
+    }
+    .shot-3 {
+      animation: shot-3 9s var(--ease) 1s infinite both;
+    }
+    .studio {
+      animation: studio 9s var(--ease) 1s infinite both;
+    }
+
+    /* Contact: flap opens and the letter rises; the phone tilts and rings;
+       the proposal types in, then signature, seal and tick. */
+    .flap-open {
+      animation: flap-open 9s var(--ease) 1s infinite;
+    }
+    .flap-shut {
+      animation: flap-shut 9s linear 1s infinite;
+    }
+    .letter {
+      animation: letter 9s var(--ease) 1s infinite;
+    }
+    .phone {
+      animation: tilt 9s ease-in-out 1s infinite;
+    }
+    .ring {
+      animation: ring 9s ease-in-out 1s infinite;
+    }
+    .t1 {
+      animation: type-1 9s linear 1s infinite both;
+    }
+    .t2 {
+      animation: type-2 9s linear 1s infinite both;
+    }
+    .t3 {
+      animation: type-3 9s linear 1s infinite both;
+    }
+    .t4 {
+      animation: type-4 9s linear 1s infinite both;
+    }
+    .sign {
+      animation: sign 9s ease-in-out 1s infinite both;
+    }
+    .seal {
+      animation: seal 9s var(--ease) 1s infinite both;
+    }
+    .tick {
+      animation: tick 9s var(--ease) 1s infinite both;
     }
   }
   @media (min-width: 64rem) and (prefers-reduced-motion: reduce) {
-    .join {
-      opacity: 1;
+    .tags li:first-child::before {
+      transform: none;
+    }
+    .ring {
+      opacity: 0;
     }
   }
 
@@ -301,36 +572,644 @@ const { kind, steps } = Astro.props;
       opacity: 1;
     }
   }
-  @keyframes pop {
-    from {
-      opacity: 0;
-      transform: scale(0.4);
-    }
-    to {
-      opacity: 1;
-      transform: scale(1);
-    }
-  }
-  @keyframes travel {
-    from {
-      translate: 0 0;
-    }
-    to {
-      translate: 188px 0;
-    }
-  }
-  @keyframes close {
-    from {
-      translate: 0 0;
-    }
-    to {
-      translate: var(--to);
-    }
-  }
   @keyframes rise {
     to {
       opacity: 1;
       transform: none;
+    }
+  }
+  @keyframes redraw-0 {
+    0% {
+      stroke-dashoffset: 1;
+    }
+    12% {
+      stroke-dashoffset: 0;
+    }
+    100% {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes ping-0 {
+    0% {
+      transform: scale(1);
+    }
+    5% {
+      transform: scale(1.7);
+    }
+    12% {
+      transform: scale(1);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  @keyframes bar-0 {
+    0% {
+      opacity: 1;
+      transform: scaleX(0);
+    }
+    30% {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+    33.3% {
+      opacity: 0;
+      transform: scaleX(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scaleX(1);
+    }
+  }
+  @keyframes text-0 {
+    0% {
+      color: var(--muted);
+    }
+    3% {
+      color: var(--ink);
+    }
+    31% {
+      color: var(--ink);
+    }
+    33.3% {
+      color: var(--muted);
+    }
+    100% {
+      color: var(--muted);
+    }
+  }
+  @keyframes redraw-1 {
+    0% {
+      stroke-dashoffset: 0;
+    }
+    33.32% {
+      stroke-dashoffset: 0;
+    }
+    33.33% {
+      stroke-dashoffset: 1;
+    }
+    45.33% {
+      stroke-dashoffset: 0;
+    }
+    100% {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes ping-1 {
+    0% {
+      transform: scale(1);
+    }
+    33.33% {
+      transform: scale(1);
+    }
+    38.33% {
+      transform: scale(1.7);
+    }
+    45.33% {
+      transform: scale(1);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  @keyframes bar-1 {
+    0% {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+    33.33% {
+      opacity: 1;
+      transform: scaleX(0);
+    }
+    63.33% {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+    66.63% {
+      opacity: 0;
+      transform: scaleX(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scaleX(1);
+    }
+  }
+  @keyframes text-1 {
+    0% {
+      color: var(--muted);
+    }
+    33.33% {
+      color: var(--muted);
+    }
+    36.33% {
+      color: var(--ink);
+    }
+    64.33% {
+      color: var(--ink);
+    }
+    66.63% {
+      color: var(--muted);
+    }
+    100% {
+      color: var(--muted);
+    }
+  }
+  @keyframes redraw-2 {
+    0% {
+      stroke-dashoffset: 0;
+    }
+    66.66% {
+      stroke-dashoffset: 0;
+    }
+    66.67% {
+      stroke-dashoffset: 1;
+    }
+    78.67% {
+      stroke-dashoffset: 0;
+    }
+    100% {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes ping-2 {
+    0% {
+      transform: scale(1);
+    }
+    66.67% {
+      transform: scale(1);
+    }
+    71.67% {
+      transform: scale(1.7);
+    }
+    78.67% {
+      transform: scale(1);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  @keyframes bar-2 {
+    0% {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+    66.67% {
+      opacity: 1;
+      transform: scaleX(0);
+    }
+    96.67% {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+    99.97% {
+      opacity: 0;
+      transform: scaleX(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scaleX(1);
+    }
+  }
+  @keyframes text-2 {
+    0% {
+      color: var(--muted);
+    }
+    66.67% {
+      color: var(--muted);
+    }
+    69.67% {
+      color: var(--ink);
+    }
+    97.67% {
+      color: var(--ink);
+    }
+    99.97% {
+      color: var(--muted);
+    }
+    100% {
+      color: var(--muted);
+    }
+  }
+  @keyframes hand-0 {
+    0% {
+      transform: scale(1);
+    }
+    26% {
+      transform: scale(1);
+    }
+    29% {
+      transform: scale(1.8);
+    }
+    33% {
+      transform: scale(1);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  @keyframes hand-1 {
+    0% {
+      transform: scale(1);
+    }
+    59.3% {
+      transform: scale(1);
+    }
+    62.3% {
+      transform: scale(1.8);
+    }
+    66.3% {
+      transform: scale(1);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  @keyframes walk {
+    0% {
+      translate: 0 0;
+      opacity: 1;
+    }
+    30% {
+      translate: 143px 0;
+    }
+    33.3% {
+      translate: 143px 0;
+    }
+    63.3% {
+      translate: 286px 0;
+    }
+    66.7% {
+      translate: 286px 0;
+    }
+    96% {
+      translate: 430px 0;
+      opacity: 1;
+    }
+    98.5% {
+      translate: 430px 0;
+      opacity: 0;
+    }
+    99% {
+      translate: 0 0;
+      opacity: 0;
+    }
+    100% {
+      translate: 0 0;
+      opacity: 1;
+    }
+  }
+  @keyframes fill-line {
+    0% {
+      transform: scaleX(0);
+      opacity: 1;
+    }
+    30% {
+      transform: scaleX(0.333);
+    }
+    33.3% {
+      transform: scaleX(0.333);
+    }
+    63.3% {
+      transform: scaleX(0.667);
+    }
+    66.7% {
+      transform: scaleX(0.667);
+    }
+    96% {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+    99% {
+      transform: scaleX(1);
+      opacity: 0;
+    }
+    100% {
+      transform: scaleX(0);
+      opacity: 0;
+    }
+  }
+  @keyframes flap-open {
+    0% {
+      transform: scaleY(0);
+    }
+    1.5% {
+      transform: scaleY(0);
+    }
+    5% {
+      transform: scaleY(1);
+    }
+    24% {
+      transform: scaleY(1);
+    }
+    27% {
+      transform: scaleY(0);
+    }
+    100% {
+      transform: scaleY(0);
+    }
+  }
+  @keyframes flap-shut {
+    0% {
+      opacity: 1;
+    }
+    1.5% {
+      opacity: 0;
+    }
+    26.5% {
+      opacity: 0;
+    }
+    27% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+  @keyframes letter {
+    0% {
+      translate: 0 0;
+    }
+    5% {
+      translate: 0 0;
+    }
+    10% {
+      translate: 0 -40px;
+    }
+    21% {
+      translate: 0 -40px;
+    }
+    25.5% {
+      translate: 0 0;
+    }
+    100% {
+      translate: 0 0;
+    }
+  }
+  @keyframes tilt {
+    0% {
+      rotate: 0deg;
+    }
+    34% {
+      rotate: 0deg;
+    }
+    36% {
+      rotate: -9deg;
+    }
+    38% {
+      rotate: 8deg;
+    }
+    40% {
+      rotate: -7deg;
+    }
+    42% {
+      rotate: 5deg;
+    }
+    44% {
+      rotate: -3deg;
+    }
+    46% {
+      rotate: 0deg;
+    }
+    100% {
+      rotate: 0deg;
+    }
+  }
+  @keyframes ring {
+    0% {
+      opacity: 0;
+    }
+    34% {
+      opacity: 0;
+    }
+    36% {
+      opacity: 1;
+    }
+    39% {
+      opacity: 0.3;
+    }
+    42% {
+      opacity: 1;
+    }
+    45% {
+      opacity: 0.3;
+    }
+    48% {
+      opacity: 1;
+    }
+    54% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes type-1 {
+    0% {
+      stroke-dashoffset: 1;
+      opacity: 1;
+    }
+    67.5% {
+      stroke-dashoffset: 1;
+    }
+    70.5% {
+      stroke-dashoffset: 0;
+    }
+    97% {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+    100% {
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+  }
+  @keyframes type-2 {
+    0% {
+      stroke-dashoffset: 1;
+      opacity: 1;
+    }
+    70.5% {
+      stroke-dashoffset: 1;
+    }
+    73.5% {
+      stroke-dashoffset: 0;
+    }
+    97% {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+    100% {
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+  }
+  @keyframes type-3 {
+    0% {
+      stroke-dashoffset: 1;
+      opacity: 1;
+    }
+    73.5% {
+      stroke-dashoffset: 1;
+    }
+    76.5% {
+      stroke-dashoffset: 0;
+    }
+    97% {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+    100% {
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+  }
+  @keyframes type-4 {
+    0% {
+      stroke-dashoffset: 1;
+      opacity: 1;
+    }
+    76.5% {
+      stroke-dashoffset: 1;
+    }
+    78.5% {
+      stroke-dashoffset: 0;
+    }
+    97% {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+    100% {
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+  }
+  @keyframes sign {
+    0% {
+      stroke-dashoffset: 1;
+      opacity: 1;
+    }
+    79.5% {
+      stroke-dashoffset: 1;
+    }
+    84% {
+      stroke-dashoffset: 0;
+    }
+    97% {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+    100% {
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+  }
+  @keyframes tick {
+    0% {
+      stroke-dashoffset: 1;
+      opacity: 1;
+    }
+    88.5% {
+      stroke-dashoffset: 1;
+    }
+    91.5% {
+      stroke-dashoffset: 0;
+    }
+    97% {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+    100% {
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+  }
+  @keyframes seal {
+    0% {
+      transform: scale(0);
+      opacity: 1;
+    }
+    85% {
+      transform: scale(0);
+    }
+    87% {
+      transform: scale(1.18);
+    }
+    88.5% {
+      transform: scale(1);
+    }
+    97% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 0;
+    }
+  }
+  @keyframes shot-1 {
+    0% {
+      opacity: 1;
+      clip-path: inset(0 100% 0 0);
+    }
+    12% {
+      clip-path: inset(0 0 0 0);
+    }
+    33.3% {
+      opacity: 1;
+      clip-path: inset(0 0 0 0);
+    }
+    38% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 0;
+      clip-path: inset(0 0 0 0);
+    }
+  }
+  @keyframes shot-2 {
+    0%,
+    33.3% {
+      opacity: 0;
+    }
+    38%,
+    66.7% {
+      opacity: 1;
+    }
+    72%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes studio {
+    0%,
+    66.7% {
+      opacity: 0;
+    }
+    74%,
+    97% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes shot-3 {
+    0%,
+    66.7% {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+    73% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    97% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1);
     }
   }
 </style>
