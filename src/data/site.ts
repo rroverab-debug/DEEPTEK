@@ -37,11 +37,11 @@ export const site = {
   },
   mapUrl: 'https://maps.google.com/?q=Amber+Gem+Tower+Ajman',
   // Opening hours (owner, 2026-12-12): Monday to Saturday 9 AM to 7 PM,
-  // Sunday closed. Shown in the footer, the mobile menu, the contact page,
+  // Sunday closed (not written on the site, owner 2026-12-13). Shown in the footer, the mobile menu, the contact page,
   // llms.txt and the search markup. Keep in step with Google Business Profile
   // and Apple Business Connect.
   hours: {
-    display: 'Mon to Sat, 9 AM to 7 PM (Sunday closed)',
+    display: 'Mon to Sat, 9 AM to 7 PM',
     days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
     opens: '09:00',
     closes: '19:00',

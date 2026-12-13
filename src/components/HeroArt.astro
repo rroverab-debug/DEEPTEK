@@ -25,8 +25,11 @@ const { kind, steps } = Astro.props;
       <g class="marks">
         <path d="M12 4V20M4 12H20M468 4V20M460 12H476M12 340V356M4 348H20M468 340V356M460 348H476" />
       </g>
-      <path class="d guide" style="--i:0" pathLength="1" d="M0 330H480" />
-      <rect class="p dot" style="--i:1" x="22" y="326" width="8" height="8" />
+      <g class="track">
+        <path class="d guide" style="--i:0" pathLength="1" d="M0 330H480" />
+        <path class="progress" d="M22 330H452" />
+        <rect class="p dot" style="--i:1" x="22" y="326" width="8" height="8" />
+      </g>
 
       {
         kind === 'ai' && (
@@ -39,8 +42,8 @@ const { kind, steps } = Astro.props;
             <path class="d soft beat b2" style="--i:6" pathLength="1" d="M360 186A10 10 0 1 1 380 186M394 186A10 10 0 1 1 414 186M370 166A6 6 0 1 1 370.01 166M404 166A6 6 0 1 1 404.01 166" />
             <path class="d dash" style="--i:4" pathLength="1" d="M146 175H199M281 175H334" />
             <circle class="p accent-fill beat b1" style="--i:6" cx="240" cy="175" r="5" />
-            <circle class="p accent-fill hop beat b0" style="--i:7;--dx:53px" cx="146" cy="175" r="4" />
-            <circle class="p accent-fill hop beat b1" style="--i:7;--dx:53px" cx="281" cy="175" r="4" />
+            <circle class="p accent-fill hop b0" style="--i:7;--dx:53px" cx="146" cy="175" r="4" />
+            <circle class="p accent-fill hop b1" style="--i:7;--dx:53px" cx="281" cy="175" r="4" />
           </g>
         )
       }
@@ -62,12 +65,35 @@ const { kind, steps } = Astro.props;
       {
         kind === 'creative' && (
           <g class="ink">
-            <path class="d" style="--i:1" pathLength="1" d="M110 50H370V300H110Z" />
-            <path class="d soft beat b0" style="--i:2" pathLength="1" d="M96 50H80M110 36V20M384 50H400M370 36V20M96 300H80M110 314V330M384 300H400M370 314V330" />
-            <path class="d soft beat b1" style="--i:3" pathLength="1" d="M110 50L370 300M370 50L110 300" />
-            <path class="d beat b1" style="--i:4" pathLength="1" d="M240 95A80 80 0 1 1 239.99 95" />
-            <path class="d beat b2" style="--i:5" pathLength="1" d="M190 225H290M240 175V275" />
-            <circle class="p accent-fill beat b2" style="--i:6" cx="240" cy="175" r="6" />
+            {/* Brief: construction guides for a branded coffee cup and box */}
+            <path class="d soft beat b0" style="--i:1" pathLength="1" d="M190 24V316M110 322H270M110 316V328M270 316V328M300 134H440M300 306H440" />
+            <path class="d soft beat b0" style="--i:2" pathLength="1" d="M120 160H260M120 240H260M300 210H400" />
+            {/* Final: colour fills, painted under the sketch lines */}
+            <ellipse class="paint shade" cx="190" cy="312" rx="70" ry="6" />
+            <ellipse class="paint shade" cx="372" cy="304" rx="72" ry="6" />
+            <path class="paint cup" d="M126 108H254L240 300Q239 308 230 308H150Q141 308 140 300Z" />
+            <path class="paint navy" d="M128 92H252Q258 92 258 98V108H122V98Q122 92 128 92ZM140 92Q144 76 160 74H220Q236 76 240 92Z" />
+            <path class="paint orange" d="M130 160H250L244.4 240H135.6Z" />
+            <circle class="paint cup" cx="190" cy="200" r="22" />
+            <path class="paint navy" d="M182 188V212H190Q202 212 202 200Q202 188 190 188Z" />
+            <path class="paint navy" d="M300 170H400V300H300Z" />
+            <path class="paint orange-soft" d="M300 170L330 148H430L400 170Z" />
+            <path class="paint navy-deep" d="M400 170L430 148V278L400 300Z" />
+            <path class="paint orange" d="M300 250H400V264H300Z" />
+            <circle class="paint orange" cx="350" cy="214" r="16" />
+            <rect class="paint navy" x="300" y="96" width="24" height="24" rx="4" />
+            <rect class="paint orange" x="332" y="96" width="24" height="24" rx="4" />
+            <rect class="paint cup" x="364" y="96" width="24" height="24" rx="4" />
+            {/* Sketch: the ink outlines */}
+            <path class="d beat b1" style="--i:3" pathLength="1" d="M126 108H254L240 300Q239 308 230 308H150Q141 308 140 300Z" />
+            <path class="d beat b1" style="--i:4" pathLength="1" d="M128 92H252Q258 92 258 98V108H122V98Q122 92 128 92ZM140 92Q144 76 160 74H220Q236 76 240 92" />
+            <path class="d beat b1" style="--i:4" pathLength="1" d="M130 160H250L244.4 240H135.6Z" />
+            <path class="d beat b1" style="--i:5" pathLength="1" d="M168 200A22 22 0 1 0 212 200A22 22 0 1 0 168 200M182 188V212H190Q202 212 202 200Q202 188 190 188Z" />
+            <path class="d soft beat b1" style="--i:5" pathLength="1" d="M170 62Q164 52 170 42Q176 32 170 22M192 58Q186 48 192 38Q198 28 192 18M214 62Q208 52 214 42Q220 32 214 22" />
+            <path class="d beat b1" style="--i:6" pathLength="1" d="M300 170H400V300H300ZM300 170L330 148H430L400 170M400 300L430 278V148" />
+            <path class="d beat b1" style="--i:6" pathLength="1" d="M300 250H400M300 264H400M334 214A16 16 0 1 0 366 214A16 16 0 1 0 334 214" />
+            <path class="d soft beat b2" style="--i:7" pathLength="1" d="M300 96H324V120H300ZM332 96H356V120H332ZM364 96H388V120H364Z" />
+            <circle class="p accent-fill beat b2" style="--i:8" cx="404" cy="108" r="5" />
           </g>
         )
       }
@@ -91,20 +117,43 @@ const { kind, steps } = Astro.props;
       {
         kind === 'contact' && (
           <g class="ink">
-            <path class="d" style="--i:1" pathLength="1" d="M28 128H148V212H28ZM28 128L88 174L148 128" />
+            {/* 01 Your message: the flap opens and the letter pops up */}
+            <path class="flap-open" d="M28 128L88 86L148 128Z" />
+            <g class="letter">
+              <path class="sheet-fill" d="M42 140H134V206H42Z" />
+              <path class="d soft" style="--i:2" pathLength="1" d="M42 140H134V206H42ZM54 154H122M54 166H110" />
+            </g>
+            <path class="sheet-fill" d="M28 128H148V212H28Z" />
+            <path class="d" style="--i:1" pathLength="1" d="M28 128H148V212H28Z" />
+            <path class="d flap-shut" style="--i:1" pathLength="1" d="M28 128L88 174L148 128" />
+            <path class="d soft" style="--i:2" pathLength="1" d="M28 212L74 168M148 212L102 168" />
             <circle class="p accent-fill beat b0" style="--i:2" cx="148" cy="128" r="6" />
-            <path class="d" style="--i:3" pathLength="1" d="M218 98H262Q274 98 274 110V230Q274 242 262 242H218Q206 242 206 230V110Q206 98 218 98Z" />
-            <path class="d soft" style="--i:3" pathLength="1" d="M232 112H248M234 228H246" />
-            <path class="d soft" style="--i:4" pathLength="1" d="M222 132H258V154H222Z" />
-            <path class="d soft" style="--i:4" pathLength="1" d="M222 168H252M222 180H244" />
-            <path class="d accent ring beat b1" style="--i:4" pathLength="1" d="M224 84Q240 74 256 84M214 72Q240 54 266 72" />
-            <path class="d" style="--i:5" pathLength="1" d="M332 96H452V248H332Z" />
-            <path class="d soft lines beat b2" style="--i:6" pathLength="1" d="M348 122H436M348 140H436M348 158H412" />
-            <path class="d accent check beat b2" style="--i:7" pathLength="1" d="M366 206L380 220L408 192" />
+            {/* 02 A short call: the phone tilts and rings */}
+            <g class="phone">
+              <path class="d" style="--i:3" pathLength="1" d="M218 98H262Q274 98 274 110V230Q274 242 262 242H218Q206 242 206 230V110Q206 98 218 98Z" />
+              <path class="d soft" style="--i:3" pathLength="1" d="M232 112H248M234 228H246" />
+              <path class="d soft" style="--i:4" pathLength="1" d="M222 132H258V154H222Z" />
+              <path class="d soft" style="--i:4" pathLength="1" d="M222 168H252M222 180H244" />
+              <circle class="p accent-fill beat b1" style="--i:5" cx="240" cy="208" r="8" />
+            </g>
+            <path class="d accent ring" style="--i:5" pathLength="1" d="M224 84Q240 74 256 84M214 72Q240 54 266 72" />
+            {/* 03 Written proposal: lines type in, then seal, signature and tick */}
+            <path class="sheet-fill" d="M332 96H452V248H332Z" />
+            <path class="d" style="--i:6" pathLength="1" d="M332 96H452V248H332Z" />
+            <path class="type t1" pathLength="1" d="M346 118H438" />
+            <path class="type t2" pathLength="1" d="M346 134H438" />
+            <path class="type t3" pathLength="1" d="M346 150H438" />
+            <path class="type t4" pathLength="1" d="M346 166H404" />
+            <path class="sign" pathLength="1" d="M346 226Q352 204 358 222Q362 236 368 218Q373 206 378 222Q382 232 390 214" />
+            <g class="seal">
+              <circle class="accent-fill" cx="422" cy="220" r="15" />
+              <circle class="seal-ring" cx="422" cy="220" r="11" />
+            </g>
+            <path class="tick" pathLength="1" d="M415 220L420 225L429 215" />
             <path class="d dash" style="--i:2" pathLength="1" d="M148 170H206" />
             <path class="d dash" style="--i:4" pathLength="1" d="M274 170H332" />
-            <circle class="p accent-fill hop beat b0" style="--i:2;--dx:54px" cx="150" cy="170" r="4" />
-            <circle class="p accent-fill hop beat b1" style="--i:4;--dx:54px" cx="276" cy="170" r="4" />
+            <circle class="p accent-fill hop b0" style="--i:2;--dx:54px" cx="150" cy="170" r="4" />
+            <circle class="p accent-fill hop b1" style="--i:4;--dx:54px" cx="276" cy="170" r="4" />
           </g>
         )
       }
@@ -165,6 +214,59 @@ const { kind, steps } = Astro.props;
     stroke-width: 1;
     opacity: 0.55;
   }
+  .progress {
+    stroke: var(--accent);
+    stroke-width: 2;
+    transform-box: fill-box;
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+  .sheet-fill {
+    fill: color-mix(in srgb, var(--paper) 70%, #fff);
+  }
+  .flap-open {
+    fill: color-mix(in srgb, var(--paper) 40%, #fff);
+    stroke: currentColor;
+    stroke-width: 1.5;
+    transform: scaleY(0);
+  }
+  .flap-open,
+  .letter,
+  .phone,
+  .seal {
+    transform-box: fill-box;
+  }
+  .flap-open {
+    transform-origin: 50% 100%;
+  }
+  .phone {
+    transform-origin: 50% 100%;
+  }
+  .seal {
+    transform-origin: center;
+  }
+  .type,
+  .sign {
+    stroke: var(--muted);
+    stroke-width: 1.5;
+  }
+  .sign {
+    stroke: var(--ink);
+  }
+  .seal-ring {
+    stroke: #fff;
+    stroke-width: 1;
+    opacity: 0.7;
+  }
+  .tick {
+    stroke: #fff;
+    stroke-width: 2.25;
+  }
+  .type,
+  .sign,
+  .tick {
+    stroke-dasharray: 1;
+  }
   .dot,
   .accent-fill {
     fill: var(--accent);
@@ -196,6 +298,37 @@ const { kind, steps } = Astro.props;
 
   /* One fixed column per step: labels wrap inside their own column, so the
      row never spills past the drawing or under the WhatsApp button. */
+  /* Creative: flat brand colours that paint in at the Final design step. */
+  .paint {
+    stroke: none;
+  }
+  .paint.cup {
+    fill: #fff;
+  }
+  .paint.navy {
+    fill: var(--night);
+  }
+  .paint.navy-deep {
+    fill: color-mix(in srgb, var(--night) 80%, #000);
+  }
+  .paint.orange {
+    fill: var(--accent);
+  }
+  .paint.orange-soft {
+    fill: color-mix(in srgb, var(--accent) 70%, #fff);
+  }
+  .paint.shade {
+    fill: color-mix(in srgb, var(--ink) 10%, transparent);
+  }
+  /* The cup's logo would read backwards if mirrored in Arabic. */
+  :global([dir='rtl']) .art-creative svg {
+    transform: none;
+  }
+  :global([dir='rtl']) .art-creative .track {
+    transform: scaleX(-1);
+    transform-origin: 240px 0;
+  }
+
   .tags {
     display: grid;
     grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
@@ -237,6 +370,7 @@ const { kind, steps } = Astro.props;
   }
 
   @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+    /* Intro: the drawing inks itself in once. */
     .d:not(.dash) {
       stroke-dashoffset: 1;
       animation: draw 0.8s var(--ease) forwards;
@@ -261,55 +395,138 @@ const { kind, steps } = Astro.props;
       animation-delay: calc(var(--t) * 0.25s + 0.7s);
     }
 
-    /* After the drawing: a slow loop, one step at a time (2s each). */
-    .tags li::before {
-      animation: step-bar calc(var(--n, 3) * 2s) ease-out infinite;
-      animation-delay: calc(var(--t) * 2s + 2.2s);
+    /* Then one 9s loop, 3s per step, all on the same clock (each step has
+       its own keyframes, so nothing depends on staggered delays). */
+    .tags li:nth-child(1)::before {
+      animation: bar-0 9s linear 2.4s infinite;
     }
-    .tags li .label {
-      animation: step-text calc(var(--n, 3) * 2s) ease infinite;
-      animation-delay: calc(var(--t) * 2s + 2.2s);
+    .tags li:nth-child(1) .label {
+      animation: text-0 9s ease 2.4s infinite;
     }
-    /* Each drawing acts out its three steps in the same loop as the tags:
-       a part is redrawn, a dot pings or a dot travels to the next part. */
-    .beat {
-      --b: 0;
-      --loop: calc(var(--b) * 2s + 2.2s);
-    }
-    .b1 {
-      --b: 1;
-    }
-    .b2 {
-      --b: 2;
-    }
-    .d.beat {
+    .d.beat.b0 {
       animation:
-        draw 0.8s var(--ease) forwards,
-        rewrite 6s var(--ease) infinite;
-      animation-delay: calc(var(--i) * 0.14s + 0.3s), var(--loop);
+        draw 0.8s var(--ease) calc(var(--i) * 0.14s + 0.3s) forwards,
+        redraw-0 9s var(--ease) 2.4s infinite;
     }
-    .p.beat {
+    .p.beat.b0 {
       animation:
-        pop 0.45s var(--ease) forwards,
-        ping 6s ease-in-out infinite;
-      animation-delay: calc(var(--i) * 0.14s + 0.45s), var(--loop);
+        pop 0.45s var(--ease) calc(var(--i) * 0.14s + 0.45s) forwards,
+        ping-0 9s ease-in-out 2.4s infinite;
     }
-    .p.hop {
+    .p.hop.b0 {
       animation:
-        pop 0.3s var(--ease) forwards,
-        hop 6s var(--ease) infinite;
-      animation-delay: calc(var(--i) * 0.14s + 0.45s), var(--loop);
+        pop 0.3s var(--ease) calc(var(--i) * 0.14s + 0.45s) forwards,
+        hop-0 9s var(--ease) 2.4s infinite;
+    }
+    .tags li:nth-child(2)::before {
+      animation: bar-1 9s linear 2.4s infinite;
+    }
+    .tags li:nth-child(2) .label {
+      animation: text-1 9s ease 2.4s infinite;
+    }
+    .d.beat.b1 {
+      animation:
+        draw 0.8s var(--ease) calc(var(--i) * 0.14s + 0.3s) forwards,
+        redraw-1 9s var(--ease) 2.4s infinite;
+    }
+    .p.beat.b1 {
+      animation:
+        pop 0.45s var(--ease) calc(var(--i) * 0.14s + 0.45s) forwards,
+        ping-1 9s ease-in-out 2.4s infinite;
+    }
+    .p.hop.b1 {
+      animation:
+        pop 0.3s var(--ease) calc(var(--i) * 0.14s + 0.45s) forwards,
+        hop-1 9s var(--ease) 2.4s infinite;
+    }
+    .tags li:nth-child(3)::before {
+      animation: bar-2 9s linear 2.4s infinite;
+    }
+    .tags li:nth-child(3) .label {
+      animation: text-2 9s ease 2.4s infinite;
+    }
+    .d.beat.b2 {
+      animation:
+        draw 0.8s var(--ease) calc(var(--i) * 0.14s + 0.3s) forwards,
+        redraw-2 9s var(--ease) 2.4s infinite;
+    }
+    .p.beat.b2 {
+      animation:
+        pop 0.45s var(--ease) calc(var(--i) * 0.14s + 0.45s) forwards,
+        ping-2 9s ease-in-out 2.4s infinite;
+    }
+    /* The orange dot walks the bottom line, start to end, one third per
+       step, with the line filling in behind it. */
+    .dot {
+      animation:
+        pop 0.45s var(--ease) 0.6s forwards,
+        walk 9s var(--ease) 2.4s infinite;
+    }
+    .progress {
+      animation: fill-line 9s var(--ease) 2.4s infinite;
+    }
+    .paint {
+      opacity: 0;
+      animation: paint 9s var(--ease) 2.4s infinite;
+    }
+
+    /* Contact: flap opens, letter pops up; phone tilts and rings; the
+       proposal types in, then seal, signature and tick, and it repeats. */
+    .flap-open {
+      transform: scaleY(0);
+      animation: flap-open 9s var(--ease) 2.4s infinite;
+    }
+    .d.flap-shut {
+      animation:
+        draw 0.8s var(--ease) calc(var(--i) * 0.14s + 0.3s) forwards,
+        flap-shut 9s linear 2.4s infinite;
+    }
+    .letter {
+      animation: letter 9s var(--ease) 2.4s infinite;
+    }
+    .phone {
+      animation: tilt 9s ease-in-out 2.4s infinite;
     }
     .d.ring {
+      opacity: 0;
       animation:
-        draw 0.8s var(--ease) forwards,
-        ring 6s ease-in-out infinite;
-      animation-delay: calc(var(--i) * 0.14s + 0.3s), var(--loop);
+        draw 0.8s var(--ease) calc(var(--i) * 0.14s + 0.3s) forwards,
+        ring 9s ease-in-out 2.4s infinite;
+    }
+    .type,
+    .sign,
+    .tick {
+      stroke-dashoffset: 1;
+    }
+    .t1 {
+      animation: type-1 9s linear 2.4s infinite;
+    }
+    .t2 {
+      animation: type-2 9s linear 2.4s infinite;
+    }
+    .t3 {
+      animation: type-3 9s linear 2.4s infinite;
+    }
+    .t4 {
+      animation: type-4 9s linear 2.4s infinite;
+    }
+    .seal {
+      transform: scale(0);
+      animation: seal 9s var(--ease) 2.4s infinite;
+    }
+    .sign {
+      animation: sign 9s ease-in-out 2.4s infinite;
+    }
+    .tick {
+      animation: tick 9s var(--ease) 2.4s infinite;
     }
   }
   @media (min-width: 64rem) and (prefers-reduced-motion: reduce) {
     .tags li:first-child::before {
       transform: none;
+    }
+    .d.ring {
+      opacity: 0;
     }
   }
 
@@ -333,93 +550,603 @@ const { kind, steps } = Astro.props;
       transform: scale(1);
     }
   }
-  @keyframes step-bar {
-    0% {
-      transform: scaleX(0);
-      opacity: 1;
-    }
-    18%,
-    30% {
-      transform: scaleX(1);
-      opacity: 1;
-    }
-    34%,
-    100% {
-      transform: scaleX(1);
-      opacity: 0;
-    }
-  }
-  @keyframes step-text {
-    0%,
-    34%,
-    100% {
-      color: inherit;
-    }
-    4%,
-    30% {
-      color: var(--ink);
-    }
-  }
-  @keyframes ping {
-    0%,
-    30%,
-    100% {
-      transform: scale(1);
-    }
-    8% {
-      transform: scale(1.6);
-    }
-    16% {
-      transform: scale(1);
-    }
-  }
-  @keyframes hop {
-    0% {
-      translate: 0 0;
-      opacity: 0;
-    }
-    4% {
-      opacity: 1;
-    }
-    24% {
-      translate: var(--dx, 54px) 0;
-      opacity: 1;
-    }
-    30%,
-    100% {
-      translate: var(--dx, 54px) 0;
-      opacity: 0;
-    }
-  }
-  @keyframes ring {
-    0%,
-    30%,
-    100% {
-      opacity: 0.25;
-    }
-    5%,
-    10%,
-    20% {
-      opacity: 1;
-    }
-    7.5%,
-    15% {
-      opacity: 0.4;
-    }
-  }
-  @keyframes rewrite {
-    0% {
-      stroke-dashoffset: 1;
-    }
-    20%,
-    100% {
-      stroke-dashoffset: 0;
-    }
-  }
   @keyframes rise {
     to {
       opacity: 1;
       transform: none;
+    }
+  }
+  @keyframes redraw-0 {
+    0% {
+      stroke-dashoffset: 1;
+    }
+    12% {
+      stroke-dashoffset: 0;
+    }
+    100% {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes ping-0 {
+    0% {
+      transform: scale(1);
+    }
+    5% {
+      transform: scale(1.7);
+    }
+    12% {
+      transform: scale(1);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  @keyframes bar-0 {
+    0% {
+      opacity: 1;
+      transform: scaleX(0);
+    }
+    30% {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+    33.3% {
+      opacity: 0;
+      transform: scaleX(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scaleX(1);
+    }
+  }
+  @keyframes text-0 {
+    0% {
+      color: var(--muted);
+    }
+    3% {
+      color: var(--ink);
+    }
+    31% {
+      color: var(--ink);
+    }
+    33.3% {
+      color: var(--muted);
+    }
+    100% {
+      color: var(--muted);
+    }
+  }
+  @keyframes hop-0 {
+    0% {
+      opacity: 0;
+      translate: 0 0;
+    }
+    20% {
+      opacity: 1;
+      translate: 0 0;
+    }
+    30% {
+      opacity: 1;
+      translate: var(--dx) 0;
+    }
+    33.3% {
+      opacity: 0;
+      translate: var(--dx) 0;
+    }
+    100% {
+      opacity: 0;
+      translate: var(--dx) 0;
+    }
+  }
+  @keyframes redraw-1 {
+    0% {
+      stroke-dashoffset: 0;
+    }
+    33.32% {
+      stroke-dashoffset: 0;
+    }
+    33.33% {
+      stroke-dashoffset: 1;
+    }
+    45.33% {
+      stroke-dashoffset: 0;
+    }
+    100% {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes ping-1 {
+    0% {
+      transform: scale(1);
+    }
+    33.33% {
+      transform: scale(1);
+    }
+    38.33% {
+      transform: scale(1.7);
+    }
+    45.33% {
+      transform: scale(1);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  @keyframes bar-1 {
+    0% {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+    33.33% {
+      opacity: 1;
+      transform: scaleX(0);
+    }
+    63.33% {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+    66.63% {
+      opacity: 0;
+      transform: scaleX(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scaleX(1);
+    }
+  }
+  @keyframes text-1 {
+    0% {
+      color: var(--muted);
+    }
+    33.33% {
+      color: var(--muted);
+    }
+    36.33% {
+      color: var(--ink);
+    }
+    64.33% {
+      color: var(--ink);
+    }
+    66.63% {
+      color: var(--muted);
+    }
+    100% {
+      color: var(--muted);
+    }
+  }
+  @keyframes hop-1 {
+    0% {
+      opacity: 0;
+      translate: 0 0;
+    }
+    33.33% {
+      opacity: 0;
+      translate: 0 0;
+    }
+    53.33% {
+      opacity: 1;
+      translate: 0 0;
+    }
+    63.33% {
+      opacity: 1;
+      translate: var(--dx) 0;
+    }
+    66.63% {
+      opacity: 0;
+      translate: var(--dx) 0;
+    }
+    100% {
+      opacity: 0;
+      translate: var(--dx) 0;
+    }
+  }
+  @keyframes redraw-2 {
+    0% {
+      stroke-dashoffset: 0;
+    }
+    66.66% {
+      stroke-dashoffset: 0;
+    }
+    66.67% {
+      stroke-dashoffset: 1;
+    }
+    78.67% {
+      stroke-dashoffset: 0;
+    }
+    100% {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes ping-2 {
+    0% {
+      transform: scale(1);
+    }
+    66.67% {
+      transform: scale(1);
+    }
+    71.67% {
+      transform: scale(1.7);
+    }
+    78.67% {
+      transform: scale(1);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  @keyframes bar-2 {
+    0% {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+    66.67% {
+      opacity: 1;
+      transform: scaleX(0);
+    }
+    96.67% {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+    99.97% {
+      opacity: 0;
+      transform: scaleX(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scaleX(1);
+    }
+  }
+  @keyframes text-2 {
+    0% {
+      color: var(--muted);
+    }
+    66.67% {
+      color: var(--muted);
+    }
+    69.67% {
+      color: var(--ink);
+    }
+    97.67% {
+      color: var(--ink);
+    }
+    99.97% {
+      color: var(--muted);
+    }
+    100% {
+      color: var(--muted);
+    }
+  }
+  @keyframes type-1 {
+    0% {
+      stroke-dashoffset: 1;
+    }
+    68% {
+      stroke-dashoffset: 1;
+    }
+    72.5% {
+      stroke-dashoffset: 0;
+    }
+    97% {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+    100% {
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+  }
+  @keyframes type-2 {
+    0% {
+      stroke-dashoffset: 1;
+    }
+    72.5% {
+      stroke-dashoffset: 1;
+    }
+    77% {
+      stroke-dashoffset: 0;
+    }
+    97% {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+    100% {
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+  }
+  @keyframes type-3 {
+    0% {
+      stroke-dashoffset: 1;
+    }
+    77% {
+      stroke-dashoffset: 1;
+    }
+    81.5% {
+      stroke-dashoffset: 0;
+    }
+    97% {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+    100% {
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+  }
+  @keyframes type-4 {
+    0% {
+      stroke-dashoffset: 1;
+    }
+    81.5% {
+      stroke-dashoffset: 1;
+    }
+    84.5% {
+      stroke-dashoffset: 0;
+    }
+    97% {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+    100% {
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+  }
+  @keyframes sign {
+    0% {
+      stroke-dashoffset: 1;
+    }
+    86% {
+      stroke-dashoffset: 1;
+    }
+    90.5% {
+      stroke-dashoffset: 0;
+    }
+    97% {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+    100% {
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+  }
+  @keyframes tick {
+    0% {
+      stroke-dashoffset: 1;
+    }
+    92.5% {
+      stroke-dashoffset: 1;
+    }
+    95% {
+      stroke-dashoffset: 0;
+    }
+    97% {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+    100% {
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+  }
+  @keyframes seal {
+    0% {
+      transform: scale(0);
+      opacity: 1;
+    }
+    89% {
+      transform: scale(0);
+    }
+    91% {
+      transform: scale(1.18);
+    }
+    92.5% {
+      transform: scale(1);
+    }
+    97% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 0;
+    }
+  }
+  @keyframes walk {
+    0% {
+      translate: 0 0;
+      opacity: 1;
+    }
+    30% {
+      translate: 143px 0;
+    }
+    33.3% {
+      translate: 143px 0;
+    }
+    63.3% {
+      translate: 286px 0;
+    }
+    66.7% {
+      translate: 286px 0;
+    }
+    96% {
+      translate: 430px 0;
+      opacity: 1;
+    }
+    98.5% {
+      translate: 430px 0;
+      opacity: 0;
+    }
+    99% {
+      translate: 0 0;
+      opacity: 0;
+    }
+    100% {
+      translate: 0 0;
+      opacity: 1;
+    }
+  }
+  @keyframes fill-line {
+    0% {
+      transform: scaleX(0);
+      opacity: 1;
+    }
+    30% {
+      transform: scaleX(0.333);
+    }
+    33.3% {
+      transform: scaleX(0.333);
+    }
+    63.3% {
+      transform: scaleX(0.667);
+    }
+    66.7% {
+      transform: scaleX(0.667);
+    }
+    96% {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+    99% {
+      transform: scaleX(1);
+      opacity: 0;
+    }
+    100% {
+      transform: scaleX(0);
+      opacity: 0;
+    }
+  }
+  @keyframes paint {
+    0% {
+      opacity: 0;
+    }
+    66.7% {
+      opacity: 0;
+    }
+    72% {
+      opacity: 1;
+    }
+    97% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes flap-open {
+    0% {
+      transform: scaleY(0);
+    }
+    1.5% {
+      transform: scaleY(0);
+    }
+    5% {
+      transform: scaleY(1);
+    }
+    24% {
+      transform: scaleY(1);
+    }
+    27% {
+      transform: scaleY(0);
+    }
+    100% {
+      transform: scaleY(0);
+    }
+  }
+  @keyframes flap-shut {
+    0% {
+      opacity: 1;
+    }
+    1.5% {
+      opacity: 0;
+    }
+    26.5% {
+      opacity: 0;
+    }
+    27% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+  @keyframes letter {
+    0% {
+      translate: 0 0;
+    }
+    5% {
+      translate: 0 0;
+    }
+    10% {
+      translate: 0 -44px;
+    }
+    21% {
+      translate: 0 -44px;
+    }
+    25% {
+      translate: 0 0;
+    }
+    100% {
+      translate: 0 0;
+    }
+  }
+  @keyframes tilt {
+    0% {
+      rotate: 0deg;
+    }
+    34% {
+      rotate: 0deg;
+    }
+    36% {
+      rotate: -9deg;
+    }
+    38% {
+      rotate: 8deg;
+    }
+    40% {
+      rotate: -7deg;
+    }
+    42% {
+      rotate: 5deg;
+    }
+    44% {
+      rotate: -3deg;
+    }
+    46% {
+      rotate: 0deg;
+    }
+    100% {
+      rotate: 0deg;
+    }
+  }
+  @keyframes ring {
+    0% {
+      opacity: 0;
+    }
+    34% {
+      opacity: 0;
+    }
+    36% {
+      opacity: 1;
+    }
+    39% {
+      opacity: 0.3;
+    }
+    42% {
+      opacity: 1;
+    }
+    45% {
+      opacity: 0.3;
+    }
+    48% {
+      opacity: 1;
+    }
+    54% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 0;
     }
   }
 </style>
