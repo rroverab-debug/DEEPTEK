@@ -256,20 +256,20 @@ const markers = [
       max-width: 40rem;
       justify-self: end;
       padding: 1.25rem 1.5rem 1.5rem;
-      border: 1px solid var(--line);
-      background:
-        linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 100% 2.5rem,
-        linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 2.5rem 100%;
+      border: 1px solid color-mix(in srgb, var(--line) 28%, transparent);
       background-color: var(--paper);
-      background-blend-mode: normal;
     }
   }
-  /* Grid paper, kept very faint. */
+  /* Grid paper, kept very faint. The outer border uses the same faint
+     colour as the grid lines (owner, 2026-12-13). */
   .bp::before {
     content: '';
     position: absolute;
     inset: 0;
-    background: color-mix(in srgb, var(--paper) 72%, transparent);
+    --g: color-mix(in srgb, var(--line) 28%, transparent);
+    background:
+      linear-gradient(var(--g) 1px, transparent 1px) 0 0 / 100% 2.5rem,
+      linear-gradient(90deg, var(--g) 1px, transparent 1px) 0 0 / 2.5rem 100%;
     pointer-events: none;
   }
   .bp > * {
@@ -287,7 +287,7 @@ const markers = [
   .corner::after {
     content: '';
     position: absolute;
-    background: var(--ink);
+    background: color-mix(in srgb, var(--ink) 40%, transparent);
   }
   .corner::before {
     left: 5px;
