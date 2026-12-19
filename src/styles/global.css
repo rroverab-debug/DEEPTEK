@@ -8,8 +8,8 @@
   /* Colour: 60-30-10, taken from the brand logo.
      60% ivory surfaces, 30% logo navy #001627 (text and dark sections),
      10% the brand orange #EC4A12 (logo #F84F16 a touch deeper) for actions and small accents. */
-  --paper: #faf8f4; /* soft off-white with a faint warm touch, main background */
-  --paper-2: #fffefb; /* near-white: cards and panels sit on --paper */
+  --paper: #fbfbf9; /* soft off-white, almost neutral (owner 2026-12-17: whiter, no ivory/yellow tint on phones), main background */
+  --paper-2: #ffffff; /* white: cards and panels sit on --paper */
   --ink: #001627; /* logo navy ("eeptek"), 17.3:1 on --paper */
   --ink-2: #1c2f40;
   --muted: #526170; /* navy grey, 6.0:1 on --paper, 6.3:1 on --paper-2 */
@@ -20,7 +20,7 @@
   --night-muted: #a9b6c3; /* 8.9:1 on --night */
   --accent: #ec4a12; /* logo orange #F84F16 made a touch deeper (owner, 2026-12-05): headline words, brackets, lines, shapes; 4.9:1 on --night, 3.5:1 on --paper (large text only) */
   --accent-strong: #c73b0b; /* same orange, a shade deeper, for small text and buttons on ivory, 4.9:1 on --paper */
-  --on-accent: #faf8f4; /* text on --accent-strong, 4.9:1 */
+  --on-accent: #fbfbf9; /* text on --accent-strong, 4.9:1 */
   --focus: var(--accent-strong);
 
   /* Type */
