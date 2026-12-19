@@ -515,7 +515,8 @@ export const faqs = [
 
 // Short "who we are" questions on the home page (with FAQPage markup), so
 // search and AI answers see that DeepTek, DeepTek Innovations, DeepTek Digital
-// and DeepTek Dev are one company, and that AI automation is a core service.
+// and DeepTek Dev are one company, and that AI automation is a core service,
+// plus the cost, timing and how-to-start questions visitors search for.
 // Keep every answer to real services only: no client names or results.
 export const homeFaqs = [
   {
@@ -533,5 +534,17 @@ export const homeFaqs = [
   {
     q: 'Where is DeepTek based?',
     a: 'DeepTek Innovations FZC LLC is based in Ajman, United Arab Emirates, at Amber Gem Tower on Sheikh Khalifa Street. We work with businesses in all seven emirates and, mostly remotely, in Saudi Arabia, Qatar, Kuwait, Bahrain and Oman.',
+  },
+  {
+    q: 'How much does DeepTek cost?',
+    a: 'It depends on what you need. After a free first consultation we send a written quote with a fixed or capped price, so you know the cost before any work starts. Monthly services such as marketing, automation care and IT support have no long lock-in.',
+  },
+  {
+    q: 'How long does it take to see results?',
+    a: 'A simple website, Google Business Profile setup or first automation is usually ready within a few weeks. SEO and organic social media build over several months, while paid ads can bring enquiries soon after launch. We share clear numbers every month.',
+  },
+  {
+    q: 'How do I get started with DeepTek?',
+    a: 'Book a free consultation through the contact form, WhatsApp or a phone call. We reply within one working day, learn about your business and goals, then send a clear plan with timelines and a price. Nothing starts until you agree.',
   },
 ] as const;
