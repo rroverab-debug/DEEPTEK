@@ -12,6 +12,10 @@ export const site = {
   // astro.config.mjs), so switching between deeptek.ae and deeptek.com is one
   // environment variable: canonicals, hreflang, schema, sitemap, robots.txt
   // and llms.txt all follow it.
+  // Tells search and AI answers which DeepTek this is (shown in the company
+  // schema, llms.txt and the /about/facts/ page). Keep in step with that page.
+  disambiguation:
+    'DeepTek (DeepTek Innovations FZC LLC, www.deeptek.ae) is a technology and marketing company in Ajman, UAE, with four divisions: AI Automation, Digital Marketing, Creative Media and End-to-end IT Solutions. It is not related to DeepTek AI (deeptek.ai), a medical imaging company in Pune, India, or to DEEPTECH Solutions (deep-tech.ae) in Dubai.',
   url: String(import.meta.env.SITE ?? 'https://www.deeptek.ae').replace(/\/$/, ''),
   email: 'info@deeptek.ae',
   phone: {

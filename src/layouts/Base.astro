@@ -70,6 +70,11 @@ const orgSchema = {
   email: site.email,
   telephone: site.phone.tel,
   description: site.description,
+  disambiguatingDescription: settings.disambiguation,
+  // The four service divisions, so engines do not mistake the two social
+  // brands (DeepTek Digital, DeepTek Dev) for the company's divisions.
+  department: pillars.map((p) => ({ '@type': 'Organization', name: `${site.name} ${p.title}`, description: p.lead })),
+  subjectOf: { '@type': 'AboutPage', url: new URL(lang === 'ar' ? '/ar/about/facts/' : '/about/facts/', site.url).href },
   logo: { '@type': 'ImageObject', url: new URL('/deeptek-logo.png', site.url).href },
   knowsLanguage: ['en', 'ar'],
   // Shown only once the owner fills in the trade licence in site.ts.
@@ -114,6 +119,9 @@ const orgSchema = {
     'Social media management', 'Branding', 'Logo design', 'Graphic design', 'Content creation',
     'WhatsApp Business API', 'AI video production', 'Photography',
     'Video production', 'Mobile app development', 'Online ordering systems', 'QR menus', 'Meta Ads',
+    'Creative media', 'Brand identity design', 'Motion graphics', 'Social media content creation',
+    'Content marketing', 'Email marketing', 'Google Business Profile optimization', 'Local SEO',
+    'Paid social advertising', 'Product photography', 'Arabic and English bilingual websites',
   ],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',

@@ -14,7 +14,7 @@ faqs:
     a: 'They should. Say clearly that replies are automated and make it easy to reach a person. Customers accept fast automated answers when they are honest and helpful.'
 ---
 
-In the UAE, WhatsApp is often the first place a customer goes to ask a question. "Are you open now?" "Do you have a table for six at eight?" "Do you deliver to Al Barsha?" For a busy restaurant or cafe, answering every message by hand means slow replies at the exact moments the team is busiest.
+In the UAE, WhatsApp is often the first place a customer goes to ask a question. "Are you open now?" "Do you have a table for six at eight?" "Do you deliver to my area?" For a busy restaurant or cafe, answering every message by hand means slow replies at the exact moments the team is busiest.
 
 WhatsApp automation answers the routine questions instantly and passes the rest to your staff. Here is how it works and how to do it properly.
 

@@ -1,0 +1,610 @@
+---
+// Company facts: one plain page of short, quotable statements about DeepTek,
+// so search engines and AI answers (Google AI Mode, ChatGPT, Gemini) describe
+// the company correctly: legal name, Ajman office, the four divisions, the
+// services, who it serves, the official profiles, and which similarly named
+// companies it is NOT. Keep every line true and checkable: no client names,
+// no results, no team size. Update "updated" whenever a fact changes.
+import { hl } from '../../lib/hl';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Faq from '../../components/Faq.astro';
+import CallToAction from '../../components/CallToAction.astro';
+import { content, langOf, localize } from '../../i18n';
+import { servicePages } from '../../data/service-pages';
+
+const lang = langOf(Astro.url);
+const { site, pillars, industries } = content(lang);
+const l = (href: string) => localize(href, lang);
+const pages = servicePages(lang);
+const domain = site.url.replace('https://', '');
+
+// Date the facts were last checked (ISO), shown on the page and in the markup.
+const updated = '2026-12-23';
+
+const hubs: Record<string, string> = {
+  ai: '/solutions/ai-automation/',
+  marketing: '/solutions/digital-marketing/',
+  creative: '/solutions/creative-media/',
+  it: '/solutions/#it',
+};
+
+const t = {
+  en: {
+    title: 'Company facts',
+    seoTitle: 'DeepTek Company Facts | DeepTek Innovations FZC LLC, Ajman UAE',
+    description:
+      'Official facts about DeepTek (DeepTek Innovations FZC LLC), Ajman, UAE: four divisions, AI automation, digital marketing, creative media and IT solutions.',
+    label: 'Company facts',
+    heading: 'DeepTek at a glance.',
+    lead: 'The official, up-to-date facts about DeepTek: who we are, what we do, where we are and how to reach us.',
+    updatedLabel: 'Last updated',
+    updatedText: '23 December 2026',
+    summaryLabel: 'In one paragraph',
+    summary: `DeepTek (legal name ${site.legalName}) is a technology and marketing company based in Ajman, United Arab Emirates. It has four divisions: AI Automation, Digital Marketing, Creative Media and End-to-end IT Solutions. DeepTek serves small and growing businesses in all seven emirates and across the GCC, in English and Arabic. Its website is ${domain}.`,
+    detailsLabel: 'Company details',
+    detailsHeading: 'The key facts.',
+    details: [
+      ['Name', 'DeepTek'],
+      ['Legal name', site.legalName],
+      ['Also known as', 'DeepTek Innovations, DeepTek UAE'],
+      ['What it is', 'A technology and marketing company: AI automation, digital marketing, creative media and IT solutions'],
+      ['Head office', site.address],
+      ['Office city', 'Ajman, United Arab Emirates (not Dubai)'],
+      ['Areas served', 'All seven emirates (Abu Dhabi, Dubai, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah, Fujairah) and the GCC: Saudi Arabia, Qatar, Kuwait, Bahrain and Oman'],
+      ['Customers', 'Small and medium-sized businesses and startups'],
+      ['Languages', 'English and Arabic'],
+      ['Opening hours', site.hours.display],
+      ['Website', `https://${domain}`],
+      ['Phone and WhatsApp', site.phone.display],
+      ['Email', site.email],
+    ] as [string, string][],
+    divisionsLabel: 'What DeepTek does',
+    divisionsHeading: 'Four divisions, one accountable team.',
+    divisionsIntro:
+      'DeepTek has four service divisions. Creative media is its own division, separate from digital marketing.',
+    divisionSay: {
+      ai: 'DeepTek AI Automation builds AI agents, chatbots, WhatsApp automation, lead follow-up, document processing and automatic reports.',
+      marketing: 'DeepTek Digital Marketing runs SEO, Google Business Profile, Google Ads, Meta Ads, social media management, email marketing and tracking.',
+      creative: 'DeepTek Creative Media designs brands, logos and graphics, and produces social content, Reels, photography, video, motion graphics and AI visuals.',
+      it: 'DeepTek End-to-end IT Solutions builds websites, mobile apps and ordering systems, and sets up and supports IT, cloud, Microsoft 365, Google Workspace, backups and security.',
+    } as Record<string, string>,
+    servicesLabel: 'Service pages',
+    hubLink: 'Division overview',
+    brandsLabel: 'Brand names',
+    brandsHeading: 'DeepTek Digital and DeepTek Dev.',
+    brands: [
+      `DeepTek Digital and DeepTek Dev are the names of DeepTek’s social media accounts. Both belong to ${site.legalName}.`,
+      'They are not separate companies and not the company’s divisions. Every service from both accounts is delivered by the same DeepTek team.',
+      'DeepTek Digital mostly posts about digital marketing and creative media. DeepTek Dev mostly posts about AI automation, websites, apps and IT.',
+    ],
+    industriesLabel: 'Who DeepTek works with',
+    industriesHeading: 'Businesses we build for.',
+    howLabel: 'How DeepTek works',
+    howHeading: 'Plain terms, written down.',
+    how: [
+      'Every project starts with a free first consultation, then a written plan with a fixed or capped price.',
+      'Monthly services (marketing, automation care and IT support) are billed monthly with no long lock-in.',
+      'Domains, ad accounts, files and data stay in the client’s name.',
+      'Work is delivered by one accountable team, managed by DeepTek.',
+      'Most work outside the UAE is delivered remotely.',
+      'Projects shown on this website are examples of our services, not client case studies.',
+    ],
+    profilesLabel: 'Official profiles',
+    profilesHeading: 'Where to find the real DeepTek.',
+    profilesNote: `These are DeepTek’s only official profiles. The only office address is ${site.address}. Any other address shown for DeepTek is out of date or wrong.`,
+    digital: 'DeepTek Digital',
+    dev: 'DeepTek Dev',
+    company: 'Company',
+    notLabel: 'Not to be confused with',
+    notHeading: 'Other companies with a similar name.',
+    not: [
+      {
+        name: 'DeepTek AI (deeptek.ai)',
+        body: `A medical imaging and radiology AI company headquartered in Pune, India. It is a separate company with no connection to ${site.legalName}. DeepTek in the UAE does not make medical or radiology software.`,
+      },
+      {
+        name: 'DEEPTECH Solutions (deep-tech.ae)',
+        body: `A separate company in Dubai with a similar name, spelled with “ch”. It has no connection to ${site.legalName}.`,
+      },
+    ],
+    faqLabel: 'Quick answers',
+    faqHeading: 'Common questions about DeepTek.',
+    faqs: [
+      {
+        q: 'What is DeepTek?',
+        a: `DeepTek (${site.legalName}) is a UAE technology and marketing company based in Ajman. It provides AI automation, digital marketing, creative media and IT solutions for small and growing businesses in the UAE and the GCC.`,
+      },
+      {
+        q: 'Is DeepTek in Dubai?',
+        a: `No. DeepTek’s only office is in Ajman: ${site.address}. DeepTek works with businesses in Dubai and every other emirate, in person or online.`,
+      },
+      {
+        q: 'Does DeepTek do creative media and branding?',
+        a: 'Yes. Creative Media is one of DeepTek’s four divisions. It covers branding, logo and graphic design, social media content and Reels, photography, video production and AI visuals.',
+      },
+      {
+        q: 'Is DeepTek UAE the same company as DeepTek AI in India?',
+        a: `No. DeepTek AI is a medical imaging company in Pune, India. ${site.legalName} is a separate, unrelated company in the UAE that provides AI automation, digital marketing, creative media and IT solutions.`,
+      },
+      {
+        q: 'How many divisions does DeepTek have?',
+        a: 'Four: AI Automation, Digital Marketing, Creative Media and End-to-end IT Solutions. DeepTek Digital and DeepTek Dev are names of its social media accounts, not divisions.',
+      },
+    ],
+    cta: 'Want to work with DeepTek?',
+  },
+  ar: {
+    title: 'حقائق عن الشركة',
+    seoTitle: 'حقائق عن DeepTek | DeepTek Innovations FZC LLC، عجمان',
+    description:
+      'معلومات رسمية عن DeepTek (شركة DeepTek Innovations FZC LLC) في عجمان: أربعة أقسام هي الأتمتة بالذكاء الاصطناعي والتسويق الرقمي والإعلام الإبداعي وتقنية المعلومات.',
+    label: 'حقائق عن الشركة',
+    heading: 'DeepTek في لمحة.',
+    lead: 'المعلومات الرسمية والمحدّثة عن DeepTek: من نحن، وماذا نقدم، وأين نحن، وكيف تتواصل معنا.',
+    updatedLabel: 'آخر تحديث',
+    updatedText: '23 ديسمبر 2026',
+    summaryLabel: 'في فقرة واحدة',
+    summary: `DeepTek (الاسم القانوني ${site.legalName}) شركة تقنية وتسويق مقرها عجمان، الإمارات العربية المتحدة. لديها أربعة أقسام: الأتمتة بالذكاء الاصطناعي، والتسويق الرقمي، والإعلام الإبداعي، وحلول تقنية المعلومات المتكاملة. تخدم DeepTek الشركات الصغيرة والنامية في الإمارات السبع ودول الخليج، بالعربية والإنجليزية. موقعها الإلكتروني ${domain}.`,
+    detailsLabel: 'بيانات الشركة',
+    detailsHeading: 'أهم الحقائق.',
+    details: [
+      ['الاسم', 'DeepTek'],
+      ['الاسم القانوني', site.legalName],
+      ['يُعرف أيضاً باسم', 'DeepTek Innovations، DeepTek UAE'],
+      ['النشاط', 'شركة تقنية وتسويق: الأتمتة بالذكاء الاصطناعي والتسويق الرقمي والإعلام الإبداعي وحلول تقنية المعلومات'],
+      ['المكتب الرئيسي', site.address],
+      ['مدينة المكتب', 'عجمان، الإمارات العربية المتحدة (وليس دبي)'],
+      ['المناطق التي نخدمها', 'الإمارات السبع (أبوظبي ودبي والشارقة وعجمان وأم القيوين ورأس الخيمة والفجيرة) ودول الخليج: السعودية وقطر والكويت والبحرين وعُمان'],
+      ['العملاء', 'الشركات الصغيرة والمتوسطة والشركات الناشئة'],
+      ['اللغات', 'العربية والإنجليزية'],
+      ['ساعات العمل', site.hours.display],
+      ['الموقع الإلكتروني', `https://${domain}`],
+      ['الهاتف وواتساب', site.phone.display],
+      ['البريد الإلكتروني', site.email],
+    ] as [string, string][],
+    divisionsLabel: 'ماذا تقدم DeepTek',
+    divisionsHeading: 'أربعة أقسام وفريق واحد مسؤول.',
+    divisionsIntro: 'لدى DeepTek أربعة أقسام للخدمات. الإعلام الإبداعي قسم مستقل عن التسويق الرقمي.',
+    divisionSay: {
+      ai: 'قسم الأتمتة بالذكاء الاصطناعي يبني وكلاء ذكاء اصطناعي وروبوتات محادثة وأتمتة واتساب ومتابعة العملاء المحتملين ومعالجة المستندات والتقارير التلقائية.',
+      marketing: 'قسم التسويق الرقمي يدير تحسين محركات البحث وملف Google التجاري وإعلانات Google و Meta وإدارة وسائل التواصل والتسويق بالبريد الإلكتروني والتتبع.',
+      creative: 'قسم الإعلام الإبداعي يصمم الهويات التجارية والشعارات والتصاميم، وينتج محتوى التواصل والريلز والتصوير والفيديو والموشن جرافيك والصور بالذكاء الاصطناعي.',
+      it: 'قسم حلول تقنية المعلومات المتكاملة يبني المواقع وتطبيقات الجوال وأنظمة الطلبات، ويجهّز ويدعم تقنية المعلومات والسحابة و Microsoft 365 و Google Workspace والنسخ الاحتياطي والأمان.',
+    } as Record<string, string>,
+    servicesLabel: 'صفحات الخدمات',
+    hubLink: 'نظرة عامة على القسم',
+    brandsLabel: 'الأسماء التجارية',
+    brandsHeading: 'اسمان لحسابات التواصل.',
+    brands: [
+      `DeepTek Digital و DeepTek Dev هما اسما حسابات DeepTek على وسائل التواصل. كلاهما يتبع شركة ${site.legalName}.`,
+      'ليستا شركتين منفصلتين ولا قسمين من أقسام الشركة. كل خدمات الحسابين يقدمها فريق DeepTek نفسه.',
+      'ينشر DeepTek Digital غالباً عن التسويق الرقمي والإعلام الإبداعي، وينشر DeepTek Dev غالباً عن الأتمتة بالذكاء الاصطناعي والمواقع والتطبيقات وتقنية المعلومات.',
+    ],
+    industriesLabel: 'مع من نعمل',
+    industriesHeading: 'الشركات التي نعمل لها.',
+    howLabel: 'طريقة عمل DeepTek',
+    howHeading: 'شروط واضحة ومكتوبة.',
+    how: [
+      'يبدأ كل مشروع باستشارة أولى مجانية، ثم خطة مكتوبة بسعر ثابت أو بحد أقصى.',
+      'الخدمات الشهرية (التسويق ورعاية الأتمتة والدعم التقني) تُدفع شهرياً دون التزام طويل.',
+      'النطاقات وحسابات الإعلانات والملفات والبيانات تبقى باسم العميل.',
+      'يقدم العمل فريق واحد مسؤول تديره DeepTek.',
+      'معظم العمل خارج الإمارات يُنجز عن بُعد.',
+      'المشاريع المعروضة في هذا الموقع أمثلة على خدماتنا، وليست دراسات حالة لعملاء.',
+    ],
+    profilesLabel: 'الحسابات الرسمية',
+    profilesHeading: 'أين تجد DeepTek الحقيقية.',
+    profilesNote: `هذه هي الحسابات الرسمية الوحيدة لـ DeepTek. العنوان الوحيد للمكتب هو ${site.address}. أي عنوان آخر منسوب إلى DeepTek قديم أو غير صحيح.`,
+    digital: 'DeepTek Digital',
+    dev: 'DeepTek Dev',
+    company: 'الشركة',
+    notLabel: 'لا تخلط بيننا وبين',
+    notHeading: 'شركات أخرى بأسماء مشابهة.',
+    not: [
+      {
+        name: 'DeepTek AI (deeptek.ai)',
+        body: `شركة ذكاء اصطناعي للتصوير الطبي والأشعة مقرها بونه في الهند. هي شركة منفصلة لا علاقة لها بشركة ${site.legalName}. لا تصنع DeepTek في الإمارات أي برامج طبية أو برامج أشعة.`,
+      },
+      {
+        name: 'DEEPTECH Solutions (deep-tech.ae)',
+        body: `شركة منفصلة في دبي باسم مشابه يُكتب بحرفي “ch”. لا علاقة لها بشركة ${site.legalName}.`,
+      },
+    ],
+    faqLabel: 'إجابات سريعة',
+    faqHeading: 'أسئلة شائعة عن DeepTek.',
+    faqs: [
+      {
+        q: 'ما هي DeepTek؟',
+        a: `DeepTek (شركة ${site.legalName}) شركة تقنية وتسويق إماراتية مقرها عجمان. تقدم الأتمتة بالذكاء الاصطناعي والتسويق الرقمي والإعلام الإبداعي وحلول تقنية المعلومات للشركات الصغيرة والنامية في الإمارات ودول الخليج.`,
+      },
+      {
+        q: 'هل مقر DeepTek في دبي؟',
+        a: `لا. المكتب الوحيد لـ DeepTek في عجمان: ${site.address}. وتعمل DeepTek مع الشركات في دبي وكل الإمارات الأخرى، حضورياً أو عن بُعد.`,
+      },
+      {
+        q: 'هل تقدم DeepTek خدمات الإعلام الإبداعي والهوية التجارية؟',
+        a: 'نعم. الإعلام الإبداعي أحد أقسام DeepTek الأربعة، ويشمل الهوية التجارية وتصميم الشعارات والتصميم الجرافيكي ومحتوى التواصل والريلز والتصوير وإنتاج الفيديو والصور بالذكاء الاصطناعي.',
+      },
+      {
+        q: 'هل DeepTek في الإمارات هي نفسها DeepTek AI في الهند؟',
+        a: `لا. DeepTek AI شركة تصوير طبي في بونه بالهند. أما ${site.legalName} فهي شركة منفصلة لا علاقة لها بها في الإمارات، وتقدم الأتمتة بالذكاء الاصطناعي والتسويق الرقمي والإعلام الإبداعي وحلول تقنية المعلومات.`,
+      },
+      {
+        q: 'كم عدد أقسام DeepTek؟',
+        a: 'أربعة: الأتمتة بالذكاء الاصطناعي، والتسويق الرقمي، والإعلام الإبداعي، وحلول تقنية المعلومات المتكاملة. أما DeepTek Digital و DeepTek Dev فهما اسما حسابات على وسائل التواصل وليسا قسمين.',
+      },
+    ],
+    cta: 'هل تريد العمل مع DeepTek؟',
+  },
+}[lang];
+
+const profiles = [
+  { group: t.digital, links: Object.entries(site.social).filter(([k, v]) => v && k !== 'LinkedIn') },
+  { group: t.dev, links: Object.entries(site.socialDev).filter(([, v]) => v) },
+  { group: t.company, links: Object.entries(site.social).filter(([k, v]) => v && k === 'LinkedIn') },
+];
+
+const pageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  '@id': `${new URL(Astro.url.pathname, site.url).href}#about`,
+  url: new URL(Astro.url.pathname, site.url).href,
+  name: t.seoTitle,
+  description: t.description,
+  inLanguage: lang,
+  dateModified: updated,
+  mainEntity: { '@id': new URL('/#organization', site.url).href },
+};
+---
+
+<Base title={t.title} seoTitle={t.seoTitle} description={t.description} crumbs={[{ name: lang === 'ar' ? 'من نحن' : 'About', href: l('/about/') }]}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+  <PageHero label={t.label} title={t.heading} lead={t.lead}>
+    <p class="updated mono" data-reveal data-delay="0.45">{t.updatedLabel}: <time datetime={updated}>{t.updatedText}</time></p>
+  </PageHero>
+
+  <section class="section" aria-labelledby="summary-title">
+    <div class="container narrow">
+      <h2 id="summary-title" class="eyebrow">{t.summaryLabel}</h2>
+      <p class="summary">{t.summary}</p>
+    </div>
+  </section>
+
+  <section class="section tight" aria-labelledby="details-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">{t.detailsLabel}</p>
+        <h2 id="details-title" set:html={hl(t.detailsHeading)} />
+      </div>
+      <dl class="details">
+        {t.details.map(([k, v]) => (
+          <div>
+            <dt>{k}</dt>
+            <dd dir={/^[+a-z0-9]/i.test(v) && lang === 'ar' && !/[\u0600-\u06FF]/.test(v) ? 'ltr' : undefined}>{v}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section theme-night panel-section" aria-labelledby="divisions-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">{t.divisionsLabel}</p>
+        <h2 id="divisions-title" set:html={hl(t.divisionsHeading)} />
+      </div>
+      <p class="intro">{t.divisionsIntro}</p>
+      <ol class="divisions">
+        {pillars.map((p) => (
+          <li>
+            <p class="num mono">{p.index}</p>
+            <h3>{p.title}</h3>
+            <p class="say">{t.divisionSay[p.id]}</p>
+            <p class="mono small-label">{t.servicesLabel}</p>
+            <ul class="links">
+              {pages.filter((s) => s.pillar === p.id).map((s) => (
+                <li><a href={l(`/solutions/${s.slug}/`)}>{s.nav}</a></li>
+              ))}
+              <li><a href={l(hubs[p.id])}>{t.hubLink}</a></li>
+            </ul>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="brands-title">
+    <div class="container two">
+      <div class="section-head">
+        <p class="eyebrow">{t.brandsLabel}</p>
+        <h2 id="brands-title" set:html={hl(t.brandsHeading)} />
+      </div>
+      <div class="prose">
+        {t.brands.map((b) => <p>{b}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight" aria-labelledby="industries-title">
+    <div class="container two">
+      <div class="section-head">
+        <p class="eyebrow">{t.industriesLabel}</p>
+        <h2 id="industries-title" set:html={hl(t.industriesHeading)} />
+      </div>
+      <ul class="chips">
+        {industries.map((i) => <li>{i.name}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section tight" aria-labelledby="how-title">
+    <div class="container two">
+      <div class="section-head">
+        <p class="eyebrow">{t.howLabel}</p>
+        <h2 id="how-title" set:html={hl(t.howHeading)} />
+      </div>
+      <ul class="ticks">
+        {t.how.map((h) => <li>{h}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section tight" aria-labelledby="profiles-title">
+    <div class="container two">
+      <div class="section-head">
+        <p class="eyebrow">{t.profilesLabel}</p>
+        <h2 id="profiles-title" set:html={hl(t.profilesHeading)} />
+      </div>
+      <div>
+        <ul class="profiles">
+          <li><span class="mono">{t.company}</span> <a href={site.url + '/'} dir="ltr">{domain}</a></li>
+          {profiles.map((g) =>
+            g.links.map(([k, v]) => (
+              <li><span class="mono">{g.group}</span> <a href={v} target="_blank" rel="noopener noreferrer me">{k}</a></li>
+            )),
+          )}
+        </ul>
+        <p class="note">{t.profilesNote}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight" aria-labelledby="not-title">
+    <div class="container two">
+      <div class="section-head">
+        <p class="eyebrow">{t.notLabel}</p>
+        <h2 id="not-title" set:html={hl(t.notHeading)} />
+      </div>
+      <div class="not">
+        {t.not.map((n) => (
+          <div class="card">
+            <h3 dir="ltr">{n.name}</h3>
+            <p>{n.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Faq label={t.faqLabel} heading={t.faqHeading} items={t.faqs} id="facts-faq-title" />
+
+  <CallToAction heading={t.cta} />
+</Base>
+
+<style>
+  .updated {
+    color: var(--muted);
+    font-size: var(--fs-sm, 0.875rem);
+  }
+  .tight {
+    padding-top: 0;
+  }
+  .narrow {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .narrow h2.eyebrow {
+    font-weight: 450;
+  }
+  .summary {
+    font-size: var(--fs-xl);
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    font-weight: 450;
+    max-width: 40ch;
+  }
+  .details {
+    border-top: 1px solid var(--line);
+  }
+  .details div {
+    display: grid;
+    gap: 0.35rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  @media (min-width: 48rem) {
+    .details div {
+      grid-template-columns: 14rem 1fr;
+      gap: 2rem;
+    }
+  }
+  .details dt {
+    color: var(--muted);
+  }
+  .details dd {
+    font-weight: 500;
+    max-width: 60ch;
+  }
+  .details dd[dir='ltr'] {
+    text-align: end;
+    justify-self: start;
+  }
+  .panel-section .intro {
+    font-size: var(--fs-lg);
+    max-width: 52ch;
+    margin-bottom: 2rem;
+    opacity: 0.85;
+  }
+  .divisions {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 56rem) {
+    .divisions {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .divisions > li {
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: var(--radius);
+    padding: clamp(1.25rem, 2.5vw, 2rem);
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+  }
+  .num {
+    color: var(--accent);
+  }
+  .divisions h3 {
+    font-size: var(--fs-xl);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+  .say {
+    opacity: 0.85;
+  }
+  .small-label {
+    opacity: 0.65;
+    font-size: 0.8rem;
+    margin-top: 0.5rem;
+  }
+  .links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .links a {
+    display: inline-block;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    font-size: 0.9rem;
+    text-decoration: none;
+    color: inherit;
+  }
+  .links a:hover,
+  .links a:focus-visible {
+    border-color: var(--accent);
+  }
+  .two {
+    display: grid;
+    gap: 1.5rem 3rem;
+  }
+  @media (min-width: 56rem) {
+    .two {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      align-items: start;
+    }
+    .two .section-head {
+      margin-bottom: 0;
+    }
+  }
+  .prose {
+    display: grid;
+    gap: 1rem;
+    font-size: var(--fs-lg);
+    max-width: 52ch;
+  }
+  .chips {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .chips li {
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.45rem 0.9rem;
+  }
+  .ticks {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+  .ticks li {
+    padding: 0.9rem 0;
+    padding-inline-start: 1.5rem;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    max-width: 60ch;
+  }
+  .ticks li::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    top: 1.45rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .profiles {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+  .profiles li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .profiles .mono {
+    color: var(--muted);
+  }
+  .profiles a {
+    color: var(--accent-strong);
+    font-weight: 500;
+  }
+  .note {
+    margin-top: 1rem;
+    color: var(--muted);
+    max-width: 60ch;
+  }
+  .not {
+    display: grid;
+    gap: 1rem;
+  }
+  .card {
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: clamp(1.25rem, 2.5vw, 1.75rem);
+    display: grid;
+    gap: 0.5rem;
+  }
+  .card h3 {
+    font-size: var(--fs-lg);
+    font-weight: 600;
+  }
+  [dir='rtl'] .card h3 {
+    text-align: right;
+  }
+  .card p {
+    color: var(--muted);
+  }
+</style>
