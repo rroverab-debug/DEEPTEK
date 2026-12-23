@@ -8,11 +8,6 @@
 // The Arabic copy needs a native speaker's review before launch.
 import type { ServicePage } from './service-pages';
 
-const areasEn = (what: string) =>
-  `DeepTek is based in Ajman, United Arab Emirates, and ${what} for businesses in Dubai, Sharjah, Ajman, Abu Dhabi, Ras Al Khaimah, Fujairah, Umm Al Quwain and Al Ain. Most of the work is planned and delivered online, so we also work with businesses in Saudi Arabia, Qatar, Kuwait, Bahrain and Oman, in English and Arabic.`;
-const areasAr = (what: string) =>
-  `مقر DeepTek في عجمان بدولة الإمارات العربية المتحدة، و${what} للشركات في دبي والشارقة وعجمان وأبوظبي ورأس الخيمة والفجيرة وأم القيوين والعين. ومعظم العمل يُخطَّط ويُنفَّذ عبر الإنترنت، لذلك نعمل أيضاً مع الشركات في السعودية وقطر والكويت والبحرين وعُمان، بالعربية والإنجليزية.`;
-
 export const enPhase2a: ServicePage[] = [
   {
     slug: 'ai-agents',
@@ -55,7 +50,7 @@ export const enPhase2a: ServicePage[] = [
       { title: 'Build and test', body: 'We build it on your information and test it with real questions, in both languages, before anyone outside sees it.' },
       { title: 'Launch and review', body: 'It goes live with a clear hand-over to people, and we review conversations with you each month.' },
     ],
-    areas: areasEn('builds AI agents and chatbots'),
+    areas: 'We build assistants from our office in Ajman, and the whole project runs online: you send your documents and common questions, and we test the assistant with you on a shared screen. That is how we work with businesses across the UAE and in Saudi Arabia, Qatar, Kuwait, Bahrain and Oman, in Arabic, English or both.',
     faqs: [
       {
         q: 'What is the difference between a chatbot and an AI agent?',
@@ -120,7 +115,7 @@ export const enPhase2a: ServicePage[] = [
       { title: 'Set-up and testing', body: 'We set up the account, templates and flows and test them with your team.' },
       { title: 'Launch and support', body: 'Your team gets a short training, and we adjust flows as real messages come in.' },
     ],
-    areas: areasEn('sets up WhatsApp automation'),
+    areas: 'DeepTek is in Ajman and sets up WhatsApp automation for businesses in every emirate and across the GCC. Meta’s message charges differ by country, so for clients in Saudi Arabia, Qatar, Kuwait, Bahrain and Oman we estimate them for your country before you decide.',
     faqs: [
       {
         q: 'What is the difference between the WhatsApp Business app and the API?',
@@ -185,7 +180,7 @@ export const enPhase2a: ServicePage[] = [
       { title: 'Production and edit', body: 'We generate, film where needed, edit and check every frame against your real product.' },
       { title: 'Delivery', body: 'Final files for each platform, with the rights to use them and AI labels where needed.' },
     ],
-    areas: areasEn('produces AI video and visuals'),
+    areas: 'AI video is produced online from our office in Ajman, so we deliver to businesses anywhere in the UAE and the GCC. When we need real product photos or a short shoot to start from, we arrange it in the UAE or work from the photos you send.',
     faqs: [
       {
         q: 'Is AI video cheaper than a normal shoot?',
@@ -249,7 +244,7 @@ export const arPhase2a: ServicePage[] = [
       { title: 'البناء والاختبار', body: 'نبنيه على معلوماتك ونختبره بأسئلة حقيقية باللغتين قبل أن يراه أي شخص من الخارج.' },
       { title: 'الإطلاق والمراجعة', body: 'يبدأ العمل مع تحويل واضح إلى الموظفين، ونراجع المحادثات معك كل شهر.' },
     ],
-    areas: areasAr('نبني وكلاء الذكاء الاصطناعي وروبوتات المحادثة'),
+    areas: 'نبني المساعدات من مكتبنا في عجمان، ويسير المشروع كله عبر الإنترنت: ترسل لنا مستنداتك والأسئلة الشائعة، ونختبر المساعد معك عبر مشاركة الشاشة. وبهذه الطريقة نعمل مع الشركات في أنحاء الإمارات وفي السعودية وقطر والكويت والبحرين وعُمان، بالعربية أو الإنجليزية أو بكلتيهما.',
     faqs: [
       {
         q: 'ما الفرق بين روبوت المحادثة ووكيل الذكاء الاصطناعي؟',
@@ -310,7 +305,7 @@ export const arPhase2a: ServicePage[] = [
       { title: 'الإعداد والاختبار', body: 'نعدّ الحساب والقوالب والمسارات ونختبرها مع فريقك.' },
       { title: 'الإطلاق والدعم', body: 'يحصل فريقك على تدريب قصير، ونعدّل المسارات مع وصول الرسائل الحقيقية.' },
     ],
-    areas: areasAr('نعدّ أتمتة واتساب'),
+    areas: 'مقر DeepTek في عجمان، ونجهز أتمتة واتساب للشركات في كل الإمارات ودول الخليج. تختلف رسوم رسائل Meta من دولة إلى أخرى، لذلك نقدّرها لعملائنا في السعودية وقطر والكويت والبحرين وعُمان حسب بلدهم قبل أن يقرروا.',
     faqs: [
       {
         q: 'ما الفرق بين تطبيق واتساب للأعمال والمنصة (API)؟',
@@ -371,7 +366,7 @@ export const arPhase2a: ServicePage[] = [
       { title: 'الإنتاج والمونتاج', body: 'نولّد ونصوّر عند الحاجة ونحرّر ونطابق كل لقطة مع منتجك الحقيقي.' },
       { title: 'التسليم', body: 'ملفات نهائية لكل منصة مع حقوق الاستخدام ووسم الذكاء الاصطناعي حيث يلزم.' },
     ],
-    areas: areasAr('ننتج الفيديو والمرئيات بالذكاء الاصطناعي'),
+    areas: 'ننتج فيديو الذكاء الاصطناعي عبر الإنترنت من مكتبنا في عجمان، لذلك نسلّم للشركات في أي مكان في الإمارات والخليج. وعندما نحتاج صوراً حقيقية للمنتج أو تصويراً قصيراً كنقطة بداية، نرتبه داخل الإمارات أو نعمل من الصور التي ترسلها.',
     faqs: [
       {
         q: 'هل فيديو الذكاء الاصطناعي أرخص من التصوير العادي؟',

@@ -5,11 +5,6 @@
 // The Arabic copy needs a native speaker's review before launch.
 import type { ServicePage } from './service-pages';
 
-const areasEn = (what: string) =>
-  `DeepTek is based in Ajman, United Arab Emirates, and ${what} for businesses in Dubai, Sharjah, Ajman, Abu Dhabi, Ras Al Khaimah, Fujairah, Umm Al Quwain and Al Ain. Most of the work is planned and delivered online, so we also work with businesses in Saudi Arabia, Qatar, Kuwait, Bahrain and Oman, in English and Arabic.`;
-const areasAr = (what: string) =>
-  `مقر DeepTek في عجمان بدولة الإمارات العربية المتحدة، و${what} للشركات في دبي والشارقة وعجمان وأبوظبي ورأس الخيمة والفجيرة وأم القيوين والعين. ومعظم العمل يُخطَّط ويُنفَّذ عبر الإنترنت، لذلك نعمل أيضاً مع الشركات في السعودية وقطر والكويت والبحرين وعُمان، بالعربية والإنجليزية.`;
-
 export const enPhase1b: ServicePage[] = [
   {
     slug: 'branding',
@@ -29,7 +24,7 @@ export const enPhase1b: ServicePage[] = [
     whatHeading: 'What a brand identity gives a small business.',
     what: [
       'Your brand identity is the set of things that make your business recognisable: the logo, colours, fonts, the style of photos and the way you speak to customers. A clear identity makes a new or small business look established from the first day.',
-      'We start with questions, not sketches: who your customers are, what makes you different and where the brand will appear, from a shop sign and a menu to Instagram and WhatsApp. Then we design logo options, refine one with you and build the rules and templates that keep it consistent.',
+      'Before any sketching, we ask who your customers are, what makes you different and where the brand will appear, from a shop sign and a menu to Instagram and WhatsApp. Then we design logo options, refine one with you and build the rules and templates that keep it consistent.',
       'For businesses that already have a logo, we can refresh it rather than start again, keeping what customers already recognise.',
     ],
     included: [
@@ -52,7 +47,7 @@ export const enPhase1b: ServicePage[] = [
       { title: 'Concepts and refinement', body: 'You choose from first concepts, and we refine your choice in the agreed rounds.' },
       { title: 'Final files', body: 'You receive the logo and kit in print and digital formats, with the rights to use them.' },
     ],
-    areas: areasEn('designs brands'),
+    areas: 'We design brands from our office in Ajman, and you are welcome to meet us there for the brief. Most clients review concepts online, so we work with startups across the UAE and in Saudi Arabia, Qatar, Kuwait, Bahrain and Oman, with the Arabic and Latin lettering designed together.',
     faqs: [
       {
         q: 'How much does a logo or brand identity cost in the UAE?',
@@ -93,8 +88,8 @@ export const enPhase1b: ServicePage[] = [
     whatLabel: 'In plain words',
     whatHeading: 'Design that matches your brand everywhere.',
     what: [
-      'Graphic design turns your message into something people notice and understand quickly: a post that stops the scroll, a menu that is easy to order from, or a company profile that makes a buyer trust you.',
-      'We work from your brand identity, or help you set one up, so every piece looks like it comes from the same business. Arabic and English layouts are designed properly, with the right typography and reading direction, not flipped copies.',
+      'Graphic design turns your message into something people notice and understand quickly: a post people stop to read, a menu that is easy to order from, or a company profile that makes a buyer trust you.',
+      'We work from your brand identity, or help you set one up, so every piece looks like it comes from the same business. Arabic and English layouts are each designed with their own fonts and reading direction, so the Arabic version reads naturally.',
       'You can order single pieces, such as one company profile, or a monthly design package for social media and ads. For print, we prepare files to your printer’s specifications or arrange printing through our partners.',
     ],
     included: [
@@ -117,7 +112,7 @@ export const enPhase1b: ServicePage[] = [
       { title: 'Design and changes', body: 'You review the design and the agreed rounds of changes.' },
       { title: 'Final files', body: 'Print-ready PDFs, web images and editable source files where agreed.' },
     ],
-    areas: areasEn('provides graphic design'),
+    areas: 'Design work is managed from Ajman and delivered online, so your location rarely matters. For print jobs in the UAE we send files to your printer or arrange printing through our partners. Clients in Saudi Arabia, Qatar, Kuwait, Bahrain and Oman receive print-ready files for their local printer.',
     faqs: [
       {
         q: 'What should a company profile include?',
@@ -182,7 +177,7 @@ export const enPhase1b: ServicePage[] = [
       { title: 'Set up and train', body: 'We build the menu, set up ordering and train your staff before going live.' },
       { title: 'Launch and promote', body: 'We launch with QR cards, social posts and Google profile links, and support you after launch.' },
     ],
-    areas: areasEn('sets up ordering systems'),
+    areas: 'We set up ordering systems from our base in Ajman and can visit cafes and restaurants in Ajman, Sharjah and Dubai to see how orders reach the kitchen and to train staff. Other emirates and GCC countries are set up online, with staff training on a video call.',
     faqs: [
       {
         q: 'Do I still need delivery apps if I have my own ordering system?',
@@ -223,7 +218,7 @@ export const arPhase1b: ServicePage[] = [
     whatHeading: 'ماذا تمنح الهوية التجارية للشركة الصغيرة.',
     what: [
       'الهوية التجارية هي مجموعة العناصر التي تجعل شركتك مميزة يسهل التعرف عليها: الشعار والألوان والخطوط وأسلوب الصور وطريقة مخاطبة العملاء. والهوية الواضحة تجعل الشركة الجديدة أو الصغيرة تبدو راسخة من اليوم الأول.',
-      'نبدأ بالأسئلة لا بالرسومات: من هم عملاؤك، وما الذي يميزك، وأين ستظهر العلامة، من لافتة المحل وقائمة الطعام إلى إنستغرام وواتساب. ثم نصمم مقترحات للشعار، ونطوّر أحدها معك، ونبني القواعد والقوالب التي تحافظ على تناسقه.',
+      'قبل أي رسم نسألك: من هم عملاؤك، وما الذي يميزك، وأين ستظهر العلامة، من لافتة المحل وقائمة الطعام إلى إنستغرام وواتساب. ثم نصمم مقترحات للشعار، ونطوّر أحدها معك، ونبني القواعد والقوالب التي تحافظ على تناسقه.',
       'وللشركات التي لديها شعار بالفعل، يمكننا تجديده بدلاً من البدء من الصفر، مع الحفاظ على ما يعرفه العملاء.',
     ],
     included: [
@@ -246,7 +241,7 @@ export const arPhase1b: ServicePage[] = [
       { title: 'المقترحات والتطوير', body: 'تختار من المقترحات الأولى، ونطوّر اختيارك في الجولات المتفق عليها.' },
       { title: 'الملفات النهائية', body: 'تستلم الشعار والمجموعة بصيغ الطباعة والرقمية مع حقوق استخدامها.' },
     ],
-    areas: areasAr('نصمم الهويات التجارية'),
+    areas: 'نصمم الهويات من مكتبنا في عجمان، ويسعدنا أن نلتقي بك هناك لجلسة التعريف بالمشروع. ويراجع معظم العملاء المقترحات عبر الإنترنت، لذلك نعمل مع الشركات الناشئة في أنحاء الإمارات وفي السعودية وقطر والكويت والبحرين وعُمان، مع تصميم الحروف العربية واللاتينية معاً.',
     faqs: [
       {
         q: 'كم تكلفة تصميم شعار أو هوية تجارية في الإمارات؟',
@@ -283,8 +278,8 @@ export const arPhase1b: ServicePage[] = [
     whatLabel: 'بكلمات بسيطة',
     whatHeading: 'تصميم يطابق علامتك في كل مكان.',
     what: [
-      'التصميم الجرافيكي يحوّل رسالتك إلى شيء يلفت الانتباه ويُفهم بسرعة: منشور يوقف التمرير، أو قائمة طعام يسهل الطلب منها، أو ملف تعريف يجعل المشتري يثق بشركتك.',
-      'نعمل وفق هويتك التجارية، أو نساعدك في إعدادها، لتبدو كل قطعة صادرة من الشركة نفسها. وتُصمم التخطيطات العربية والإنجليزية بشكل صحيح بالخطوط واتجاه القراءة المناسبين، وليست نسخاً معكوسة.',
+      'التصميم الجرافيكي يحوّل رسالتك إلى شيء يلفت الانتباه ويُفهم بسرعة: منشور يتوقف الناس لقراءته، أو قائمة طعام يسهل الطلب منها، أو ملف تعريف يجعل المشتري يثق بشركتك.',
+      'نعمل وفق هويتك التجارية، أو نساعدك في إعدادها، لتبدو كل قطعة صادرة من الشركة نفسها. ويُصمم كل من التخطيط العربي والإنجليزي بخطوطه واتجاه قراءته، لتُقرأ النسخة العربية بشكل طبيعي.',
       'يمكنك طلب قطع منفردة، مثل ملف تعريف شركة واحد، أو باقة تصميم شهرية للتواصل الاجتماعي والإعلانات. وللمطبوعات نجهز الملفات حسب مواصفات مطبعتك أو نرتب الطباعة عبر شركائنا.',
     ],
     included: [
@@ -307,7 +302,7 @@ export const arPhase1b: ServicePage[] = [
       { title: 'التصميم والتعديلات', body: 'تراجع التصميم وجولات التعديل المتفق عليها.' },
       { title: 'الملفات النهائية', body: 'ملفات PDF جاهزة للطباعة وصور للويب وملفات مصدرية قابلة للتعديل حسب الاتفاق.' },
     ],
-    areas: areasAr('نقدم التصميم الجرافيكي'),
+    areas: 'ندير أعمال التصميم من عجمان ونسلمها عبر الإنترنت، لذلك نادراً ما يهم موقعك. ولأعمال الطباعة داخل الإمارات نرسل الملفات إلى مطبعتك أو نرتب الطباعة عبر شركائنا. ويستلم العملاء في السعودية وقطر والكويت والبحرين وعُمان ملفات جاهزة لمطبعتهم المحلية.',
     faqs: [
       {
         q: 'ماذا يجب أن يتضمن ملف تعريف الشركة؟',
@@ -368,7 +363,7 @@ export const arPhase1b: ServicePage[] = [
       { title: 'التجهيز والتدريب', body: 'نبني القائمة ونجهز الطلبات وندرب موظفيك قبل التشغيل.' },
       { title: 'الإطلاق والترويج', body: 'نطلق النظام مع بطاقات QR ومنشورات التواصل وروابط ملف Google، وندعمك بعد الإطلاق.' },
     ],
-    areas: areasAr('نجهز أنظمة الطلبات'),
+    areas: 'نجهز أنظمة الطلبات من مقرنا في عجمان، ويمكننا زيارة المقاهي والمطاعم في عجمان والشارقة ودبي لنرى كيف تصل الطلبات إلى المطبخ ولتدريب الموظفين. أما الإمارات الأخرى ودول الخليج فنجهز لها النظام عبر الإنترنت، مع تدريب الموظفين في مكالمة فيديو.',
     faqs: [
       {
         q: 'هل أحتاج إلى تطبيقات التوصيل إذا كان لدي نظام طلبات خاص؟',

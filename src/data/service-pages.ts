@@ -75,7 +75,7 @@ const en: ServicePage[] = [
     label: 'AI automation',
     heading: 'AI automation for businesses in Dubai and the GCC.',
     answer:
-      'DeepTek sets up AI automation for small and growing businesses in the UAE and across the GCC. We automate repetitive work such as answering common WhatsApp questions, following up on leads, reading invoices and building reports, using proven tools, and we design every automation so a person approves the important decisions.',
+      'DeepTek sets up AI automation for small and growing businesses in the UAE and across the GCC. We automate repetitive work such as answering common WhatsApp questions, following up on leads, reading invoices and building reports, using tools such as WhatsApp Business, Google Workspace and Microsoft 365, and we design every automation so a person approves the important decisions.',
     whatLabel: 'In plain words',
     whatHeading: 'What AI automation means for a small business.',
     what: [
@@ -104,7 +104,7 @@ const en: ServicePage[] = [
       { title: 'Run and improve', body: 'We monitor it, fix what needs fixing and suggest the next task to automate.' },
     ],
     areas:
-      'DeepTek is based in the United Arab Emirates and works with businesses in Dubai, Abu Dhabi, Sharjah, Ajman, Ras Al Khaimah, Fujairah, Umm Al Quwain and Al Ain. Because automation is set up and supported online, we also work with businesses in Saudi Arabia, Qatar, Kuwait, Bahrain and Oman. Assistants can reply in English, Arabic or both.',
+      'Our office is in Ajman, but most automation work happens online: we map your process on a call, build with your real examples and test it with your team on a shared screen. That lets us work with businesses in every emirate and in Saudi Arabia, Qatar, Kuwait, Bahrain and Oman, with assistants that reply in Arabic, English or both.',
     faqs: [
       {
         q: 'What is the best first task to automate in a small business?',
@@ -151,7 +151,7 @@ const en: ServicePage[] = [
     ],
     included: [
       { title: 'Design and copy', body: 'A clean design in your brand colours, with clear text written for your customers.' },
-      { title: 'Arabic and English', body: 'Bilingual sites with proper right-to-left layouts, not a machine-translated copy.' },
+      { title: 'Arabic and English', body: 'Separate Arabic and English pages, with a right-to-left layout and Arabic text written for Arabic readers.' },
       { title: 'Mobile-first speed', body: 'Pages that load quickly on phones, with optimised images and lean code.' },
       { title: 'Search-ready setup', body: 'Page titles, descriptions, structured data, sitemap and a connection to Google Search Console.' },
       { title: 'Enquiries and bookings', body: 'Click-to-call, WhatsApp, booking or order links and contact forms that reach you.' },
@@ -170,7 +170,7 @@ const en: ServicePage[] = [
       { title: 'Launch and support', body: 'We launch, connect Google tools and stay available for updates and improvements.' },
     ],
     areas:
-      'DeepTek is based in the United Arab Emirates and builds websites for businesses in Dubai, Abu Dhabi, Sharjah, Ajman, Ras Al Khaimah, Fujairah, Umm Al Quwain and Al Ain. We work online with clients in Saudi Arabia, Qatar, Kuwait, Bahrain and Oman too, in English and Arabic.',
+      'We build websites from our office in Ajman for businesses in every emirate. You can meet us there or online, and you review the site on a preview link that you open on your own phone. Clients in Saudi Arabia, Qatar, Kuwait, Bahrain and Oman work with us the same way, fully online, in Arabic and English.',
     faqs: [
       {
         q: 'How much does a website cost for a small business in the UAE?',
@@ -217,7 +217,7 @@ const en: ServicePage[] = [
     what: [
       'For most small businesses, good marketing starts close to home: showing up when nearby customers search on Google or Google Maps, and staying visible on the social apps they already use.',
       'That means a complete Google Business Profile, a website that answers customers’ questions, regular posts that show what you do, and paid ads aimed at the right area and audience. Each part makes the others work better.',
-      'We measure results in enquiries, calls, WhatsApp chats and bookings, not only likes and reach, and we explain the numbers in plain language every month.',
+      'We count results as enquiries, calls, WhatsApp chats and bookings, and every month we explain the numbers in plain language.',
     ],
     included: [
       { title: 'Local SEO', body: 'Website and on-page improvements so you appear for searches in your area and city.' },
@@ -225,7 +225,7 @@ const en: ServicePage[] = [
       { title: 'Google Ads', body: 'Search and Maps campaigns for people already looking for what you sell.' },
       { title: 'Meta Ads', body: 'Instagram and Facebook campaigns, including ads that open a WhatsApp chat.' },
       { title: 'Social media content', body: 'A content calendar of posts, Reels and Stories in English and Arabic.' },
-      { title: 'Tracking and reports', body: 'Conversion tracking and one simple monthly report you can actually read.' },
+      { title: 'Tracking and reports', body: 'Conversion tracking and one short monthly report in plain language.' },
     ],
     forWho: [
       { title: 'Restaurants and cafes', body: 'Google Maps visibility, Instagram content and ads aimed at people nearby.' },
@@ -240,7 +240,7 @@ const en: ServicePage[] = [
       { title: 'Monthly report', body: 'You see what changed, what it cost and what we recommend next.' },
     ],
     areas:
-      'DeepTek is based in the United Arab Emirates and runs marketing for businesses in Dubai, Abu Dhabi, Sharjah, Ajman, Ras Al Khaimah, Fujairah, Umm Al Quwain and Al Ain. We also run campaigns for businesses in Saudi Arabia, Qatar, Kuwait, Bahrain and Oman, targeting each campaign at the right country, city and language.',
+      'DeepTek runs marketing from Ajman for businesses across the UAE. Each campaign is set to the area that matters to you, whether that is a few kilometres around a cafe in Sharjah or the whole of Dubai. For clients in Saudi Arabia, Qatar, Kuwait, Bahrain and Oman we target each country, city and language separately.',
     faqs: [
       {
         q: 'What is local SEO and why does it matter in the UAE?',
@@ -290,14 +290,14 @@ const en: ServicePage[] = [
       { title: 'Office and remote setup', body: 'Laptops, printers, Wi-Fi and networks for new offices, shops and remote teams.' },
       { title: 'Cloud hosting and migration', body: 'Websites, apps and files moved to reliable cloud hosting.' },
       { title: 'Security baseline', body: 'Multi-factor sign-in, device protection, access control and staff guidance.' },
-      { title: 'Backup and recovery', body: 'Automatic backups that we test, so data can actually be restored.' },
+      { title: 'Backup and recovery', body: 'Automatic backups with regular test restores, so you know the data comes back.' },
       { title: 'Managed support', body: 'Help for your team when something breaks, on a monthly plan or as needed.' },
     ],
     forWho: [
       { title: 'New offices and shops', body: 'Everything set up correctly from the first day, in the company’s name.' },
       { title: 'Trading and logistics companies', body: 'Managed devices, shared files and secure access for office and field staff.' },
       { title: 'Clinics and professional services', body: 'Secure email, file sharing and backups for sensitive client data.' },
-      { title: 'Restaurants and retail', body: 'Reliable Wi-Fi, POS connections, cameras on the network and devices that just work.' },
+      { title: 'Restaurants and retail', body: 'Reliable Wi-Fi, POS connections, cameras on the network and devices that keep working through a busy service.' },
     ],
     steps: [
       { title: 'Free discovery call', body: 'We list your accounts, devices and risks in a short written summary.' },
@@ -306,7 +306,7 @@ const en: ServicePage[] = [
       { title: 'Support and review', body: 'We support your team and review security and backups regularly.' },
     ],
     areas:
-      'DeepTek is based in the United Arab Emirates and supports businesses in Dubai, Abu Dhabi, Sharjah, Ajman, Ras Al Khaimah, Fujairah, Umm Al Quwain and Al Ain. Cloud, email and security work can be done remotely for businesses in Saudi Arabia, Qatar, Kuwait, Bahrain and Oman.',
+      'Our team is based in Ajman, so on-site visits are quickest in Ajman, Sharjah and Dubai, and we arrange visits to the other emirates by appointment. Email, cloud, backup and security work is done remotely, which is how we support businesses in Saudi Arabia, Qatar, Kuwait, Bahrain and Oman.',
     faqs: [
       {
         q: 'Should my business use Microsoft 365 or Google Workspace?',
@@ -338,7 +338,7 @@ const ar: ServicePage[] = [
     label: 'الأتمتة بالذكاء الاصطناعي',
     heading: 'الأتمتة بالذكاء الاصطناعي للشركات في دبي والخليج.',
     answer:
-      'تقدم DeepTek حلول الأتمتة بالذكاء الاصطناعي للشركات الصغيرة والنامية في الإمارات ودول الخليج. نؤتمت الأعمال المتكررة مثل الرد على أسئلة واتساب الشائعة ومتابعة العملاء المحتملين وقراءة الفواتير وإعداد التقارير، باستخدام أدوات مجربة، ونصمم كل أتمتة بحيث يوافق شخص من فريقك على القرارات المهمة.',
+      'تقدم DeepTek حلول الأتمتة بالذكاء الاصطناعي للشركات الصغيرة والنامية في الإمارات ودول الخليج. نؤتمت الأعمال المتكررة مثل الرد على أسئلة واتساب الشائعة ومتابعة العملاء المحتملين وقراءة الفواتير وإعداد التقارير، باستخدام أدوات مثل واتساب للأعمال وGoogle Workspace وMicrosoft 365، ونصمم كل أتمتة بحيث يوافق شخص من فريقك على القرارات المهمة.',
     whatLabel: 'بكلمات بسيطة',
     whatHeading: 'ماذا تعني الأتمتة بالذكاء الاصطناعي لشركة صغيرة.',
     what: [
@@ -367,7 +367,7 @@ const ar: ServicePage[] = [
       { title: 'التشغيل والتحسين', body: 'نراقبها ونصلح ما يلزم ونقترح المهمة التالية للأتمتة.' },
     ],
     areas:
-      'مقر DeepTek في دولة الإمارات العربية المتحدة، ونعمل مع الشركات في دبي وأبوظبي والشارقة وعجمان ورأس الخيمة والفجيرة وأم القيوين والعين. ولأن الأتمتة تُجهَّز وتُدعم عبر الإنترنت، نعمل أيضاً مع الشركات في السعودية وقطر والكويت والبحرين وعُمان. ويمكن للمساعدات أن ترد بالعربية أو الإنجليزية أو بكلتيهما.',
+      'مكتبنا في عجمان، لكن معظم عمل الأتمتة يتم عبر الإنترنت: نرسم سير العمل معك في مكالمة، ونبني بأمثلتك الحقيقية، ونختبر مع فريقك عبر مشاركة الشاشة. لذلك نعمل مع الشركات في كل الإمارات وفي السعودية وقطر والكويت والبحرين وعُمان، مع مساعدات ترد بالعربية أو الإنجليزية أو بكلتيهما.',
     faqs: [
       {
         q: 'ما أفضل مهمة نبدأ بأتمتتها في شركة صغيرة؟',
@@ -410,7 +410,7 @@ const ar: ServicePage[] = [
     ],
     included: [
       { title: 'التصميم والنصوص', body: 'تصميم أنيق بألوان علامتك، مع نصوص واضحة مكتوبة لعملائك.' },
-      { title: 'العربية والإنجليزية', body: 'مواقع بلغتين بتخطيط صحيح من اليمين إلى اليسار، وليست ترجمة آلية.' },
+      { title: 'العربية والإنجليزية', body: 'صفحات عربية وإنجليزية منفصلة، بتخطيط من اليمين إلى اليسار ونص عربي مكتوب لقارئ العربية.' },
       { title: 'سرعة على الجوال', body: 'صفحات سريعة التحميل على الهواتف، بصور محسّنة وكود خفيف.' },
       { title: 'جاهزية لمحركات البحث', body: 'عناوين الصفحات والأوصاف والبيانات المنظمة وخريطة الموقع والربط مع Google Search Console.' },
       { title: 'الاستفسارات والحجوزات', body: 'أزرار الاتصال وواتساب وروابط الحجز أو الطلب ونماذج تواصل تصل إليك.' },
@@ -429,7 +429,7 @@ const ar: ServicePage[] = [
       { title: 'الإطلاق والدعم', body: 'نطلق الموقع ونربط أدوات Google ونبقى متاحين للتحديثات والتحسينات.' },
     ],
     areas:
-      'مقر DeepTek في دولة الإمارات العربية المتحدة، ونبني مواقع للشركات في دبي وأبوظبي والشارقة وعجمان ورأس الخيمة والفجيرة وأم القيوين والعين. ونعمل عبر الإنترنت مع عملاء في السعودية وقطر والكويت والبحرين وعُمان أيضاً، بالعربية والإنجليزية.',
+      'نبني المواقع من مكتبنا في عجمان للشركات في كل الإمارات. يمكنك مقابلتنا هناك أو عبر الإنترنت، وتراجع الموقع على رابط معاينة تفتحه على هاتفك. ويعمل معنا العملاء في السعودية وقطر والكويت والبحرين وعُمان بالطريقة نفسها عبر الإنترنت بالكامل، بالعربية والإنجليزية.',
     faqs: [
       {
         q: 'كم تكلفة موقع لشركة صغيرة في الإمارات؟',
@@ -468,7 +468,7 @@ const ar: ServicePage[] = [
     what: [
       'لمعظم الشركات الصغيرة يبدأ التسويق الجيد من المنطقة القريبة: أن تظهر عندما يبحث العملاء القريبون على Google أو خرائط Google، وأن تبقى حاضراً على تطبيقات التواصل التي يستخدمونها.',
       'وهذا يعني ملفاً مكتملاً على Google Business Profile، وموقعاً يجيب عن أسئلة العملاء، ومنشورات منتظمة تعرض ما تقدمه، وإعلانات مدفوعة موجهة إلى المنطقة والجمهور المناسبين. وكل جزء يقوي الأجزاء الأخرى.',
-      'نقيس النتائج بالاستفسارات والمكالمات ومحادثات واتساب والحجوزات، وليس بالإعجابات والوصول فقط، ونشرح الأرقام بلغة واضحة كل شهر.',
+      'نحسب النتائج بالاستفسارات والمكالمات ومحادثات واتساب والحجوزات، ونشرح الأرقام بلغة واضحة كل شهر.',
     ],
     included: [
       { title: 'تحسين البحث المحلي', body: 'تحسينات للموقع والصفحات لتظهر في عمليات البحث في منطقتك ومدينتك.' },
@@ -491,7 +491,7 @@ const ar: ServicePage[] = [
       { title: 'تقرير شهري', body: 'ترى ما الذي تغير وكم كلّف وما نوصي به بعد ذلك.' },
     ],
     areas:
-      'مقر DeepTek في دولة الإمارات العربية المتحدة، وندير التسويق للشركات في دبي وأبوظبي والشارقة وعجمان ورأس الخيمة والفجيرة وأم القيوين والعين. وندير أيضاً حملات للشركات في السعودية وقطر والكويت والبحرين وعُمان، مع توجيه كل حملة إلى الدولة والمدينة واللغة المناسبة.',
+      'ندير التسويق من عجمان للشركات في أنحاء الإمارات. نضبط كل حملة على المنطقة التي تهمك، سواء كانت بضعة كيلومترات حول مقهى في الشارقة أو دبي كلها. ولعملائنا في السعودية وقطر والكويت والبحرين وعُمان نستهدف كل دولة ومدينة ولغة على حدة.',
     faqs: [
       {
         q: 'ما هو تحسين البحث المحلي ولماذا يهم في الإمارات؟',
@@ -553,7 +553,7 @@ const ar: ServicePage[] = [
       { title: 'الدعم والمراجعة', body: 'ندعم فريقك ونراجع الأمان والنسخ الاحتياطية بانتظام.' },
     ],
     areas:
-      'مقر DeepTek في دولة الإمارات العربية المتحدة، وندعم الشركات في دبي وأبوظبي والشارقة وعجمان ورأس الخيمة والفجيرة وأم القيوين والعين. ويمكن تنفيذ أعمال السحابة والبريد والأمان عن بُعد للشركات في السعودية وقطر والكويت والبحرين وعُمان.',
+      'فريقنا في عجمان، لذلك تكون الزيارات الميدانية أسرع في عجمان والشارقة ودبي، ونرتب الزيارات إلى الإمارات الأخرى بموعد مسبق. أما أعمال البريد والسحابة والنسخ الاحتياطي والأمان فتتم عن بُعد، وبهذه الطريقة ندعم الشركات في السعودية وقطر والكويت والبحرين وعُمان.',
     faqs: [
       {
         q: 'هل تستخدم شركتي Microsoft 365 أم Google Workspace؟',
