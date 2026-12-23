@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import StickyStory from '../components/StickyStory.astro';
 import CallToAction from '../components/CallToAction.astro';
-import { content, langOf } from '../i18n';
+import { content, langOf, localize } from '../i18n';
 
 const lang = langOf(Astro.url);
 const { values } = content(lang);
@@ -14,7 +14,7 @@ const t = {
     title: 'About',
     seoTitle: 'About DeepTek | Technology Partner for UAE & GCC Businesses',
     description:
-      'DeepTek is a UAE-based company bringing IT solutions, digital marketing and AI automation together under one accountable team, for businesses across the GCC.',
+      'DeepTek is a UAE company in Ajman bringing AI automation, digital marketing, creative media and IT solutions together under one team, for businesses across the GCC.',
     label: 'About',
     heading: 'A technology partner built for the Gulf.',
     lead: 'DeepTek is built on a simple idea: growing businesses deserve technology, marketing and automation that work together and are explained in plain language.',
@@ -26,9 +26,10 @@ const t = {
     valuesLabel: 'Values',
     valuesHeading: 'How we work with every client.',
     glance: 'At a glance',
+    factsLink: 'All company facts',
     facts: [
       ['Based in', 'Ajman, United Arab Emirates'],
-      ['Disciplines', 'IT · Marketing · AI'],
+      ['Divisions', 'AI · Marketing · Creative · IT'],
       ['Languages', 'English · Arabic'],
       ['Serving', 'UAE and the wider GCC'],
       ['Working with', 'Startups to established SMEs'],
@@ -61,7 +62,7 @@ const t = {
     title: 'من نحن',
     seoTitle: 'من نحن | DeepTek شريك تقني للشركات في الإمارات والخليج',
     description:
-      'DeepTek شركة تقنية مقرها الإمارات تجمع حلول تقنية المعلومات والتسويق الرقمي والأتمتة بالذكاء الاصطناعي مع فريق واحد مسؤول، للشركات في أنحاء الخليج.',
+      'DeepTek شركة إماراتية في عجمان تجمع الأتمتة بالذكاء الاصطناعي والتسويق الرقمي والإعلام الإبداعي وحلول تقنية المعلومات مع فريق واحد، للشركات في أنحاء الخليج.',
     label: 'من نحن',
     heading: 'شريك تقني صُمم لدول الخليج.',
     lead: 'تقوم DeepTek على فكرة بسيطة: الشركات النامية تستحق تقنية وتسويقاً وأتمتة تعمل معاً وتُشرح بلغة واضحة.',
@@ -73,9 +74,10 @@ const t = {
     valuesLabel: 'قيمنا',
     valuesHeading: 'كيف نعمل مع كل عميل.',
     glance: 'لمحة سريعة',
+    factsLink: 'كل الحقائق عن الشركة',
     facts: [
       ['المقر', 'عجمان، الإمارات العربية المتحدة'],
-      ['التخصصات', 'تقنية المعلومات · التسويق · الذكاء الاصطناعي'],
+      ['الأقسام', 'الذكاء الاصطناعي · التسويق · الإبداع · التقنية'],
       ['اللغات', 'العربية · الإنجليزية'],
       ['نخدم', 'الإمارات ودول الخليج'],
       ['نعمل مع', 'من الشركات الناشئة إلى الشركات الصغيرة والمتوسطة الراسخة'],
@@ -149,6 +151,7 @@ const story = t.story;
       <dl class="fact-grid" data-reveal-stagger>
         {t.facts.map(([k, v]) => <div><dt class="mono">{k}</dt><dd>{v}</dd></div>)}
       </dl>
+      <p class="facts-link"><a class="btn" href={localize('/about/facts/', lang)}>{t.factsLink} <span class="arrow" aria-hidden="true">→</span></a></p>
     </div>
   </section>
 
@@ -228,6 +231,9 @@ const story = t.story;
     gap: 0.75rem;
     border-top: 1px solid var(--line);
     padding-top: 1.25rem;
+  }
+  .facts-link {
+    margin-top: 2.5rem;
   }
   .fact-grid dt {
     color: var(--muted);
