@@ -6,11 +6,6 @@
 // The Arabic copy needs a native speaker's review before launch.
 import type { ServicePage } from './service-pages';
 
-const areasEn = (what: string) =>
-  `DeepTek is based in Ajman, United Arab Emirates, and ${what} for businesses in Dubai, Sharjah, Ajman, Abu Dhabi, Ras Al Khaimah, Fujairah, Umm Al Quwain and Al Ain. Most of the work is planned and delivered online, so we also work with businesses in Saudi Arabia, Qatar, Kuwait, Bahrain and Oman, in English and Arabic.`;
-const areasAr = (what: string) =>
-  `مقر DeepTek في عجمان بدولة الإمارات العربية المتحدة، و${what} للشركات في دبي والشارقة وعجمان وأبوظبي ورأس الخيمة والفجيرة وأم القيوين والعين. ومعظم العمل يُخطَّط ويُنفَّذ عبر الإنترنت، لذلك نعمل أيضاً مع الشركات في السعودية وقطر والكويت والبحرين وعُمان، بالعربية والإنجليزية.`;
-
 export const enPhase1: ServicePage[] = [
   {
     slug: 'social-media',
@@ -29,14 +24,14 @@ export const enPhase1: ServicePage[] = [
     whatLabel: 'In plain words',
     whatHeading: 'What social media management covers.',
     what: [
-      'Social media management means someone owns your accounts week after week: deciding what to post, creating it, publishing it on time and replying to what comes back. For most small businesses the hard part is not one good post, it is keeping a steady rhythm while running the business.',
+      'Social media management means someone owns your accounts week after week: deciding what to post, creating it, publishing it on time and replying to what comes back. For most small businesses the hard part is keeping that rhythm going while also running the business.',
       'We start from your customers: what they ask, what they look at before they buy and which platform they use. A cafe usually needs Instagram and TikTok, a trading company LinkedIn, a clinic Instagram and Google. We then build a simple monthly plan that mixes useful posts, behind-the-scenes content and offers.',
-      'Every month you see what was posted and what it led to: messages, calls, bookings and visits, not just likes. Paid promotion is optional and planned separately on our paid ads page.',
+      'Every month you see what was posted and what it led to: the messages, calls, bookings and visits, as well as likes and reach. Paid promotion is optional and planned separately on our paid ads page.',
     ],
     included: [
       { title: 'Account set-up and clean-up', body: 'Profiles completed with the right name, bio, contact buttons, highlights and links, on the platforms that suit you.' },
       { title: 'Monthly content calendar', body: 'A plan of posts, Reels and Stories agreed with you before the month starts.' },
-      { title: 'Design and copywriting', body: 'Branded visuals and captions written in English and Arabic, not machine translated.' },
+      { title: 'Design and copywriting', body: 'Visuals in your brand style, with captions written separately in English and Arabic.' },
       { title: 'Reels and short video', body: 'Short videos edited for Reels, TikTok and Shorts from your footage or ours.' },
       { title: 'Publishing and community', body: 'Posts published on schedule, with comments and messages answered or passed to your team.' },
       { title: 'Monthly report', body: 'One clear report on reach, messages, calls and bookings, with what we will change next month.' },
@@ -53,7 +48,7 @@ export const enPhase1: ServicePage[] = [
       { title: 'Create and publish', body: 'We create the month’s content, you approve it, and we publish on schedule.' },
       { title: 'Report and improve', body: 'Each month we report results and adjust the plan.' },
     ],
-    areas: areasEn('manages social media'),
+    areas: 'We manage accounts from our office in Ajman. Content is planned and approved online, and when a post needs new photos or video we arrange a shoot at your location in the UAE. Accounts for businesses in Saudi Arabia, Qatar, Kuwait, Bahrain and Oman are run fully online, with captions written for customers in each country.',
     faqs: [
       {
         q: 'Which social media platforms should a small business in the UAE use?',
@@ -118,7 +113,7 @@ export const enPhase1: ServicePage[] = [
       { title: 'Launch and test', body: 'We launch small, test audiences and messages, and move budget to what works.' },
       { title: 'Monthly report', body: 'You see spend, results and cost per lead in one plain report, with next steps.' },
     ],
-    areas: areasEn('manages paid campaigns'),
+    areas: 'DeepTek manages campaigns from Ajman for businesses anywhere in the UAE. Ad accounts stay in your name, so where you are makes no difference: we can run a Google Maps campaign for one branch in Ajman or separate campaigns for Saudi Arabia, Qatar, Kuwait, Bahrain and Oman, each in the right language.',
     faqs: [
       {
         q: 'Should a small business start with Google Ads or Instagram ads?',
@@ -183,7 +178,7 @@ export const enPhase1: ServicePage[] = [
       { title: 'Fix and build', body: 'We fix the basics first, then improve pages, content and listings month by month.' },
       { title: 'Monthly report', body: 'You see searches, calls, direction requests and enquiries from search, in plain words.' },
     ],
-    areas: areasEn('works on search visibility'),
+    areas: 'We do SEO from our office in Ajman for businesses across the UAE and the GCC. Local search depends on your real address, so we set up your Google Business Profile for the area you actually serve and never create fake locations. Website and content work is done online for clients in Saudi Arabia, Qatar, Kuwait, Bahrain and Oman.',
     faqs: [
       {
         q: 'How long does SEO take to work in the UAE?',
@@ -203,7 +198,7 @@ export const enPhase1: ServicePage[] = [
       },
       {
         q: 'Can you do SEO in Arabic?',
-        a: 'Yes. We research how customers search in Arabic and create Arabic pages that are written for people, not translated word for word.',
+        a: 'Yes. We research how customers search in Arabic and write the Arabic pages in Arabic from the start, using the words people type into Google.',
       },
     ],
   },
@@ -248,7 +243,7 @@ export const enPhase1: ServicePage[] = [
       { title: 'Concepts and revisions', body: 'You review first concepts and agreed rounds of changes before anything is final.' },
       { title: 'Files and handover', body: 'You receive final files in the formats you need, and you own them.' },
     ],
-    areas: areasEn('delivers branding, design and content'),
+    areas: 'Our creative work is managed from Ajman. Design and editing are delivered online anywhere in the GCC, while photo and video shoots happen at your location in the UAE or are arranged per project in Saudi Arabia, Qatar, Kuwait, Bahrain and Oman.',
     faqs: [
       {
         q: 'What is included in a brand identity?',
@@ -288,14 +283,14 @@ export const arPhase1: ServicePage[] = [
     whatLabel: 'بكلمات بسيطة',
     whatHeading: 'ماذا تشمل إدارة وسائل التواصل.',
     what: [
-      'إدارة وسائل التواصل تعني أن هناك من يتولى حساباتك أسبوعاً بعد أسبوع: يقرر ماذا يُنشر، وينتجه، وينشره في وقته، ويرد على التفاعل. والصعب لمعظم الشركات الصغيرة ليس منشوراً واحداً جيداً، بل الاستمرار بإيقاع ثابت مع إدارة العمل اليومي.',
+      'إدارة وسائل التواصل تعني أن هناك من يتولى حساباتك أسبوعاً بعد أسبوع: يقرر ماذا يُنشر، وينتجه، وينشره في وقته، ويرد على التفاعل. والصعب لمعظم الشركات الصغيرة هو الحفاظ على هذا الإيقاع مع إدارة العمل اليومي.',
       'نبدأ من عملائك: ماذا يسألون، وماذا يشاهدون قبل الشراء، وأي منصة يستخدمون. المقهى يحتاج عادة إنستغرام وتيك توك، والشركة التجارية لينكدإن، والعيادة إنستغرام و Google. ثم نبني خطة شهرية بسيطة تجمع بين المنشورات المفيدة ولقطات من خلف الكواليس والعروض.',
-      'كل شهر ترى ما نُشر وما نتج عنه: رسائل ومكالمات وحجوزات وزيارات، وليس الإعجابات فقط. أما الترويج المدفوع فاختياري ونخطط له بشكل منفصل في صفحة الإعلانات.',
+      'كل شهر ترى ما نُشر وما نتج عنه: الرسائل والمكالمات والحجوزات والزيارات، إلى جانب الإعجابات والوصول. أما الترويج المدفوع فاختياري ونخطط له بشكل منفصل في صفحة الإعلانات.',
     ],
     included: [
       { title: 'تجهيز الحسابات وترتيبها', body: 'ملفات مكتملة بالاسم والنبذة وأزرار التواصل والقصص المميزة والروابط، على المنصات المناسبة لك.' },
       { title: 'جدول محتوى شهري', body: 'خطة للمنشورات والريلز والقصص نتفق عليها معك قبل بداية الشهر.' },
-      { title: 'التصميم وكتابة النصوص', body: 'تصاميم بهوية علامتك ونصوص مكتوبة بالعربية والإنجليزية، وليست ترجمة آلية.' },
+      { title: 'التصميم وكتابة النصوص', body: 'تصاميم بأسلوب علامتك، ونصوص تُكتب بالعربية والإنجليزية كلٌّ على حدة.' },
       { title: 'الريلز والفيديو القصير', body: 'فيديوهات قصيرة مُعدّة للريلز وتيك توك وشورتس من تصويرك أو تصويرنا.' },
       { title: 'النشر والتفاعل', body: 'نشر في المواعيد المحددة، مع الرد على التعليقات والرسائل أو تحويلها إلى فريقك.' },
       { title: 'تقرير شهري', body: 'تقرير واحد واضح عن الوصول والرسائل والمكالمات والحجوزات، وما سنغيره الشهر القادم.' },
@@ -312,7 +307,7 @@ export const arPhase1: ServicePage[] = [
       { title: 'الإنتاج والنشر', body: 'ننتج محتوى الشهر، وتوافق عليه، ثم ننشره في مواعيده.' },
       { title: 'التقرير والتحسين', body: 'نرفع النتائج كل شهر ونعدّل الخطة.' },
     ],
-    areas: areasAr('ندير حسابات التواصل الاجتماعي'),
+    areas: 'ندير الحسابات من مكتبنا في عجمان. نخطط للمحتوى ونعتمده معك عبر الإنترنت، وعندما يحتاج منشور إلى صور أو فيديو جديد نرتب التصوير في موقعك داخل الإمارات. أما حسابات الشركات في السعودية وقطر والكويت والبحرين وعُمان فندير عملها بالكامل عبر الإنترنت، بنصوص مكتوبة لعملاء كل بلد.',
     faqs: [
       {
         q: 'ما منصات التواصل التي تناسب شركة صغيرة في الإمارات؟',
@@ -373,7 +368,7 @@ export const arPhase1: ServicePage[] = [
       { title: 'الإطلاق والاختبار', body: 'نبدأ بحجم صغير، ونختبر الجمهور والرسائل، وننقل الميزانية إلى ما ينجح.' },
       { title: 'تقرير شهري', body: 'ترى الإنفاق والنتائج وتكلفة العميل المحتمل في تقرير واحد واضح مع الخطوات التالية.' },
     ],
-    areas: areasAr('ندير الحملات المدفوعة'),
+    areas: 'ندير الحملات من عجمان للشركات في أي مكان في الإمارات. تبقى حسابات الإعلانات باسمك، لذلك لا يهم موقعك: يمكننا تشغيل حملة على خرائط جوجل لفرع واحد في عجمان، أو حملات منفصلة للسعودية وقطر والكويت والبحرين وعُمان، كل منها باللغة المناسبة.',
     faqs: [
       {
         q: 'هل تبدأ الشركة الصغيرة بإعلانات Google أم إنستغرام؟',
@@ -434,7 +429,7 @@ export const arPhase1: ServicePage[] = [
       { title: 'الإصلاح والبناء', body: 'نصلح الأساسيات أولاً، ثم نحسّن الصفحات والمحتوى والقوائم شهراً بعد شهر.' },
       { title: 'تقرير شهري', body: 'ترى عمليات البحث والمكالمات وطلبات الاتجاهات والاستفسارات من البحث بلغة واضحة.' },
     ],
-    areas: areasAr('نعمل على تحسين الظهور في البحث'),
+    areas: 'نعمل على تحسين الظهور في البحث من مكتبنا في عجمان للشركات في الإمارات والخليج. يعتمد البحث المحلي على عنوانك الحقيقي، لذلك نجهز ملفك التجاري على جوجل للمنطقة التي تخدمها فعلاً، ولا ننشئ مواقع وهمية. أما أعمال الموقع والمحتوى فتتم عبر الإنترنت لعملائنا في السعودية وقطر والكويت والبحرين وعُمان.',
     faqs: [
       {
         q: 'كم يستغرق تحسين البحث ليظهر أثره في الإمارات؟',
@@ -454,7 +449,7 @@ export const arPhase1: ServicePage[] = [
       },
       {
         q: 'هل تحسّنون البحث باللغة العربية؟',
-        a: 'نعم. ندرس كيف يبحث العملاء بالعربية، وننشئ صفحات عربية مكتوبة للناس وليست ترجمة حرفية.',
+        a: 'نعم. ندرس كيف يبحث العملاء بالعربية، ونكتب الصفحات العربية بالعربية من البداية، بالكلمات التي يكتبها الناس في جوجل.',
       },
     ],
   },
@@ -495,7 +490,7 @@ export const arPhase1: ServicePage[] = [
       { title: 'المقترحات والتعديلات', body: 'تراجع المقترحات الأولى وجولات التعديل المتفق عليها قبل الاعتماد النهائي.' },
       { title: 'الملفات والتسليم', body: 'تستلم الملفات النهائية بالصيغ التي تحتاجها، وتكون ملكاً لك.' },
     ],
-    areas: areasAr('نقدم خدمات الهوية والتصميم والمحتوى'),
+    areas: 'ندير الأعمال الإبداعية من عجمان. يُسلَّم التصميم والمونتاج عبر الإنترنت إلى أي مكان في الخليج، أما جلسات التصوير الفوتوغرافي والفيديو فتتم في موقعك داخل الإمارات، أو نرتبها حسب المشروع في السعودية وقطر والكويت والبحرين وعُمان.',
     faqs: [
       {
         q: 'ماذا تشمل الهوية التجارية؟',

@@ -7,17 +7,6 @@
 // The Arabic copy needs a native speaker's review before launch.
 import type { ServicePage } from './service-pages';
 
-const areasEn = (what: string) =>
-  `DeepTek is based in Ajman, United Arab Emirates, and ${what} for businesses in Dubai, Sharjah, Ajman, Abu Dhabi, Ras Al Khaimah, Fujairah, Umm Al Quwain and Al Ain. Most of the work is planned and delivered online, so we also work with businesses in Saudi Arabia, Qatar, Kuwait, Bahrain and Oman, in English and Arabic.`;
-const areasAr = (what: string) =>
-  `مقر DeepTek في عجمان بدولة الإمارات العربية المتحدة، و${what} للشركات في دبي والشارقة وعجمان وأبوظبي ورأس الخيمة والفجيرة وأم القيوين والعين. ومعظم العمل يُخطَّط ويُنفَّذ عبر الإنترنت، لذلك نعمل أيضاً مع الشركات في السعودية وقطر والكويت والبحرين وعُمان، بالعربية والإنجليزية.`;
-
-// Shoots happen in person, so the photo and video pages name the UAE first.
-const shootAreasEn = (what: string) =>
-  `DeepTek is based in Ajman, United Arab Emirates, and ${what} for businesses in Dubai, Sharjah, Ajman, Abu Dhabi, Ras Al Khaimah, Fujairah, Umm Al Quwain and Al Ain. Shoots elsewhere in the GCC can be arranged per project, and editing, AI visuals and post-production can be delivered online anywhere.`;
-const shootAreasAr = (what: string) =>
-  `مقر DeepTek في عجمان بدولة الإمارات العربية المتحدة، و${what} للشركات في دبي والشارقة وعجمان وأبوظبي ورأس الخيمة والفجيرة وأم القيوين والعين. ويمكن ترتيب التصوير في دول الخليج الأخرى حسب المشروع، أما المونتاج والمرئيات بالذكاء الاصطناعي والمعالجة فتُسلَّم عبر الإنترنت إلى أي مكان.`;
-
 export const enPhase2b: ServicePage[] = [
   {
     slug: 'photography',
@@ -60,7 +49,7 @@ export const enPhase2b: ServicePage[] = [
       { title: 'Shoot', body: 'At your location or a studio, with styling and props as agreed.' },
       { title: 'Edit and deliver', body: 'You choose from the shoot, and we deliver edited photos in every size you need.' },
     ],
-    areas: shootAreasEn('arranges photography'),
+    areas: 'Photo shoots are arranged from our office in Ajman and take place at your shop, kitchen or office anywhere in the UAE. Shoots elsewhere in the GCC are arranged per project, and editing and retouching are delivered online.',
     faqs: [
       {
         q: 'How much does product or food photography cost?',
@@ -125,7 +114,7 @@ export const enPhase2b: ServicePage[] = [
       { title: 'Filming', body: 'At your location, a studio or outdoors, with permits arranged where needed.' },
       { title: 'Edit and deliver', body: 'Your review, the agreed rounds of changes and final files for each platform.' },
     ],
-    areas: shootAreasEn('produces video'),
+    areas: 'Video shoots are planned from our office in Ajman and filmed at your location anywhere in the UAE. Shoots in other GCC countries are arranged per project, and editing, subtitles and AI visuals can be delivered online anywhere.',
     faqs: [
       {
         q: 'How much does a business video cost in the UAE?',
@@ -175,7 +164,7 @@ export const enPhase2b: ServicePage[] = [
       { title: 'iPhone and Android apps', body: 'One cross-platform app for both stores, with native features such as notifications and camera.' },
       { title: 'Ordering, booking and loyalty', body: 'Menus and ordering, appointments, points and rewards, connected to your systems.' },
       { title: 'Customer portals and team apps', body: 'Account areas for customers and simple internal apps for field teams and staff.' },
-      { title: 'Arabic and English design', body: 'Right-to-left Arabic layouts designed properly, not mirrored copies.' },
+      { title: 'Arabic and English design', body: 'Right-to-left Arabic screens designed with Arabic fonts and spacing from the first sketch.' },
       { title: 'Publishing and support', body: 'App Store and Google Play publishing, updates, fixes and monitoring after launch.' },
     ],
     forWho: [
@@ -190,7 +179,7 @@ export const enPhase2b: ServicePage[] = [
       { title: 'Build and test', body: 'Development in short stages you can try, tested on iPhone and Android.' },
       { title: 'Launch and support', body: 'Store publishing under your accounts, then updates on an agreed support plan.' },
     ],
-    areas: areasEn('builds mobile apps'),
+    areas: 'Apps are planned and built from our office in Ajman, and you try a test version on your own phone at each stage, wherever you are. We build for businesses across the UAE and in Saudi Arabia, Qatar, Kuwait, Bahrain and Oman, in Arabic and English.',
     faqs: [
       {
         q: 'How much does a mobile app cost in the UAE?',
@@ -254,7 +243,7 @@ export const arPhase2b: ServicePage[] = [
       { title: 'التصوير', body: 'في موقعك أو في استوديو، مع التنسيق والإكسسوارات حسب الاتفاق.' },
       { title: 'المعالجة والتسليم', body: 'تختار من الجلسة، ونسلّم الصور المعالجة بكل المقاسات التي تحتاجها.' },
     ],
-    areas: shootAreasAr('نرتّب التصوير الفوتوغرافي'),
+    areas: 'نرتب جلسات التصوير من مكتبنا في عجمان، وتتم في محلك أو مطبخك أو مكتبك في أي مكان في الإمارات. ونرتب التصوير في دول الخليج الأخرى حسب المشروع، أما التعديل والمعالجة فتُسلَّم عبر الإنترنت.',
     faqs: [
       {
         q: 'كم تكلفة تصوير المنتجات أو الطعام؟',
@@ -315,7 +304,7 @@ export const arPhase2b: ServicePage[] = [
       { title: 'التصوير', body: 'في موقعك أو في استوديو أو في الخارج، مع ترتيب التصاريح عند الحاجة.' },
       { title: 'المونتاج والتسليم', body: 'مراجعتك وجولات التعديل المتفق عليها والملفات النهائية لكل منصة.' },
     ],
-    areas: shootAreasAr('ننتج الفيديو'),
+    areas: 'نخطط لتصوير الفيديو من مكتبنا في عجمان، ونصوّر في موقعك في أي مكان في الإمارات. ونرتب التصوير في دول الخليج الأخرى حسب المشروع، أما المونتاج والترجمة على الشاشة والمرئيات بالذكاء الاصطناعي فتُسلَّم عبر الإنترنت إلى أي مكان.',
     faqs: [
       {
         q: 'كم تكلفة فيديو الشركات في الإمارات؟',
@@ -361,7 +350,7 @@ export const arPhase2b: ServicePage[] = [
       { title: 'تطبيقات آيفون وأندرويد', body: 'تطبيق واحد متعدد المنصات للمتجرين، مع ميزات الهاتف مثل الإشعارات والكاميرا.' },
       { title: 'الطلب والحجز والولاء', body: 'القوائم والطلبات والمواعيد والنقاط والمكافآت، مرتبطة بأنظمتك.' },
       { title: 'بوابات العملاء وتطبيقات الفرق', body: 'حسابات للعملاء وتطبيقات داخلية بسيطة للفرق الميدانية والموظفين.' },
-      { title: 'تصميم بالعربية والإنجليزية', body: 'تخطيطات عربية من اليمين إلى اليسار مصممة بشكل صحيح، وليست نسخاً معكوسة.' },
+      { title: 'تصميم بالعربية والإنجليزية', body: 'شاشات عربية من اليمين إلى اليسار تُصمم بخطوط ومسافات عربية من أول رسم.' },
       { title: 'النشر والدعم', body: 'النشر في App Store وGoogle Play، والتحديثات والإصلاحات والمتابعة بعد الإطلاق.' },
     ],
     forWho: [
@@ -376,7 +365,7 @@ export const arPhase2b: ServicePage[] = [
       { title: 'البناء والاختبار', body: 'تطوير على مراحل قصيرة يمكنك تجربتها، مع الاختبار على آيفون وأندرويد.' },
       { title: 'الإطلاق والدعم', body: 'النشر في المتاجر باسم حساباتك، ثم التحديثات ضمن خطة دعم متفق عليها.' },
     ],
-    areas: areasAr('نبني تطبيقات الجوال'),
+    areas: 'نخطط للتطبيقات ونبنيها من مكتبنا في عجمان، وتجرّب نسخة تجريبية على هاتفك في كل مرحلة أينما كنت. ونبني التطبيقات للشركات في أنحاء الإمارات وفي السعودية وقطر والكويت والبحرين وعُمان، بالعربية والإنجليزية.',
     faqs: [
       {
         q: 'كم تكلفة تطبيق الجوال في الإمارات؟',
