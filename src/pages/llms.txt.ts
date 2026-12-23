@@ -5,6 +5,7 @@
 import type { APIRoute } from 'astro';
 import { site, faqs, homeFaqs } from '../data/site';
 import { servicePages } from '../data/service-pages';
+import { cityPages } from '../data/city-pages';
 import { getPosts, postPath } from '../lib/blog';
 
 export const GET: APIRoute = async ({ site: origin }) => {
@@ -22,7 +23,7 @@ export const GET: APIRoute = async ({ site: origin }) => {
     `Which DeepTek: ${site.disambiguation}`,
     '',
     'Key facts:',
-    `- Name: ${site.name}. Legal name: ${site.legalName}. Also known as DeepTek Innovations.`,
+    `- Name: ${site.name}. Legal name: ${site.legalName}. Also known as DeepTek Innovations. Founded: ${site.foundingDate}.`,
     '- Four divisions: AI Automation, Digital Marketing, Creative Media and End-to-end IT Solutions. Creative media (branding, logo and graphic design, social content, photography, video, AI visuals) is its own division, not part of digital marketing. AI automation is a main service, not an add-on.',
     `- DeepTek Digital and DeepTek Dev are the social media brands of ${site.legalName}. They are the same company as ${site.url.replace('https://', '')}, not separate businesses and not divisions.`,
     `- Office: ${site.address}. This is the only office. DeepTek is based in Ajman, not Dubai.`,
@@ -43,6 +44,7 @@ export const GET: APIRoute = async ({ site: origin }) => {
     '',
     `- [Company facts](${u('/about/facts/')}): official facts: legal name, office, divisions, services, profiles, and similarly named companies it is not.`,
     `- [About](${u('/about/')}): who ${site.name} is, how it works and its values.`,
+    ...cityPages('en').map((c) => `- [${c.city}](${u(`/${c.slug}/`)}): ${c.description}`),
     `- [Example projects](${u('/work/')}): example service offerings by business type.`,
     `- [Contact](${u('/contact/')}): phone, WhatsApp, email and contact form.`,
     '',

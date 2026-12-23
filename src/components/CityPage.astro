@@ -1,0 +1,350 @@
+---
+// Local page for one emirate (/ajman/, /dubai/, /sharjah/ and /ar/...).
+// Copy lives in src/data/city-pages.ts; this file only lays it out.
+import { hl } from '../lib/hl';
+import Base from '../layouts/Base.astro';
+import PageHero from './PageHero.astro';
+import Faq from './Faq.astro';
+import CallToAction from './CallToAction.astro';
+import { content, langOf, localize } from '../i18n';
+import { cityPage, cityPages, type CitySlug } from '../data/city-pages';
+
+interface Props {
+  slug: CitySlug;
+}
+const { slug } = Astro.props;
+const lang = langOf(Astro.url);
+const { site, pillars } = content(lang);
+const page = cityPage(lang, slug);
+const others = cityPages(lang).filter((c) => c.slug !== slug);
+const l = (href: string) => localize(href, lang);
+
+const hubs: Record<string, string> = {
+  ai: '/solutions/ai-automation/',
+  marketing: '/solutions/digital-marketing/',
+  creative: '/solutions/creative-media/',
+  it: '/solutions/#it',
+};
+
+const t = {
+  en: {
+    map: 'Open our office in Google Maps',
+    call: 'Call or WhatsApp',
+    servicesLabel: `What we do in ${page.city}`,
+    servicesHeading: 'Four divisions, one team.',
+    more: 'See the service',
+    stepsLabel: 'Getting started',
+    stepsHeading: 'Your first two weeks with us.',
+    steps: [
+      { title: 'Free first call', body: 'Tell us about your business and what is not working. A short call or WhatsApp chat is enough.' },
+      { title: 'Meeting and a look at what you have', body: `We meet ${slug === 'ajman' ? 'at our office or yours' : 'at your premises or online'} and check your website, Google profile, social accounts and tools.` },
+      { title: 'Written plan and fixed price', body: 'You get a short plan with timelines and a fixed or capped price. Nothing starts until you agree.' },
+    ],
+    faqLabel: `${page.city} questions`,
+    faqHeading: 'Quick answers.',
+    alsoLabel: 'We also serve',
+    facts: 'Company facts',
+  },
+  ar: {
+    map: 'افتح مكتبنا على خرائط Google',
+    call: 'اتصل أو راسلنا على واتساب',
+    servicesLabel: `ماذا نقدم في ${page.city}`,
+    servicesHeading: 'أربعة أقسام وفريق واحد.',
+    more: 'اطلع على الخدمة',
+    stepsLabel: 'كيف نبدأ',
+    stepsHeading: 'أول أسبوعين معنا.',
+    steps: [
+      { title: 'مكالمة أولى مجانية', body: 'أخبرنا عن نشاطك وما لا يعمل كما تريد. تكفي مكالمة قصيرة أو محادثة على واتساب.' },
+      { title: 'اجتماع ومراجعة لما لديك', body: `نلتقي ${slug === 'ajman' ? 'في مكتبنا أو مكتبك' : 'في مقرك أو عن بُعد'} ونراجع موقعك وملفك على Google وحسابات التواصل والأدوات التي تستخدمها.` },
+      { title: 'خطة مكتوبة وسعر ثابت', body: 'تحصل على خطة قصيرة بمواعيد واضحة وسعر ثابت أو بحد أقصى. لا يبدأ أي عمل قبل موافقتك.' },
+    ],
+    faqLabel: `أسئلة عن ${page.city}`,
+    faqHeading: 'إجابات سريعة.',
+    alsoLabel: 'نخدم أيضاً',
+    facts: 'حقائق عن الشركة',
+  },
+}[lang];
+
+const url = new URL(Astro.url.pathname, site.url).href;
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${url}#service`,
+  name: page.seoTitle.replace(/ \| DeepTek$/, ''),
+  description: page.description,
+  url,
+  serviceType: pillars.map((p) => p.title),
+  provider: { '@id': new URL('/#organization', site.url).href },
+  areaServed: { '@type': 'City', name: { ajman: 'Ajman', dubai: 'Dubai', sharjah: 'Sharjah' }[slug], containedInPlace: { '@type': 'Country', name: 'United Arab Emirates' } },
+  availableLanguage: ['English', 'Arabic'],
+};
+---
+
+<Base title={page.city} seoTitle={page.seoTitle} description={page.description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+  <PageHero label={page.label} title={page.heading} lead={page.lead} />
+
+  <section class="section" aria-labelledby="meet-title">
+    <div class="container two">
+      <div class="section-head">
+        <h2 id="meet-title" set:html={hl(page.meetHeading)} />
+      </div>
+      <div>
+        <dl class="meet">
+          {page.meet.map(([k, v]) => (
+            <div>
+              <dt class="mono">{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))}
+          <div>
+            <dt class="mono">{t.call}</dt>
+            <dd><a href={`tel:${site.phone.tel}`} dir="ltr">{site.phone.display}</a></dd>
+          </div>
+        </dl>
+        <p class="map"><a href={site.mapUrl} target="_blank" rel="noopener noreferrer">{t.map}</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight" aria-labelledby="asks-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">{page.asksLabel}</p>
+        <h2 id="asks-title" set:html={hl(page.asksHeading)} />
+      </div>
+      <div class="asks">
+        {page.asks.map((a) => (
+          <article class="card">
+            <h3>{a.title}</h3>
+            <p>{a.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section theme-night panel-section" aria-labelledby="services-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">{t.servicesLabel}</p>
+        <h2 id="services-title" set:html={hl(t.servicesHeading)} />
+      </div>
+      <ol class="divisions">
+        {pillars.map((p) => (
+          <li>
+            <p class="num mono">{p.index}</p>
+            <h3><a href={l(hubs[p.id])}>{p.title}</a></h3>
+            <p>{p.lead}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="notes-title">
+    <div class="container two">
+      <div class="section-head">
+        <p class="eyebrow">{page.notesLabel}</p>
+        <h2 id="notes-title" set:html={hl(page.notesHeading)} />
+      </div>
+      <ul class="ticks">
+        {page.notes.map((n) => <li>{n}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section tight" aria-labelledby="steps-title">
+    <div class="container two">
+      <div class="section-head">
+        <p class="eyebrow">{t.stepsLabel}</p>
+        <h2 id="steps-title" set:html={hl(t.stepsHeading)} />
+      </div>
+      <ol class="steps">
+        {t.steps.map((s, i) => (
+          <li>
+            <span class="mono num">0{i + 1}</span>
+            <div><h3>{s.title}</h3><p>{s.body}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <Faq label={t.faqLabel} heading={t.faqHeading} items={page.faqs} id="city-faq-title" />
+
+  <section class="section tight also" aria-label={t.alsoLabel}>
+    <div class="container">
+      <p class="mono">{t.alsoLabel}</p>
+      <ul>
+        {others.map((c) => <li><a href={l(`/${c.slug}/`)}>{c.city}</a></li>)}
+        <li><a href={l('/about/facts/')}>{t.facts}</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <CallToAction heading={page.cta} />
+</Base>
+
+<style>
+  .tight {
+    padding-top: 0;
+  }
+  .two {
+    display: grid;
+    gap: 1.5rem 3rem;
+  }
+  @media (min-width: 56rem) {
+    .two {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      align-items: start;
+    }
+    .two .section-head {
+      margin-bottom: 0;
+    }
+  }
+  .meet {
+    border-top: 1px solid var(--line);
+  }
+  .meet div {
+    display: grid;
+    gap: 0.3rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  @media (min-width: 48rem) {
+    .meet div {
+      grid-template-columns: 11rem 1fr;
+      gap: 1.5rem;
+    }
+  }
+  .meet dt {
+    color: var(--muted);
+  }
+  .meet dd {
+    font-weight: 500;
+  }
+  .meet a,
+  .map a,
+  .also a {
+    color: var(--accent-strong);
+    font-weight: 500;
+  }
+  .map {
+    margin-top: 1rem;
+  }
+  .asks {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 48rem) {
+    .asks {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .card {
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: clamp(1.25rem, 2.5vw, 1.75rem);
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+  }
+  .card h3,
+  .steps h3 {
+    font-size: var(--fs-lg);
+    font-weight: 600;
+  }
+  .card p,
+  .steps p {
+    color: var(--muted);
+  }
+  .divisions {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 56rem) {
+    .divisions {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .divisions li {
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    display: grid;
+    align-content: start;
+    gap: 0.6rem;
+  }
+  .divisions h3 {
+    font-size: var(--fs-lg);
+    font-weight: 500;
+  }
+  .divisions h3 a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 0.25em;
+  }
+  .divisions p:not(.num) {
+    opacity: 0.85;
+  }
+  .num {
+    color: var(--accent);
+  }
+  .ticks {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+  .ticks li {
+    padding: 0.9rem 0;
+    padding-inline-start: 1.5rem;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    max-width: 60ch;
+  }
+  .ticks li::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    top: 1.45rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+  .steps li {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: 1rem;
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .steps .num {
+    color: var(--accent-strong);
+    padding-top: 0.2rem;
+  }
+  .also ul {
+    list-style: none;
+    padding: 0;
+    margin: 0.75rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+  }
+  .also .mono {
+    color: var(--muted);
+  }
+</style>

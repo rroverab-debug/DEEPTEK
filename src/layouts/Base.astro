@@ -71,6 +71,8 @@ const orgSchema = {
   telephone: site.phone.tel,
   description: site.description,
   disambiguatingDescription: settings.disambiguation,
+  foundingDate: settings.foundingDate,
+  foundingLocation: { '@type': 'Place', name: 'Ajman, United Arab Emirates' },
   // The four service divisions, so engines do not mistake the two social
   // brands (DeepTek Digital, DeepTek Dev) for the company's divisions.
   department: pillars.map((p) => ({ '@type': 'Organization', name: `${site.name} ${p.title}`, description: p.lead })),

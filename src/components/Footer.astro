@@ -3,6 +3,7 @@ import Logo from './Logo.astro';
 import SocialLinks from './SocialLinks.astro';
 import { content, langOf, localize } from '../i18n';
 import { site as settings } from '../data/site';
+import { cityPages } from '../data/city-pages';
 
 const lang = langOf(Astro.url);
 const { nav, site } = content(lang);
@@ -20,8 +21,8 @@ const hubs: Record<string, string> = {
 const services = pillars.map((p) => ({ label: p.title, href: hubs[p.id] ?? `/solutions/#${p.id}` }));
 const l = (href: string) => localize(href, lang);
 const t = {
-  en: { home: 'Home', homeLabel: `${site.name} home`, pages: 'Pages', solutions: 'Solutions', contact: 'Contact', footer: 'Footer', facts: 'Company facts', rights: 'All rights reserved.', licence: 'Trade licence', privacy: 'Privacy', cookies: 'Cookie settings' },
-  ar: { home: 'الرئيسية', homeLabel: `${site.name}، الصفحة الرئيسية`, pages: 'الصفحات', solutions: 'الحلول', contact: 'تواصل', footer: 'تذييل الموقع', facts: 'حقائق عن الشركة', rights: 'جميع الحقوق محفوظة.', licence: 'الرخصة التجارية', privacy: 'الخصوصية', cookies: 'إعدادات ملفات تعريف الارتباط' },
+  en: { home: 'Home', homeLabel: `${site.name} home`, pages: 'Pages', solutions: 'Solutions', contact: 'Contact', footer: 'Footer', facts: 'Company facts', areas: 'We serve', rights: 'All rights reserved.', licence: 'Trade licence', privacy: 'Privacy', cookies: 'Cookie settings' },
+  ar: { home: 'الرئيسية', homeLabel: `${site.name}، الصفحة الرئيسية`, pages: 'الصفحات', solutions: 'الحلول', contact: 'تواصل', footer: 'تذييل الموقع', facts: 'حقائق عن الشركة', areas: 'نخدم', rights: 'جميع الحقوق محفوظة.', licence: 'الرخصة التجارية', privacy: 'الخصوصية', cookies: 'إعدادات ملفات تعريف الارتباط' },
 }[lang];
 
 const year = new Date().getFullYear();
@@ -55,6 +56,7 @@ const year = new Date().getFullYear();
           <li><a href={`tel:${site.phone.tel}`} dir="ltr">{site.phone.display}</a></li>
           <li><a href={site.mapUrl} target="_blank" rel="noopener noreferrer" class="addr">{site.address}</a></li>
           <li>{site.hours.display}</li>
+          <li class="areas">{t.areas}: {cityPages(lang).map((c, i) => <>{i > 0 && ' · '}<a href={l(`/${c.slug}/`)}>{c.city}</a></>)}</li>
         </ul>
         <SocialLinks class="footer-social" />
       </div>

@@ -6,6 +6,7 @@ import PageHero from '../../components/PageHero.astro';
 import HeroArt from '../../components/HeroArt.astro';
 import { pillars as enPillars } from '../../data/site';
 import { servicePages } from '../../data/service-pages';
+import { cityPages } from '../../data/city-pages';
 import { content, langOf, localize } from '../../i18n';
 
 const lang = langOf(Astro.url);
@@ -38,6 +39,7 @@ const t = {
     whatsapp: 'Message us on WhatsApp',
     location: 'Office',
     hours: 'Opening hours',
+    areas: 'Local pages:',
     follow: 'Follow us',
     next: 'What happens next',
     faqLabel: 'Questions',
@@ -95,6 +97,7 @@ const t = {
     whatsapp: 'راسلنا على واتساب',
     location: 'المكتب',
     hours: 'ساعات العمل',
+    areas: 'صفحات محلية:',
     follow: 'تابعنا',
     next: 'ماذا يحدث بعد ذلك',
     faqLabel: 'أسئلة',
@@ -292,6 +295,7 @@ const hasSocial = [...Object.values(site.social), ...Object.values(site.socialDe
         <div>
           <h2 class="mono">{t.location}</h2>
           <p><a href={site.mapUrl} target="_blank" rel="noopener noreferrer">{site.address}</a></p>
+          <p class="areas">{t.areas} {cityPages(lang).map((c, i) => <>{i > 0 && ', '}<a href={localize(`/${c.slug}/`, lang)}>{c.city}</a></>)}</p>
         </div>
         <div>
           <h2 class="mono">{t.hours}</h2>
@@ -517,6 +521,11 @@ const hasSocial = [...Object.values(site.social), ...Object.values(site.socialDe
   }
   .info p {
     font-size: var(--fs-lg);
+  }
+  .info p.areas {
+    font-size: var(--fs-base, 1rem);
+    color: var(--muted);
+    margin-top: 0.5rem;
   }
   .next {
     display: grid;
