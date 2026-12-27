@@ -136,6 +136,7 @@ Project artwork is generated, original SVG (`ProjectScene.astro`). Replace it wi
 | `EMAIL_API_KEY` | **Secret** | `re_…` |
 | `CONTACT_TO_EMAIL` | Variable | `info@deeptek.ae` |
 | `CONTACT_FROM_EMAIL` | Variable | `DeepTek Website <web@deeptek.ae>` |
+| `LEAD_DESK_URL` | **Secret** | Lead Desk web app URL (optional, see [docs/CONTACT-FORM.md](docs/CONTACT-FORM.md)) |
 | `ENVIRONMENT` | Variable | `production` (already set in `wrangler.toml`) |
 | `SITE_URL` | Build variable | `https://www.deeptek.ae` (also the default) |
 

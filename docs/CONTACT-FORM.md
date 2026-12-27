@@ -44,6 +44,10 @@ Send one enquiry from `https://www.deeptek.ae/contact/` and one from `/ar/contac
 
 `info@deeptek.ae` must be able to receive mail first. Resend's dashboard (**Emails**) shows whether each message was delivered or bounced.
 
+## Lead Desk (optional)
+
+Set `LEAD_DESK_URL` (secret) to the Lead Desk's Apps Script web app URL, then redeploy. Each enquiry is then saved in the Lead Desk sheet as well as emailed. If one of the two fails, the visitor still sees the thank-you page, and the log shows a line starting with `contact:`. Without the variable, the form only sends the email.
+
 ## Notes
 
 - On production the always-pass Turnstile test key is refused, so the live form can never run without the real spam check.
