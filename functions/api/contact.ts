@@ -8,6 +8,7 @@
  *   TURNSTILE_SECRET_KEY       Secret     Turnstile secret key
  *   EMAIL_API_KEY              Secret     Resend API key (sending access, deeptek.ae only)
  *   PUBLIC_TURNSTILE_SITE_KEY  Plaintext  Turnstile site key (read at build time)
+ *   LEAD_DESK_URL              Secret     optional, saves enquiries in the Lead Desk
  *   CONTACT_TO_EMAIL           optional   defaults to info@deeptek.ae
  *   CONTACT_FROM_EMAIL         optional   defaults to "DeepTek Website <website@deeptek.ae>"
  *   ENVIRONMENT                optional   defaults to "production" on deeptek.ae and
@@ -33,6 +34,7 @@ export const onRequest: PagesFunction<ContactEnv> = ({ request, env }) => {
     EMAIL_API_KEY: env.EMAIL_API_KEY,
     CONTACT_TO_EMAIL: env.CONTACT_TO_EMAIL || DEFAULT_TO,
     CONTACT_FROM_EMAIL: env.CONTACT_FROM_EMAIL || DEFAULT_FROM,
+    LEAD_DESK_URL: env.LEAD_DESK_URL,
     ALLOWED_ORIGINS: env.ALLOWED_ORIGINS,
     ENVIRONMENT: env.ENVIRONMENT || (isLiveHost(host) ? 'production' : 'development'),
   };

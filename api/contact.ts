@@ -8,6 +8,7 @@
  *   TURNSTILE_SECRET_KEY       Sensitive  Turnstile secret key
  *   EMAIL_API_KEY              Sensitive  Resend API key (sending access, deeptek.ae only)
  *   PUBLIC_TURNSTILE_SITE_KEY  Plain      Turnstile site key (read at build time)
+ *   LEAD_DESK_URL              Sensitive  optional, saves enquiries in the Lead Desk
  *   CONTACT_TO_EMAIL           optional   defaults to info@deeptek.ae
  *   CONTACT_FROM_EMAIL         optional   defaults to "DeepTek Website <website@deeptek.ae>"
  * Production deployments count as production automatically (VERCEL_ENV).
@@ -27,6 +28,7 @@ function settings(): ContactEnv {
     EMAIL_API_KEY: e.EMAIL_API_KEY,
     CONTACT_TO_EMAIL: e.CONTACT_TO_EMAIL || DEFAULT_TO,
     CONTACT_FROM_EMAIL: e.CONTACT_FROM_EMAIL || DEFAULT_FROM,
+    LEAD_DESK_URL: e.LEAD_DESK_URL,
     ALLOWED_ORIGINS: e.ALLOWED_ORIGINS,
     ENVIRONMENT: e.ENVIRONMENT || (e.VERCEL_ENV === 'production' ? 'production' : 'development'),
   };

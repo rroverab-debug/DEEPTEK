@@ -2,8 +2,8 @@
  * Contact form handler shared by every host.
  *
  * Receives the contact form, verifies the Turnstile spam check, validates
- * input and forwards the enquiry by email. No database: submissions are
- * delivered straight to the inbox. Uses only Web-standard APIs (Request,
+ * input, sends the enquiry by email and, when LEAD_DESK_URL is set, saves it
+ * in the Lead Desk (a Google Sheet). Uses only Web-standard APIs (Request,
  * Response, fetch, FormData), so it runs on Vercel Functions (api/contact.ts)
  * and on Cloudflare Pages Functions (functions/api/contact.ts).
  *
@@ -12,6 +12,7 @@
  *   EMAIL_API_KEY         required  Resend API key (keep it secret)
  *   CONTACT_TO_EMAIL      required  Inbox that receives enquiries
  *   CONTACT_FROM_EMAIL    required  Verified sender, e.g. "DeepTek Website <website@deeptek.ae>"
+ *   LEAD_DESK_URL         optional  Lead Desk web app URL (keep it secret). Empty = email only
  *   ALLOWED_ORIGINS       optional  Comma-separated extra origins allowed to post
  *   ENVIRONMENT           optional  "production" disables the dev fallbacks
  */
@@ -21,6 +22,7 @@ export interface ContactEnv {
   EMAIL_API_KEY?: string;
   CONTACT_TO_EMAIL?: string;
   CONTACT_FROM_EMAIL?: string;
+  LEAD_DESK_URL?: string;
   ALLOWED_ORIGINS?: string;
   ENVIRONMENT?: string;
 }
@@ -132,7 +134,7 @@ async function handlePost(request: Request, env: ContactEnv, opts: ContactOption
     await verifyTurnstile(token, env, opts);
 
     const fields = validate(form);
-    await sendEmail(fields, env, lang);
+    await deliver(fields, env, lang);
 
     return success(request, wantsJson, lang);
   } catch (err) {
@@ -267,6 +269,91 @@ function validate(form: FormData): Fields {
   if (str(form.get('consent')) !== 'yes') throw new FormError('consent');
 
   return { name, email, company, phone, budget, interest, message, source };
+}
+
+/* ---------------- delivery ---------------- */
+
+/** Email and Lead Desk run together. One success is enough: the enquiry is not lost. */
+async function deliver(f: Fields, env: ContactEnv, lang: Lang) {
+  if (!env.LEAD_DESK_URL) return sendEmail(f, env, lang);
+
+  const [email, lead] = await Promise.allSettled([sendEmail(f, env, lang), saveLead(f, env.LEAD_DESK_URL)]);
+  if (lead.status === 'rejected') console.error('contact: lead desk failed', lead.reason);
+  if (email.status === 'rejected') {
+    if (lead.status === 'rejected') throw email.reason;
+    console.error('contact: email failed, enquiry saved in the lead desk', email.reason);
+  }
+}
+
+/* ---------------- lead desk ---------------- */
+
+const LEAD_DESK_TIMEOUT_MS = 15_000;
+
+// Lead Desk categories by service page. Pages not listed count as Other.
+const SERVICE_BY_PAGE: Record<string, string> = {
+  websites: 'Website',
+  'mobile-apps': 'Website',
+  seo: 'SEO',
+  'ai-automation': 'Automation',
+  'ai-agents': 'Automation',
+  'whatsapp-automation': 'Automation',
+  'social-media': 'Content',
+  'creative-media': 'Content',
+  branding: 'Content',
+  'graphic-design': 'Content',
+  'video-production': 'Content',
+  'ai-video': 'Content',
+  photography: 'Content',
+};
+
+function leadService(f: Fields): string {
+  if (f.source.service) return SERVICE_BY_PAGE[f.source.service] ?? 'Other';
+  const known = f.interest.filter((i) => i !== 'Not sure');
+  if (known.length !== 1) return known.length ? 'Other' : '';
+  return { 'AI Automation': 'Automation', 'Creative Media': 'Content' }[known[0]] ?? 'Other';
+}
+
+function leadBrand(f: Fields): string {
+  const digital = ['Digital Marketing', 'Creative Media'];
+  const known = f.interest.filter((i) => i !== 'Not sure');
+  const marketing = known.length > 0 && known.every((i) => digital.includes(i));
+  return marketing || ['SEO', 'Content'].includes(leadService(f)) ? 'Deeptek Digital' : 'Deeptek Dev';
+}
+
+/** Saves the enquiry through the Lead Desk's Apps Script web app. */
+async function saveLead(f: Fields, url: string) {
+  const details = [
+    f.interest.length ? `Interest: ${f.interest.join(', ')}` : '',
+    f.budget ? `Budget: ${f.budget}` : '',
+  ].filter(Boolean);
+  const page = f.source.service ? `/solutions/${f.source.service}/` : '/contact/';
+  const origin = [
+    page,
+    f.source.landing && `landed on ${f.source.landing}`,
+    f.source.referrer && `from ${f.source.referrer}`,
+    f.source.utm && `campaign ${f.source.utm}`,
+  ];
+
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      name: f.name,
+      email: f.email,
+      company: f.company,
+      // The Lead Desk needs at least 7 digits; the email still shows what was typed.
+      phone: f.phone.replace(/\D/g, '').length >= 7 ? f.phone : '',
+      service: leadService(f),
+      brand: leadBrand(f),
+      message: [f.message, details.join('\n')].filter(Boolean).join('\n\n'),
+      page: origin.filter(Boolean).join(', '),
+      consent: 'yes',
+    }),
+    signal: AbortSignal.timeout(LEAD_DESK_TIMEOUT_MS),
+  });
+  // Apps Script answers 200 with an HTML page when it is misconfigured, so check the body.
+  const result = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+  if (!result?.ok) throw new Error(`status ${res.status}, ${result?.error ?? 'no valid answer'}`);
 }
 
 /* ---------------- email ---------------- */
