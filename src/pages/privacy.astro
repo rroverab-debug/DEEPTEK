@@ -8,7 +8,7 @@ const { site } = content(lang);
 const mail = `<a href="mailto:${site.email}">${site.email}</a>`;
 const tel = `<a href="tel:${site.phone.tel}" dir="ltr">${site.phone.display}</a>`;
 
-// Each section is a heading and one paragraph. Paragraphs are trusted copy from this file.
+// Each section is a heading, one paragraph and an optional link id. Paragraphs are trusted copy from this file.
 const t = {
   en: {
     title: 'Privacy notice',
@@ -22,8 +22,10 @@ const t = {
       ['Cookies and analytics', 'We do not use advertising cookies or cross-site tracking. Cloudflare Web Analytics may count visits; it sets no cookies and only produces anonymous totals such as page views and country. If you choose Accept in our cookie notice, we also use Google Analytics 4 to see how visitors find us and which pages lead to enquiries. Google Analytics then sets first-party cookies (names starting with _ga, kept for up to 2 years) and records pages viewed, your approximate location, device and browser, the site or campaign that referred you, and when you tap our WhatsApp, phone or email links or send the contact form. We do not send your name, email, phone number or message to Google Analytics. Advertising features and Google signals are switched off. If you choose Decline, or make no choice, Google Analytics is not loaded and no Google cookies are set. You can change your choice at any time with Cookie settings at the bottom of every page. While you browse, your browser also keeps a note of the first page you opened and the website or campaign link that brought you here, for that tab only. It reaches us only if you send the contact form, together with your enquiry.'],
       ['How we use it', 'We use your details only to reply to your enquiry and, if you become a client, to deliver our services and meet our legal obligations. We do not sell your details or share them for marketing.'],
       ['Services we rely on', 'The website is hosted by Cloudflare, which processes technical data such as your IP address to deliver pages. If you accept analytics cookies, Google (Google Analytics) processes the usage data described above. Cloudflare Turnstile may be used to protect the contact form from spam. Form submissions reach us by email through a transactional email provider, and we keep a record of enquiries in Google Sheets. WhatsApp is provided by Meta, and conversations there are also covered by WhatsApp’s own privacy policy. Some of these providers may process data outside the UAE, with appropriate safeguards.'],
+      ['WhatsApp assistants for our clients', 'We run WhatsApp assistants for other businesses. If you message a business that uses our assistant, we process your phone number, profile name, messages, voice notes and booking details on behalf of that business, only to answer you, manage your booking and let its staff help you. That business decides how your data is used. Messages are sent and received through Meta’s WhatsApp Business Platform, and Google (Gemini) processes them to prepare the replies. We do not sell this data or use it for advertising.'],
       ['How long we keep it', 'Enquiries are kept for up to 24 months unless we start working together. Client records are kept for as long as UAE law requires.'],
       ['Your rights', `Under the UAE Personal Data Protection Law (Federal Decree-Law No. 45 of 2021) you can ask to access, correct or delete your personal data, or object to how we use it. Email ${mail} or call ${tel} and we will respond promptly.`],
+      ['How to delete your data', `To delete data we hold about you, including WhatsApp messages and bookings, email ${mail} with the subject "Delete my data" and the phone number you used. If you wrote to one of our clients, tell us which business it was. We may ask you to confirm that the number is yours. We will then delete the data and tell you when it is done, unless the law requires us to keep part of it.`, 'data-deletion'],
     ],
   },
   ar: {
@@ -38,8 +40,10 @@ const t = {
       ['ملفات تعريف الارتباط والتحليلات', 'لا نستخدم ملفات تعريف ارتباط إعلانية أو تتبعاً عبر المواقع. قد نستخدم Cloudflare Web Analytics لعدّ الزيارات، وهي لا تضع ملفات تعريف ارتباط وتقدم فقط أرقاماً إجمالية مجهولة مثل عدد مشاهدات الصفحات والدولة. إذا اخترت "موافق" في إشعار ملفات تعريف الارتباط، نستخدم أيضاً Google Analytics 4 لنعرف كيف يصل إلينا الزوار وأي الصفحات تؤدي إلى استفسارات. عندها يضع Google Analytics ملفات تعريف ارتباط خاصة بموقعنا (تبدأ أسماؤها بـ _ga، وتبقى حتى سنتين)، ويسجل الصفحات التي تشاهدها وموقعك التقريبي وجهازك ومتصفحك والموقع أو الحملة التي أحالتك إلينا، وعندما تنقر روابط واتساب أو الهاتف أو البريد الإلكتروني أو ترسل نموذج التواصل. لا نرسل اسمك أو بريدك أو رقم هاتفك أو رسالتك إلى Google Analytics. ميزات الإعلانات وGoogle signals معطلة. إذا اخترت "رفض" أو لم تختر شيئاً، لا يُحمَّل Google Analytics ولا تُوضع أي ملفات تعريف ارتباط من Google. يمكنك تغيير اختيارك في أي وقت من "إعدادات ملفات تعريف الارتباط" أسفل كل صفحة. أثناء تصفحك، يحتفظ متصفحك أيضاً بملاحظة عن أول صفحة فتحتها والموقع أو رابط الحملة الذي أوصلك إلينا، في تلك النافذة فقط، ولا تصلنا إلا إذا أرسلت نموذج التواصل مع استفسارك.'],
       ['كيف نستخدمها', 'نستخدم بياناتك فقط للرد على استفسارك، وإذا أصبحت عميلاً، لتقديم خدماتنا والوفاء بالتزاماتنا القانونية. لا نبيع بياناتك ولا نشاركها لأغراض تسويقية.'],
       ['الخدمات التي نعتمد عليها', 'يستضيف الموقع Cloudflare، وتعالج بيانات تقنية مثل عنوان IP لعرض الصفحات. وإذا وافقت على ملفات تعريف ارتباط التحليلات، تعالج Google (عبر Google Analytics) بيانات الاستخدام الموضحة أعلاه. وقد نستخدم Cloudflare Turnstile لحماية نموذج التواصل من البريد المزعج. تصلنا رسائل النموذج عبر البريد الإلكتروني من خلال مزود بريد للمعاملات، ونحتفظ بسجل للاستفسارات في Google Sheets. تقدم Meta خدمة واتساب، وتخضع المحادثات هناك أيضاً لسياسة الخصوصية الخاصة بواتساب. قد يعالج بعض هؤلاء المزودين البيانات خارج الإمارات مع ضمانات مناسبة.'],
+      ['مساعدو واتساب لعملائنا', 'ندير مساعدي واتساب لصالح شركات أخرى. إذا راسلت شركة تستخدم مساعدنا، فإننا نعالج رقم هاتفك واسم ملفك الشخصي ورسائلك ورسائلك الصوتية وتفاصيل حجزك نيابةً عن تلك الشركة، فقط للرد عليك وإدارة حجزك وتمكين موظفيها من مساعدتك. وتلك الشركة هي التي تحدد كيفية استخدام بياناتك. تُرسل الرسائل وتُستقبل عبر منصة واتساب للأعمال من Meta، وتعالجها Google (Gemini) لإعداد الردود. لا نبيع هذه البيانات ولا نستخدمها للإعلانات.'],
       ['مدة الاحتفاظ', 'نحتفظ بالاستفسارات لمدة تصل إلى 24 شهراً ما لم نبدأ العمل معاً. ونحتفظ بسجلات العملاء للمدة التي يتطلبها قانون دولة الإمارات.'],
       ['حقوقك', `بموجب قانون حماية البيانات الشخصية في الإمارات (المرسوم بقانون اتحادي رقم 45 لسنة 2021) يمكنك طلب الاطلاع على بياناتك الشخصية أو تصحيحها أو حذفها، أو الاعتراض على طريقة استخدامنا لها. راسلنا على ${mail} أو اتصل على ${tel} وسنرد عليك سريعاً.`],
+      ['كيف تحذف بياناتك', `لحذف البيانات التي نحتفظ بها عنك، بما فيها رسائل واتساب والحجوزات، راسلنا على ${mail} بعنوان "حذف بياناتي" مع ذكر رقم الهاتف الذي استخدمته. وإذا كنت قد راسلت أحد عملائنا، فأخبرنا باسم الشركة. قد نطلب منك تأكيد أن الرقم يخصك. بعد ذلك نحذف البيانات ونبلغك عند الانتهاء، ما لم يُلزمنا القانون بالاحتفاظ بجزء منها.`, 'data-deletion'],
     ],
   },
 }[lang];
@@ -51,9 +55,9 @@ const t = {
   <section class="section">
     <div class="container prose">
       {
-        t.sections.map(([h, body]) => (
+        t.sections.map(([h, body, id]) => (
           <>
-            <h2>{h}</h2>
+            <h2 id={id}>{h}</h2>
             <p set:html={body} />
           </>
         ))
